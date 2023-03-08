@@ -1,0 +1,280 @@
+<Project>
+  <Name>ZooBazaar</Name>
+  <ProjectItem type="NClass.DiagramEditor.ClassDiagram.ClassDiagram" assembly="NClass.DiagramEditor, Version=2.8.0.2, Culture=neutral, PublicKeyToken=null">
+    <Name>zoo</Name>
+    <Language>CSharp</Language>
+    <Entities>
+      <Entity type="Package">
+        <Name>Presentation</Name>
+        <Location left="84" top="68" />
+        <Size width="1395" height="372" />
+      </Entity>
+      <Entity type="Package">
+        <Name>Business</Name>
+        <Location left="84" top="479" />
+        <Size width="3759" height="480" />
+      </Entity>
+      <Entity type="Package">
+        <Name>Persistance</Name>
+        <Location left="84" top="1097" />
+        <Size width="3561" height="386" />
+      </Entity>
+      <Entity type="Class">
+        <Name>Animal</Name>
+        <Access>Public</Access>
+        <Location left="1484" top="566" />
+        <Size width="473" height="264" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">string Tag</Member>
+        <Member type="Field">string Species</Member>
+        <Member type="Field">int Age</Member>
+        <Member type="Field">string Name</Member>
+        <Member type="Field">string Domain</Member>
+        <Member type="Field">string Diet</Member>
+        <Member type="Field">List&lt;Log&gt; History</Member>
+        <Member type="Method">public void AddLog(string Notes, Employee EdittedBy)</Member>
+        <Member type="Method">public void EditLog(Log Log)</Member>
+        <Member type="Method">public void DeleteLog(Log Log)</Member>
+        <Member type="Constructor">public Animal(string Tag, string Species, int Age, string Name, string Domain, string Diet)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>AnimalManager</Name>
+        <Access>Public</Access>
+        <Location left="2067" top="584" />
+        <Size width="508" height="213" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void AddAnimal(string Tag, string Species, int Age, string Name, string Domain, string Diet)</Member>
+        <Member type="Method">public void EditAnimal(Animal Animal)</Member>
+        <Member type="Method">public void DeleteAnimal(Animal Animal)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>LoginForm</Name>
+        <Access>Public</Access>
+        <Location left="186" top="142" />
+        <Size width="165" height="120" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void Login()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>MainForm</Name>
+        <Access>Public</Access>
+        <Location left="897" top="127" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void AddEmployee()</Member>
+        <Member type="Method">public void EditEmployee()</Member>
+        <Member type="Method">public void DeleteEmployee()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>LoginManager</Name>
+        <Access>Public</Access>
+        <Location left="135" top="583" />
+        <Size width="244" height="118" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void Login(string email, string password)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>UserRepository</Name>
+        <Access>Public</Access>
+        <Location left="149" top="1193" />
+        <Size width="247" height="120" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void Login(string email, string password)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Employee</Name>
+        <Access>Public</Access>
+        <Location left="445" top="583" />
+        <Size width="162" height="162" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">int Id</Member>
+        <Member type="Field">string Email</Member>
+        <Member type="Field">string Password</Member>
+        <Member type="Field">string Position</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>AnimalRepository</Name>
+        <Access>Public</Access>
+        <Location left="1669" top="1211" />
+        <Size width="508" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void AddAnimal(string Tag, string Species, int Age, string Name, string Domain, string Diet)</Member>
+        <Member type="Method">public void EditAnimal(Animal Animal)</Member>
+        <Member type="Method">public void DeleteAnimal(Animal Animal)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Task</Name>
+        <Access>Public</Access>
+        <Location left="3565" top="581" />
+        <Size width="162" height="230" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">int Id</Member>
+        <Member type="Field">DateTime startDate</Member>
+        <Member type="Field">DateTime endDate</Member>
+        <Member type="Field">Employee Assignee</Member>
+        <Member type="Field">string location</Member>
+        <Member type="Field">string name</Member>
+        <Member type="Field">string description</Member>
+        <Member type="Field">string Status</Member>
+        <Member type="Constructor">public Task()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>EmployeeManager</Name>
+        <Access>Public</Access>
+        <Location left="688" top="583" />
+        <Size width="409" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void AddEmployee(string Name, string Age, string Email, string Position)</Member>
+        <Member type="Method">public void EditEmployee(Employee Employee)</Member>
+        <Member type="Method">public void DeleteEmployee(Employee Employee)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>EmployeeRepository</Name>
+        <Access>Public</Access>
+        <Location left="571" top="1193" />
+        <Size width="411" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void AddEmployee(string Name, string Age, string Email, string Position)</Member>
+        <Member type="Method">public void EditEmployee(Employee Employee)</Member>
+        <Member type="Method">public void DeleteEmployee(Employee Employee)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Log</Name>
+        <Access>Public</Access>
+        <Location left="1163" top="583" />
+        <Size width="234" height="145" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">string Notes</Member>
+        <Member type="Field">Date LastUpdate</Member>
+        <Member type="Field">Employee EdittedBy</Member>
+        <Member type="Constructor">public Log(string Notes, Employee EdittedBy)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>TaskManager</Name>
+        <Access>Public</Access>
+        <Location left="2661" top="567" />
+        <Size width="754" height="130" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void AddTask(DateTime StartDate, DateTime EndDate, Employee AssignedTo, string Location, string Name, string Description, string Status)</Member>
+        <Member type="Method">public void EditTask(Task Task)</Member>
+        <Member type="Method">public void DeleteTask(Task Task)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>TaskRepository</Name>
+        <Access>Public</Access>
+        <Location left="2719" top="1217" />
+        <Size width="748" height="130" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public void AddTask(DateTime StartDate, DateTime EndDate, Employee AssignedTo, string Location, string Name, string Description, string Status)</Member>
+        <Member type="Method">public void EditTask(Task Task)</Member>
+        <Member type="Method">public void DeleteTask(Task Task)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+    </Entities>
+    <Containers>
+      <Container entityIndex="0">
+        <ChildEntity>5</ChildEntity>
+        <ChildEntity>6</ChildEntity>
+      </Container>
+      <Container entityIndex="1">
+        <ChildEntity>3</ChildEntity>
+        <ChildEntity>4</ChildEntity>
+        <ChildEntity>7</ChildEntity>
+        <ChildEntity>11</ChildEntity>
+        <ChildEntity>12</ChildEntity>
+        <ChildEntity>14</ChildEntity>
+        <ChildEntity>9</ChildEntity>
+        <ChildEntity>15</ChildEntity>
+      </Container>
+      <Container entityIndex="2">
+        <ChildEntity>8</ChildEntity>
+        <ChildEntity>10</ChildEntity>
+        <ChildEntity>13</ChildEntity>
+        <ChildEntity>16</ChildEntity>
+      </Container>
+    </Containers>
+    <Relationships>
+      <Relationship type="Association" first="5" second="7">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="7" second="8">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Dependency" first="3" second="4">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+      </Relationship>
+      <Relationship type="Association" first="6" second="4">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="4" second="10">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Dependency" first="9" second="12">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+      </Relationship>
+      <Relationship type="Association" first="6" second="12">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="12" second="13">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Dependency" first="14" second="3">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+      </Relationship>
+      <Relationship type="Dependency" first="7" second="9">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+      </Relationship>
+      <Relationship type="Association" first="6" second="15">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="15" second="16">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Dependency" first="11" second="15">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+      </Relationship>
+    </Relationships>
+  </ProjectItem>
+</Project>
