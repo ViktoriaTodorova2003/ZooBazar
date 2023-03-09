@@ -1,6 +1,6 @@
-﻿namespace ZooBazaar
+﻿namespace ZooBazaar.Forms__Presentation_layer_
 {
-    partial class Form1
+    partial class MainForm
     {
         /// <summary>
         /// Required designer variable.
@@ -37,4 +37,3 @@
         #endregion
     }
 }
-

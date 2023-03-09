@@ -46,12 +46,30 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Form1.cs">
+    <Compile Include="Forms\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <Compile Include="Forms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Model\Animal.cs" />
+    <Compile Include="Model\AnimalLog.cs" />
+    <Compile Include="Model\AnimalManager.cs" />
+    <Compile Include="Model\Task.cs" />
+    <Compile Include="Model\TaskManager.cs" />
+    <Compile Include="Model\Employee.cs" />
+    <Compile Include="Model\EmployeeManager.cs" />
+    <Compile Include="Model\LoginManager.cs" />
+    <Compile Include="Operations\AnimalRepository.cs" />
+    <Compile Include="Operations\EmployeeRepository.cs" />
+    <Compile Include="Operations\TaskRepository.cs" />
+    <Compile Include="Operations\UserRepository.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -76,5 +94,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
