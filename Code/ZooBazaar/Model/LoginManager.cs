@@ -9,7 +9,7 @@ namespace ZooBazaar.Model__Business_layer_.Users
     internal class LoginManager
     {
         public Employee CurrentEmployee { get; private set; }
-        public List<string> positions = new List<string>() { "ProfessionalCaregiver", "SecondaryCaregiver", "Admin" };
+        public string[] positions = new string[3] { "ProfessionalCaregiver", "SecondaryCaregiver", "Admin" };
 
         public Employee CheckLogin(string email, string password)
         {

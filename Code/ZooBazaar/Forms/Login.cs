@@ -46,10 +46,11 @@ namespace ZooBazaar
 
         private void Login_Load(object sender, EventArgs e)
         {
+            LoginManager loginmanager = new LoginManager();
             EmployeeManager emp = new EmployeeManager();
-            emp.AddEmployee(1, "employee@test.com", "password123", "ProfessionalCaregiver");
-            emp.AddEmployee(2, "employee2@test.com", "123456", "SecondaryCaregiver");
-            emp.AddEmployee(3, "admin@test.com", "password321", "Admin");
+            emp.AddEmployee(1, "employee@test.com", "password123", loginmanager.positions[0]);
+            emp.AddEmployee(2, "employee2@test.com", "123456", loginmanager.positions[1]);
+            emp.AddEmployee(3, "admin@test.com", "password321", loginmanager.positions[2]);
         }
     }
 }
