@@ -1,0 +1,10 @@
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\bin\Debug\ZooBazaar.exe.config
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\bin\Debug\ZooBazaar.exe
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\bin\Debug\ZooBazaar.pdb
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.csproj.AssemblyReference.cache
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.csproj.SuggestedBindingRedirects.cache
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.Properties.Resources.resources
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.csproj.GenerateResource.cache
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.csproj.CoreCompileInputs.cache
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.exe
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.pdb
