@@ -399,3 +399,4 @@ FodyWeavers.xsd
 /Code/ZooBazaar/.vs/ZooBazaar/v17/.suo
 *.cache
 /Code/ZooBazaar/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
+/Code/ZooBazaar/obj/Debug/ZooBazaar.csproj.AssemblyReference.cache
