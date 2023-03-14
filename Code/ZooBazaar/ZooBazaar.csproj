@@ -61,14 +61,14 @@
     <Compile Include="Model\Animal.cs" />
     <Compile Include="Model\AnimalLog.cs" />
     <Compile Include="Model\AnimalManager.cs" />
-    <Compile Include="Model\Task.cs" />
-    <Compile Include="Model\TaskManager.cs" />
+    <Compile Include="Model\Job.cs" />
+    <Compile Include="Model\JobManager.cs" />
     <Compile Include="Model\Employee.cs" />
     <Compile Include="Model\EmployeeManager.cs" />
     <Compile Include="Model\LoginManager.cs" />
     <Compile Include="Operations\AnimalRepository.cs" />
     <Compile Include="Operations\EmployeeRepository.cs" />
-    <Compile Include="Operations\TaskRepository.cs" />
+    <Compile Include="Operations\JobRepository.cs" />
     <Compile Include="Operations\UserRepository.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

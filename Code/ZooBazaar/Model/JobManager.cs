@@ -26,7 +26,7 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
             jobRepository.DeleteJob(job);
         }
 
-        public List<Job> GetJobs() 
+        public List<Job> GetJobs()
         {
             return jobRepository.GetJobs();
         }
