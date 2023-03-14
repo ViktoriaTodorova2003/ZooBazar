@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ZooBazaar.Model__Business_layer_.Users
 {
-    internal class Employee
+    public class Employee
     {
     }
 }
