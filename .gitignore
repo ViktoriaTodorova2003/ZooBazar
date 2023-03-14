@@ -396,6 +396,8 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Custom ignored files
 /Code/ZooBazaar/.vs/ZooBazaar/v17/.suo
 *.cache
 /Code/ZooBazaar/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
