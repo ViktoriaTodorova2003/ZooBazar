@@ -397,3 +397,4 @@ FodyWeavers.xsd
 # JetBrains Rider
 *.sln.iml
 /Code/ZooBazaar/.vs/ZooBazaar/v17/.suo
+*.cache
