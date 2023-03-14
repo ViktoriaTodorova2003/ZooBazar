@@ -398,3 +398,4 @@ FodyWeavers.xsd
 *.sln.iml
 /Code/ZooBazaar/.vs/ZooBazaar/v17/.suo
 *.cache
+/Code/ZooBazaar/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
