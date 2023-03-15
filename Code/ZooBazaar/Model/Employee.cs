@@ -10,7 +10,7 @@ namespace ZooBazaar.Model__Business_layer_.Users
     {
         public int Id { get; private set; }
         public string Email { get; private set; }
-        public string password { get; set; }
+        public string password { get; private set; }
         public string Position { get; private set; }
 
         public Employee(int id, string email, string password, string position) 
@@ -34,15 +34,6 @@ namespace ZooBazaar.Model__Business_layer_.Users
         public void ChangePosition(string newPosition)
         {
             this.Position = newPosition;
-        }
-
-        public bool ValidateLogin(string email, string password)
-        {
-            if (email == this.Email && password == this.password)
-            {
-                return true;
-            }
-            else { return false; }
         }
     }
 }
