@@ -3,40 +3,42 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ZooBazaar.Operations__Persistance_layer_;
 
 namespace ZooBazaar.Model__Business_layer_.Users
 {
-    internal class EmployeeManager
+    public class EmployeeManager
     {
-        public List<Employee> employees { get; private set; } = new List<Employee>();
+        EmployeeRepository employeeRepository = new EmployeeRepository();
 
-        public Employee AddEmployee(int id, string email, string password, string position)
+        public void AddEmployee(string email, string password, string position)
         {
-            Employee employee = new Employee(id, email, password, position);
-            employees.Add(employee);
-            return employee;
+            employeeRepository.AddEmployee(email, password, position);
+        }
+
+        public void EditEmployee(Employee employee, string email, string password, string position)
+        {
+            Employee newEmpoloyeeData = new Employee(employee.Id, email, password, position);
+            employeeRepository.EditEmployee(employee, newEmpoloyeeData);
         }
 
         public Employee GetEmployee(int id)
         {
-            foreach (Employee employee in this.employees)
+            foreach (Employee employee in employeeRepository.GetEmployees())
             {
                 if (employee.Id == id) { return employee; }
             }
             return null;
         }
 
-        public bool RemoveEmployee(int id)
+        public List<Employee> GetEmployees()
         {
-            foreach (Employee employee in this.employees)
-            {
-                if (employee.Id == id) 
-                { 
-                    this.employees.Remove(employee);
-                    return true;
-                }
-            }
-            return false;
+            return employeeRepository.GetEmployees();
+        }
+
+        public void DeleteEmployee(Employee employee)
+        {
+            employeeRepository.DeleteEmployee(employee);
         }
     }
 }
