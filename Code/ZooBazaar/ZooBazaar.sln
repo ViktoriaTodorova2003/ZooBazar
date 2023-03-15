@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.33414.496
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooBazaar", "ZooBazaar.csproj", "{7D94ACAC-52FF-4DA6-9566-5C73A5AF3B5E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooBazaar", "..\Zoobazar\ZooBazaar.csproj", "{0F9A7E8D-5E15-4E56-8549-A472F6065A41}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +11,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{7D94ACAC-52FF-4DA6-9566-5C73A5AF3B5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7D94ACAC-52FF-4DA6-9566-5C73A5AF3B5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7D94ACAC-52FF-4DA6-9566-5C73A5AF3B5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7D94ACAC-52FF-4DA6-9566-5C73A5AF3B5E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F9A7E8D-5E15-4E56-8549-A472F6065A41}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F9A7E8D-5E15-4E56-8549-A472F6065A41}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F9A7E8D-5E15-4E56-8549-A472F6065A41}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F9A7E8D-5E15-4E56-8549-A472F6065A41}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,0 +1,49 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using ZooBazaar.Model__Business_layer_.Users;
+
+namespace ZooBazaar.Model__Business_layer_.Animals
+{
+
+    public class Animal
+    {
+        private string name;
+		private int age;
+		private string tag;
+		private string species;
+		private string domain;
+		private string diet;
+		private List<AnimalLog> History;
+
+		public Animal (string name, int age, string tag, string species, string domain, string diet)
+		{ 
+			this.name = name;
+			this.age = age;
+			this.tag = tag;
+			this.species = species;
+			this.domain = domain;
+			this.diet = diet;
+		}
+
+		public void AddLog(string notes, Employee edittedBy)
+		{
+			AnimalLog log = new AnimalLog(notes, edittedBy);
+			History.Add(log);
+		}
+
+		public void EditLog(AnimalLog selectedLog, string updatedNotes, Employee edittedBy)
+		{
+			History.Remove(selectedLog);
+			AnimalLog log = new AnimalLog(updatedNotes, edittedBy);
+			History.Add(log);
+		}
+
+		public void DeleteLog(AnimalLog selectedLog) 
+		{
+			History.Remove(selectedLog);
+		}
+	}
+}
