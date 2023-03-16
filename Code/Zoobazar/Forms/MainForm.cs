@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -15,6 +16,14 @@ namespace ZooBazaar.Forms__Presentation_layer_
         public MainForm()
         {
             InitializeComponent();
-        }
-    }
+			btnHome.FlatStyle = FlatStyle.Flat;
+			btnHome.FlatAppearance.BorderSize = 0;
+			btnAnimals.FlatStyle = FlatStyle.Flat;
+			btnAnimals.FlatAppearance.BorderSize = 0;
+			btnCheckTasks.FlatStyle = FlatStyle.Flat;
+			btnCheckTasks.FlatAppearance.BorderSize = 0;
+			btnAssignTask.FlatStyle = FlatStyle.Flat;
+			btnAssignTask.FlatAppearance.BorderSize = 0;
+		}
+	}
 }
