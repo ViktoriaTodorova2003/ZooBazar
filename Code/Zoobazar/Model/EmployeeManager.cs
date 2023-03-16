@@ -21,15 +21,6 @@ namespace ZooBazaar.Model__Business_layer_.Users
             employeeRepository.EditEmployee(employee, email, password, position);
         }
 
-        public Employee GetEmployee(int id)
-        {
-            foreach (Employee employee in employeeRepository.GetEmployees())
-            {
-                if (employee.Id == id) { return employee; }
-            }
-            return null;
-        }
-
         public List<Employee> GetEmployees()
         {
             return employeeRepository.GetEmployees();
