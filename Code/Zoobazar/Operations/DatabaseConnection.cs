@@ -11,7 +11,7 @@ namespace ZooBazaar.Operations
     {
         public static SqlConnection CreateConnection()
         {
-            return new SqlConnection("Server=mssqlstud.fhict.local;Database=dbi479958_zoobazaar2;User Id=dbi479958;Password=Manul;Encrypt=False;");
+            return new SqlConnection("Server=mssqlstud.fhict.local;Database=dbi479958_zoobazaar2;uid=dbi479958_zoobazaar2;Password=Manul;Encrypt=False;");
         }
     }
 }

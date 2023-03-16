@@ -23,6 +23,7 @@ namespace ZooBazaar
         {
             MainForm mainForm = new MainForm();
             mainForm.Show();
+            this.Close();
             LoginManager loginManager = new LoginManager();
           /*  Employee employee = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
 

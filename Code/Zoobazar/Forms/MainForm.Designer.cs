@@ -106,8 +106,8 @@
             // 
             // animaluc1
             // 
-            this.animaluc1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
-            this.animaluc1.Location = new System.Drawing.Point(-1, 3);
+            this.animaluc1.BackColor = System.Drawing.Color.White;
+            this.animaluc1.Location = new System.Drawing.Point(-1, 5);
             this.animaluc1.Name = "animaluc1";
             this.animaluc1.Size = new System.Drawing.Size(803, 401);
             this.animaluc1.TabIndex = 0;
