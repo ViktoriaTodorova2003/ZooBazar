@@ -26,11 +26,17 @@ namespace ZooBazaar.Forms__Presentation_layer_
 			btnAssignTask.FlatAppearance.BorderSize = 0;
 
 			animaluc1.Hide();
+
 		}
 
 		private void btnAnimals_Click(object sender, EventArgs e)
 		{
 			animaluc1.Show();
+		}
+
+		private void animaluc1_Load(object sender, EventArgs e)
+		{
+
 		}
 	}
 }

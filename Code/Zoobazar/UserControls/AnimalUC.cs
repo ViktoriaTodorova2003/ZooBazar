@@ -49,5 +49,14 @@ namespace ZooBazaar.UserControls
         {
 
         }
+        public Button addAnimalButton
+        {
+            get { return addAnimalBT; }
+        }
+
+        public Button deleteAnimalButton
+        {
+            get { return deleteAnimalBT; }
+        }
     }
 }

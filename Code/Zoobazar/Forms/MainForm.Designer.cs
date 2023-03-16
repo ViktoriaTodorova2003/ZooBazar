@@ -111,6 +111,7 @@
             this.animaluc1.Name = "animaluc1";
             this.animaluc1.Size = new System.Drawing.Size(803, 401);
             this.animaluc1.TabIndex = 0;
+            this.animaluc1.Load += new System.EventHandler(this.animaluc1_Load);
             // 
             // MainForm
             // 

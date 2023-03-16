@@ -16,5 +16,10 @@ namespace ZooBazaar.Forms
         {
             InitializeComponent();
         }
+
+        private void submit1BT_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

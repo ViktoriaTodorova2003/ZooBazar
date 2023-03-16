@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms__Presentation_layer_;
 using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.UserControls;
 
 namespace ZooBazaar
 {
@@ -22,39 +23,39 @@ namespace ZooBazaar
         private void loginBT_Click(object sender, EventArgs e)
         {
             MainForm mainForm = new MainForm();
-            mainForm.Show();
-            this.Close();
+            AnimalUC animalUC = new AnimalUC();
             LoginManager loginManager = new LoginManager();
-          /*  Employee employee = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
 
-            if(employee == null)
+            bool result = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
+
+            if (result)
             {
-                MessageBox.Show("Wrong login details.");
+                switch (loginManager.CurrentEmployeePosition)
+                {
+                    case "ProfessionalCaregiver":
+                        mainForm.Show();
+                        this.Close();
+                        break;
+                    case "SecondaryCaregiver":
+                        animalUC.addAnimalButton.Hide();
+                        animalUC.deleteAnimalButton.Hide();
+                        mainForm.Show();
+                        this.Close();
+                        break;
+                    case "Admin":
+                        mainForm.Show();
+                        this.Close();
+                        break;
+                }
             }
             else
             {
-                switch (employee.Position)
-                {
-                    case "ProfessionalCaregiver":
-                        // redirect to + give access to..
-                        break;
-                    case "SecondaryCaregiver":
-                        // redirect to + give access to..
-                        break;
-                    case "Admin":
-                        // redirect to + give access to..
-                        break;
-                }
-            }*/
+                MessageBox.Show("Wrong login details.");
+            }
         }
 
         private void Login_Load(object sender, EventArgs e)
         {
-            LoginManager loginmanager = new LoginManager();
-            EmployeeManager emp = new EmployeeManager();
-            emp.AddEmployee("employee@test.com", "password123", loginmanager.positions[0]);
-            emp.AddEmployee("employee2@test.com", "123456", loginmanager.positions[1]);
-            emp.AddEmployee("admin@test.com", "password321", loginmanager.positions[2]);
         }
     }
 }

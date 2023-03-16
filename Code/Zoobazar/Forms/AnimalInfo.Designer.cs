@@ -30,8 +30,6 @@
         {
             this.logPanel = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.addLogLabel = new System.Windows.Forms.Label();
-            this.newLogTB = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.speciesLabel = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -43,22 +41,35 @@
             this.label9 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.dietPanel = new System.Windows.Forms.Panel();
-            this.dietTB = new System.Windows.Forms.TextBox();
             this.dietLabel = new System.Windows.Forms.Label();
             this.editAnimalBT = new System.Windows.Forms.Button();
             this.ageLabel = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.nameTB = new System.Windows.Forms.TextBox();
-            this.tagTB = new System.Windows.Forms.TextBox();
-            this.ageTB = new System.Windows.Forms.TextBox();
-            this.speciesTB = new System.Windows.Forms.TextBox();
-            this.domainTB = new System.Windows.Forms.TextBox();
-            this.defaultDietRB = new System.Windows.Forms.RadioButton();
+            this.editAnimalPanel = new System.Windows.Forms.Panel();
+            this.submitBT = new System.Windows.Forms.Button();
             this.specialDietRB = new System.Windows.Forms.RadioButton();
-            this.submitAnimalBT = new System.Windows.Forms.Button();
+            this.defaultDietRB = new System.Windows.Forms.RadioButton();
+            this.domainTB = new System.Windows.Forms.TextBox();
+            this.speciesTB = new System.Windows.Forms.TextBox();
+            this.ageTB = new System.Windows.Forms.TextBox();
+            this.tagTB = new System.Windows.Forms.TextBox();
+            this.nameTB = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.dietTB = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
+            this.label18 = new System.Windows.Forms.Label();
+            this.panel6 = new System.Windows.Forms.Panel();
+            this.label19 = new System.Windows.Forms.Label();
+            this.logTB = new System.Windows.Forms.TextBox();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
-            this.dietPanel.SuspendLayout();
+            this.editAnimalPanel.SuspendLayout();
+            this.panel4.SuspendLayout();
+            this.panel6.SuspendLayout();
             this.SuspendLayout();
             // 
             // logPanel
@@ -75,31 +86,10 @@
             // 
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
             this.panel2.Controls.Add(this.logPanel);
-            this.panel2.Controls.Add(this.addLogLabel);
-            this.panel2.Controls.Add(this.newLogTB);
             this.panel2.Location = new System.Drawing.Point(404, 16);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(289, 327);
             this.panel2.TabIndex = 1;
-            // 
-            // addLogLabel
-            // 
-            this.addLogLabel.AutoSize = true;
-            this.addLogLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.addLogLabel.Location = new System.Drawing.Point(3, 7);
-            this.addLogLabel.Name = "addLogLabel";
-            this.addLogLabel.Size = new System.Drawing.Size(113, 20);
-            this.addLogLabel.TabIndex = 1;
-            this.addLogLabel.Text = "Add a new log:";
-            // 
-            // newLogTB
-            // 
-            this.newLogTB.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.newLogTB.Location = new System.Drawing.Point(3, 30);
-            this.newLogTB.Multiline = true;
-            this.newLogTB.Name = "newLogTB";
-            this.newLogTB.Size = new System.Drawing.Size(283, 294);
-            this.newLogTB.TabIndex = 0;
             // 
             // label1
             // 
@@ -199,19 +189,10 @@
             // dietPanel
             // 
             this.dietPanel.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.dietPanel.Controls.Add(this.dietTB);
             this.dietPanel.Location = new System.Drawing.Point(3, 3);
             this.dietPanel.Name = "dietPanel";
             this.dietPanel.Size = new System.Drawing.Size(358, 134);
             this.dietPanel.TabIndex = 0;
-            // 
-            // dietTB
-            // 
-            this.dietTB.Location = new System.Drawing.Point(0, 0);
-            this.dietTB.Multiline = true;
-            this.dietTB.Name = "dietTB";
-            this.dietTB.Size = new System.Drawing.Size(358, 134);
-            this.dietTB.TabIndex = 0;
             // 
             // dietLabel
             // 
@@ -252,88 +233,210 @@
             this.label4.TabIndex = 15;
             this.label4.Text = "Age:";
             // 
-            // nameTB
+            // editAnimalPanel
             // 
-            this.nameTB.Location = new System.Drawing.Point(84, 16);
-            this.nameTB.Name = "nameTB";
-            this.nameTB.Size = new System.Drawing.Size(155, 27);
-            this.nameTB.TabIndex = 16;
+            this.editAnimalPanel.Controls.Add(this.submitBT);
+            this.editAnimalPanel.Controls.Add(this.specialDietRB);
+            this.editAnimalPanel.Controls.Add(this.defaultDietRB);
+            this.editAnimalPanel.Controls.Add(this.domainTB);
+            this.editAnimalPanel.Controls.Add(this.speciesTB);
+            this.editAnimalPanel.Controls.Add(this.ageTB);
+            this.editAnimalPanel.Controls.Add(this.tagTB);
+            this.editAnimalPanel.Controls.Add(this.nameTB);
+            this.editAnimalPanel.Controls.Add(this.label6);
+            this.editAnimalPanel.Controls.Add(this.panel4);
+            this.editAnimalPanel.Controls.Add(this.label11);
+            this.editAnimalPanel.Controls.Add(this.label13);
+            this.editAnimalPanel.Controls.Add(this.label15);
+            this.editAnimalPanel.Controls.Add(this.label17);
+            this.editAnimalPanel.Controls.Add(this.label18);
+            this.editAnimalPanel.Controls.Add(this.panel6);
+            this.editAnimalPanel.Location = new System.Drawing.Point(-6, -1);
+            this.editAnimalPanel.Name = "editAnimalPanel";
+            this.editAnimalPanel.Size = new System.Drawing.Size(728, 405);
+            this.editAnimalPanel.TabIndex = 24;
             // 
-            // tagTB
+            // submitBT
             // 
-            this.tagTB.Location = new System.Drawing.Point(84, 49);
-            this.tagTB.Name = "tagTB";
-            this.tagTB.Size = new System.Drawing.Size(155, 27);
-            this.tagTB.TabIndex = 17;
-            // 
-            // ageTB
-            // 
-            this.ageTB.Location = new System.Drawing.Point(84, 82);
-            this.ageTB.Name = "ageTB";
-            this.ageTB.Size = new System.Drawing.Size(155, 27);
-            this.ageTB.TabIndex = 18;
-            // 
-            // speciesTB
-            // 
-            this.speciesTB.Location = new System.Drawing.Point(84, 115);
-            this.speciesTB.Name = "speciesTB";
-            this.speciesTB.Size = new System.Drawing.Size(155, 27);
-            this.speciesTB.TabIndex = 19;
-            // 
-            // domainTB
-            // 
-            this.domainTB.Location = new System.Drawing.Point(84, 148);
-            this.domainTB.Name = "domainTB";
-            this.domainTB.Size = new System.Drawing.Size(155, 27);
-            this.domainTB.TabIndex = 20;
-            // 
-            // defaultDietRB
-            // 
-            this.defaultDietRB.AutoSize = true;
-            this.defaultDietRB.Location = new System.Drawing.Point(124, 217);
-            this.defaultDietRB.Name = "defaultDietRB";
-            this.defaultDietRB.Size = new System.Drawing.Size(79, 24);
-            this.defaultDietRB.TabIndex = 21;
-            this.defaultDietRB.TabStop = true;
-            this.defaultDietRB.Text = "Default";
-            this.defaultDietRB.UseVisualStyleBackColor = true;
+            this.submitBT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.submitBT.Location = new System.Drawing.Point(411, 352);
+            this.submitBT.Name = "submitBT";
+            this.submitBT.Size = new System.Drawing.Size(289, 28);
+            this.submitBT.TabIndex = 46;
+            this.submitBT.Text = "Submit";
+            this.submitBT.UseVisualStyleBackColor = false;
+            this.submitBT.Click += new System.EventHandler(this.submitBT_Click);
             // 
             // specialDietRB
             // 
             this.specialDietRB.AutoSize = true;
-            this.specialDietRB.Location = new System.Drawing.Point(209, 217);
+            this.specialDietRB.Location = new System.Drawing.Point(216, 218);
             this.specialDietRB.Name = "specialDietRB";
             this.specialDietRB.Size = new System.Drawing.Size(78, 24);
-            this.specialDietRB.TabIndex = 22;
+            this.specialDietRB.TabIndex = 45;
             this.specialDietRB.TabStop = true;
             this.specialDietRB.Text = "Special";
             this.specialDietRB.UseVisualStyleBackColor = true;
             // 
-            // submitAnimalBT
+            // defaultDietRB
             // 
-            this.submitAnimalBT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.submitAnimalBT.Location = new System.Drawing.Point(404, 354);
-            this.submitAnimalBT.Name = "submitAnimalBT";
-            this.submitAnimalBT.Size = new System.Drawing.Size(289, 28);
-            this.submitAnimalBT.TabIndex = 23;
-            this.submitAnimalBT.Text = "Submit";
-            this.submitAnimalBT.UseVisualStyleBackColor = false;
-            this.submitAnimalBT.Click += new System.EventHandler(this.submitAnimalBT_Click);
+            this.defaultDietRB.AutoSize = true;
+            this.defaultDietRB.Location = new System.Drawing.Point(131, 218);
+            this.defaultDietRB.Name = "defaultDietRB";
+            this.defaultDietRB.Size = new System.Drawing.Size(79, 24);
+            this.defaultDietRB.TabIndex = 44;
+            this.defaultDietRB.TabStop = true;
+            this.defaultDietRB.Text = "Default";
+            this.defaultDietRB.UseVisualStyleBackColor = true;
+            // 
+            // domainTB
+            // 
+            this.domainTB.Location = new System.Drawing.Point(97, 145);
+            this.domainTB.Name = "domainTB";
+            this.domainTB.Size = new System.Drawing.Size(155, 27);
+            this.domainTB.TabIndex = 43;
+            // 
+            // speciesTB
+            // 
+            this.speciesTB.Location = new System.Drawing.Point(97, 112);
+            this.speciesTB.Name = "speciesTB";
+            this.speciesTB.Size = new System.Drawing.Size(155, 27);
+            this.speciesTB.TabIndex = 42;
+            // 
+            // ageTB
+            // 
+            this.ageTB.Location = new System.Drawing.Point(97, 79);
+            this.ageTB.Name = "ageTB";
+            this.ageTB.Size = new System.Drawing.Size(155, 27);
+            this.ageTB.TabIndex = 41;
+            // 
+            // tagTB
+            // 
+            this.tagTB.Location = new System.Drawing.Point(97, 46);
+            this.tagTB.Name = "tagTB";
+            this.tagTB.Size = new System.Drawing.Size(155, 27);
+            this.tagTB.TabIndex = 40;
+            // 
+            // nameTB
+            // 
+            this.nameTB.Location = new System.Drawing.Point(97, 13);
+            this.nameTB.Name = "nameTB";
+            this.nameTB.Size = new System.Drawing.Size(155, 27);
+            this.nameTB.TabIndex = 39;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label6.Location = new System.Drawing.Point(19, 86);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(41, 20);
+            this.label6.TabIndex = 38;
+            this.label6.Text = "Age:";
+            // 
+            // panel4
+            // 
+            this.panel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.panel4.Controls.Add(this.dietTB);
+            this.panel4.Location = new System.Drawing.Point(19, 243);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(364, 140);
+            this.panel4.TabIndex = 34;
+            // 
+            // dietTB
+            // 
+            this.dietTB.Location = new System.Drawing.Point(3, 3);
+            this.dietTB.Multiline = true;
+            this.dietTB.Name = "dietTB";
+            this.dietTB.Size = new System.Drawing.Size(358, 134);
+            this.dietTB.TabIndex = 0;
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label11.Location = new System.Drawing.Point(19, 220);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(97, 20);
+            this.label11.TabIndex = 33;
+            this.label11.Text = "Current diet:";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label13.Location = new System.Drawing.Point(19, 152);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(68, 20);
+            this.label13.TabIndex = 31;
+            this.label13.Text = "Domain:";
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label15.Location = new System.Drawing.Point(19, 119);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(64, 20);
+            this.label15.TabIndex = 29;
+            this.label15.Text = "Species:";
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label17.Location = new System.Drawing.Point(19, 53);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(38, 20);
+            this.label17.TabIndex = 27;
+            this.label17.Text = "Tag:";
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label18.Location = new System.Drawing.Point(19, 20);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(55, 20);
+            this.label18.TabIndex = 25;
+            this.label18.Text = "Name:";
+            // 
+            // panel6
+            // 
+            this.panel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.panel6.Controls.Add(this.label19);
+            this.panel6.Controls.Add(this.logTB);
+            this.panel6.Location = new System.Drawing.Point(411, 17);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(289, 327);
+            this.panel6.TabIndex = 24;
+            // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label19.Location = new System.Drawing.Point(3, 7);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(113, 20);
+            this.label19.TabIndex = 1;
+            this.label19.Text = "Add a new log:";
+            // 
+            // logTB
+            // 
+            this.logTB.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.logTB.Location = new System.Drawing.Point(3, 30);
+            this.logTB.Multiline = true;
+            this.logTB.Name = "logTB";
+            this.logTB.Size = new System.Drawing.Size(283, 294);
+            this.logTB.TabIndex = 0;
             // 
             // AnimalInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(715, 394);
-            this.Controls.Add(this.submitAnimalBT);
-            this.Controls.Add(this.specialDietRB);
-            this.Controls.Add(this.defaultDietRB);
-            this.Controls.Add(this.domainTB);
-            this.Controls.Add(this.speciesTB);
-            this.Controls.Add(this.ageTB);
-            this.Controls.Add(this.tagTB);
-            this.Controls.Add(this.nameTB);
+            this.ClientSize = new System.Drawing.Size(718, 401);
+            this.Controls.Add(this.editAnimalPanel);
             this.Controls.Add(this.ageLabel);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.editAnimalBT);
@@ -353,10 +456,13 @@
             this.Text = "AnimalInfo";
             this.Load += new System.EventHandler(this.AnimalInfo_Load);
             this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
-            this.dietPanel.ResumeLayout(false);
-            this.dietPanel.PerformLayout();
+            this.editAnimalPanel.ResumeLayout(false);
+            this.editAnimalPanel.PerformLayout();
+            this.panel4.ResumeLayout(false);
+            this.panel4.PerformLayout();
+            this.panel6.ResumeLayout(false);
+            this.panel6.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -381,16 +487,25 @@
         private Button editAnimalBT;
         private Label ageLabel;
         private Label label4;
-        private TextBox nameTB;
-        private TextBox tagTB;
-        private TextBox ageTB;
-        private TextBox speciesTB;
-        private TextBox domainTB;
-        private TextBox dietTB;
-        private RadioButton defaultDietRB;
+        private Panel editAnimalPanel;
+        private Button submitBT;
         private RadioButton specialDietRB;
-        private Button submitAnimalBT;
-        private Label addLogLabel;
-        private TextBox newLogTB;
+        private RadioButton defaultDietRB;
+        private TextBox domainTB;
+        private TextBox speciesTB;
+        private TextBox ageTB;
+        private TextBox tagTB;
+        private TextBox nameTB;
+        private Label label6;
+        private Panel panel4;
+        private TextBox dietTB;
+        private Label label11;
+        private Label label13;
+        private Label label15;
+        private Label label17;
+        private Label label18;
+        private Panel panel6;
+        private Label label19;
+        private TextBox logTB;
     }
 }

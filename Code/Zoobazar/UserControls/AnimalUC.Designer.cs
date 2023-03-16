@@ -37,7 +37,7 @@
             // 
             // listBox1
             // 
-            this.listBox1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.listBox1.BackColor = System.Drawing.Color.White;
             this.listBox1.FormattingEnabled = true;
             this.listBox1.ItemHeight = 20;
             this.listBox1.Items.AddRange(new object[] {
@@ -74,7 +74,7 @@
             // 
             // animalSearchTB
             // 
-            this.animalSearchTB.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.animalSearchTB.BackColor = System.Drawing.Color.White;
             this.animalSearchTB.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.animalSearchTB.Location = new System.Drawing.Point(81, 50);
             this.animalSearchTB.Name = "animalSearchTB";
@@ -96,7 +96,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.Controls.Add(this.deleteAnimalBT);
             this.Controls.Add(this.animalSearchTB);
             this.Controls.Add(this.addAnimalBT);

@@ -200,6 +200,7 @@
             this.submit1BT.TabIndex = 16;
             this.submit1BT.Text = "Submit";
             this.submit1BT.UseVisualStyleBackColor = true;
+            this.submit1BT.Click += new System.EventHandler(this.submit1BT_Click);
             // 
             // label7
             // 
@@ -234,7 +235,11 @@
             this.Controls.Add(this.textBox3);
             this.Controls.Add(this.textBox2);
             this.Controls.Add(this.textBox1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "AddAnimal";
+            this.ShowIcon = false;
             this.Text = "AddAnimal";
             this.ResumeLayout(false);
             this.PerformLayout();
