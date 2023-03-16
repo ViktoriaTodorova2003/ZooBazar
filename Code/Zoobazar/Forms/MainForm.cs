@@ -25,7 +25,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 			btnAssignTask.FlatStyle = FlatStyle.Flat;
 			btnAssignTask.FlatAppearance.BorderSize = 0;
 
-			animaluc1.Hide();
+			//animaluc1.Hide();
 
 		}
 
@@ -37,6 +37,20 @@ namespace ZooBazaar.Forms__Presentation_layer_
 		private void animaluc1_Load(object sender, EventArgs e)
 		{
 
+		}
+
+		private void btnAssignTask_Click(object sender, EventArgs e)
+		{
+			panel.Controls.Clear();
+			var uc = new AssignTask { Dock = DockStyle.Fill };
+			panel.Controls.Add(uc);
+		}
+
+		private void btnCheckTasks_Click(object sender, EventArgs e)
+		{
+			panel.Controls.Clear();
+			var uc = new CheckTasks { Dock = DockStyle.Fill };
+			panel.Controls.Add(uc);
 		}
 	}
 }

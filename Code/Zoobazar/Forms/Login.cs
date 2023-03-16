@@ -22,7 +22,10 @@ namespace ZooBazaar
 
         private void loginBT_Click(object sender, EventArgs e)
         {
-            MainForm mainForm = new MainForm();
+           MainForm mainForm= new MainForm();
+            this.Close();
+            mainForm.Show();
+/*            MainForm mainForm = new MainForm();
             AnimalUC animalUC = new AnimalUC();
             LoginManager loginManager = new LoginManager();
 
@@ -51,7 +54,7 @@ namespace ZooBazaar
             else
             {
                 MessageBox.Show("Wrong login details.");
-            }
+            }*/
         }
 
         private void Login_Load(object sender, EventArgs e)
