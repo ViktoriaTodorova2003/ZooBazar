@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ZooBazaar.Forms__Presentation_layer_;
 using ZooBazaar.Model__Business_layer_.Users;
 
 namespace ZooBazaar
@@ -20,8 +21,10 @@ namespace ZooBazaar
 
         private void loginBT_Click(object sender, EventArgs e)
         {
+            MainForm mainForm = new MainForm();
+            mainForm.Show();
             LoginManager loginManager = new LoginManager();
-            Employee employee = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
+          /*  Employee employee = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
 
             if(employee == null)
             {
@@ -32,16 +35,16 @@ namespace ZooBazaar
                 switch (employee.Position)
                 {
                     case "ProfessionalCaregiver":
-                        //redirect to 
+                        // redirect to + give access to..
                         break;
                     case "SecondaryCaregiver":
-                        //redirect to
+                        // redirect to + give access to..
                         break;
                     case "Admin":
-                        //Redirect to
+                        // redirect to + give access to..
                         break;
                 }
-            }
+            }*/
         }
 
         private void Login_Load(object sender, EventArgs e)

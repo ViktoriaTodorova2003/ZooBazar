@@ -24,6 +24,13 @@ namespace ZooBazaar.Forms__Presentation_layer_
 			btnCheckTasks.FlatAppearance.BorderSize = 0;
 			btnAssignTask.FlatStyle = FlatStyle.Flat;
 			btnAssignTask.FlatAppearance.BorderSize = 0;
+
+			animaluc1.Hide();
+		}
+
+		private void btnAnimals_Click(object sender, EventArgs e)
+		{
+			animaluc1.Show();
 		}
 	}
 }
