@@ -8,3 +8,4 @@ D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.c
 D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.csproj.CoreCompileInputs.cache
 D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.exe
 D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.pdb
+D:\Fontys\ZooBazar\ZooBazarCodeGit\zoobazar\Code\ZooBazaar\obj\Debug\ZooBazaar.Login.resources
