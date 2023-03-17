@@ -25,7 +25,6 @@ namespace ZooBazaar.Forms__Presentation_layer_
 			btnCheckTasks.FlatAppearance.BorderSize = 0;
 			btnAssignTask.FlatStyle = FlatStyle.Flat;
 			btnAssignTask.FlatAppearance.BorderSize = 0;
-
 			//animaluc1.Hide();
 
 		}
@@ -33,8 +32,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 		private void btnAnimals_Click(object sender, EventArgs e)
 		{
             panel.Controls.Clear();
-            var uc = new  AnimalUC{ Dock = DockStyle.Fill };
-            panel.Controls.Add(uc);
+            panel.Controls.Add(new AnimalUC { Dock = DockStyle.Fill });
         }
 
 		private void animaluc1_Load(object sender, EventArgs e)
@@ -44,30 +42,26 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
 		private void btnAssignTask_Click(object sender, EventArgs e)
 		{
-			panel.Controls.Clear();
-			var uc = new AssignTask { Dock = DockStyle.Fill };
-			panel.Controls.Add(uc);
+			panel.Controls.Clear();	
+			panel.Controls.Add(new AssignTask { Dock = DockStyle.Fill });
 		}
 
 		private void btnCheckTasks_Click(object sender, EventArgs e)
 		{
 			panel.Controls.Clear();
-			var uc = new CheckTasks { Dock = DockStyle.Fill };
-			panel.Controls.Add(uc);
+			panel.Controls.Add(new CheckTasks { Dock = DockStyle.Fill });
 		}
 
 		private void btnHome_Click(object sender, EventArgs e)
 		{
             panel.Controls.Clear();
-            var uc = new HomeUC { Dock = DockStyle.Fill };
-            panel.Controls.Add(uc);
+            panel.Controls.Add(new HomeUC { Dock = DockStyle.Fill });
         }
 
 		private void MainForm_Load(object sender, EventArgs e)
 		{
             panel.Controls.Clear();
-            var uc = new HomeUC { Dock = DockStyle.Fill };
-            panel.Controls.Add(uc);
+            panel.Controls.Add(new HomeUC { Dock = DockStyle.Fill });
         }
 	}
 }
