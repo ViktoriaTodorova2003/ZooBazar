@@ -8,6 +8,7 @@ using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ZooBazaar.UserControls;
 
 namespace ZooBazaar.Forms__Presentation_layer_
 {
@@ -31,8 +32,10 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
 		private void btnAnimals_Click(object sender, EventArgs e)
 		{
-			animaluc1.Show();
-		}
+            panel.Controls.Clear();
+            var uc = new  AnimalUC{ Dock = DockStyle.Fill };
+            panel.Controls.Add(uc);
+        }
 
 		private void animaluc1_Load(object sender, EventArgs e)
 		{
@@ -52,5 +55,12 @@ namespace ZooBazaar.Forms__Presentation_layer_
 			var uc = new CheckTasks { Dock = DockStyle.Fill };
 			panel.Controls.Add(uc);
 		}
+
+		private void btnHome_Click(object sender, EventArgs e)
+		{
+            panel.Controls.Clear();
+            var uc = new HomeUC { Dock = DockStyle.Fill };
+            panel.Controls.Add(uc);
+        }
 	}
 }

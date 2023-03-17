@@ -33,6 +33,8 @@
             this.loginBT = new System.Windows.Forms.Button();
             this.emailLB = new System.Windows.Forms.Label();
             this.passwordLB = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // emailTB
@@ -86,21 +88,33 @@
             this.passwordLB.TabIndex = 4;
             this.passwordLB.Text = "Password:";
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.annie_spratt_hX_hf2lPpUU_unsplash_removebg_preview1;
+            this.pictureBox1.Location = new System.Drawing.Point(-6, 70);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(581, 187);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 5;
+            this.pictureBox1.TabStop = false;
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.ClientSize = new System.Drawing.Size(599, 377);
+            this.ClientSize = new System.Drawing.Size(602, 321);
             this.Controls.Add(this.passwordLB);
             this.Controls.Add(this.emailLB);
             this.Controls.Add(this.loginBT);
             this.Controls.Add(this.passwordTB);
             this.Controls.Add(this.emailTB);
+            this.Controls.Add(this.pictureBox1);
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "Login";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Login_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -113,6 +127,7 @@
         private System.Windows.Forms.Button loginBT;
         private System.Windows.Forms.Label emailLB;
         private System.Windows.Forms.Label passwordLB;
+        private PictureBox pictureBox1;
     }
 }
 

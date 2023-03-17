@@ -33,6 +33,8 @@
             this.addAnimalBT = new System.Windows.Forms.Button();
             this.animalSearchTB = new System.Windows.Forms.TextBox();
             this.deleteAnimalBT = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // listBox1
@@ -92,6 +94,16 @@
             this.deleteAnimalBT.UseVisualStyleBackColor = false;
             this.deleteAnimalBT.Click += new System.EventHandler(this.deleteAnimalBT_Click);
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.wood;
+            this.pictureBox1.Location = new System.Drawing.Point(-6, -3);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(814, 407);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 5;
+            this.pictureBox1.TabStop = false;
+            // 
             // AnimalUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -102,8 +114,10 @@
             this.Controls.Add(this.addAnimalBT);
             this.Controls.Add(this.animalSearchBT);
             this.Controls.Add(this.listBox1);
+            this.Controls.Add(this.pictureBox1);
             this.Name = "AnimalUC";
             this.Size = new System.Drawing.Size(803, 401);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -116,5 +130,6 @@
         private Button addAnimalBT;
         private TextBox animalSearchTB;
         private Button deleteAnimalBT;
+        private PictureBox pictureBox1;
     }
 }

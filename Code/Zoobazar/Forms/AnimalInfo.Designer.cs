@@ -65,11 +65,17 @@
             this.panel6 = new System.Windows.Forms.Panel();
             this.label19 = new System.Windows.Forms.Label();
             this.logTB = new System.Windows.Forms.TextBox();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.editAnimalPanel.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
             // logPanel
@@ -251,6 +257,8 @@
             this.editAnimalPanel.Controls.Add(this.label17);
             this.editAnimalPanel.Controls.Add(this.label18);
             this.editAnimalPanel.Controls.Add(this.panel6);
+            this.editAnimalPanel.Controls.Add(this.panel1);
+            this.editAnimalPanel.Controls.Add(this.pictureBox1);
             this.editAnimalPanel.Location = new System.Drawing.Point(-6, -1);
             this.editAnimalPanel.Name = "editAnimalPanel";
             this.editAnimalPanel.Size = new System.Drawing.Size(728, 405);
@@ -430,12 +438,46 @@
             this.logTB.Size = new System.Drawing.Size(283, 294);
             this.logTB.TabIndex = 0;
             // 
+            // panel1
+            // 
+            this.panel1.Location = new System.Drawing.Point(12, 6);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(707, 390);
+            this.panel1.TabIndex = 48;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.wood;
+            this.pictureBox1.Location = new System.Drawing.Point(-16, -14);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(784, 417);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 47;
+            this.pictureBox1.TabStop = false;
+            // 
+            // panel5
+            // 
+            this.panel5.Location = new System.Drawing.Point(6, 5);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(707, 390);
+            this.panel5.TabIndex = 50;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::ZooBazaar.Properties.Resources.wood;
+            this.pictureBox2.Location = new System.Drawing.Point(-22, -15);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(784, 417);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox2.TabIndex = 49;
+            this.pictureBox2.TabStop = false;
+            // 
             // AnimalInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(718, 401);
+            this.ClientSize = new System.Drawing.Size(718, 400);
             this.Controls.Add(this.editAnimalPanel);
             this.Controls.Add(this.ageLabel);
             this.Controls.Add(this.label4);
@@ -452,6 +494,8 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.panel2);
+            this.Controls.Add(this.panel5);
+            this.Controls.Add(this.pictureBox2);
             this.Name = "AnimalInfo";
             this.Text = "AnimalInfo";
             this.Load += new System.EventHandler(this.AnimalInfo_Load);
@@ -463,6 +507,8 @@
             this.panel4.PerformLayout();
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -507,5 +553,9 @@
         private Panel panel6;
         private Label label19;
         private TextBox logTB;
+        private Panel panel1;
+        private PictureBox pictureBox1;
+        private Panel panel5;
+        private PictureBox pictureBox2;
     }
 }
