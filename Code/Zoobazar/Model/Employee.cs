@@ -8,17 +8,17 @@ namespace ZooBazaar.Model__Business_layer_.Users
 {
     public class Employee
     {
-        public int Id { get; set; }
-        public string Email { get; set; }
-        public string password { get; set; }
-        public string Position { get; set; }
+        public int Id { get; private set; }
+        public string Email { get; private set; }
+        public string Name { get; private set; }
+        public string password { get; private set; }
+        public string Position { get; private set; }
 
-        public Employee() { }
-
-        public Employee(int id, string email, string password, string position) 
+        public Employee(int id, string email,string name, string password, string position) 
         { 
             this.Id = id;
             this.Email = email;
+            this.Name = name;
             this.password = password;
             this.Position = position;
         }
@@ -36,6 +36,11 @@ namespace ZooBazaar.Model__Business_layer_.Users
         public void ChangePosition(string newPosition)
         {
             this.Position = newPosition;
+        }
+
+        public override string ToString()
+        {
+            return $"{Name}";
         }
     }
 }
