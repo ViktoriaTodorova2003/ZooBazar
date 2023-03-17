@@ -11,23 +11,22 @@ namespace ZooBazaar.Operations__Persistance_layer_
 {
     internal class UserRepository
     {
-        LoginManager loginManager = new LoginManager(); 
+        Employee emp;
 
 
-        public bool CheckLogin(string email, string password)
+        public Employee CheckLogin(string email, string password)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = $"SELECT * FROM Employee WHERE email = '{email}' AND password = '{password};";
+                string sql = $"SELECT * FROM Employee WHERE Email = '{email}' AND Password = '{password}';";
                 SqlCommand cmd = new SqlCommand(sql, conn);
-                //   conn.Open();
+                conn.Open();
                 SqlDataReader reader = cmd.ExecuteReader();
                 if (reader.Read())
                 {
-                    loginManager.CurrentEmployeePosition = (string)(reader["Position"]);
-                    return true;
+                    emp = new Employee((int)reader["Id"], (string)reader["Email"], (string)reader["Password"], (string)reader["Position"]);
                 }
-                return false;
+                return emp;
             }
         }
     }

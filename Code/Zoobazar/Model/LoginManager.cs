@@ -10,31 +10,25 @@ namespace ZooBazaar.Model__Business_layer_.Users
 {
     internal class LoginManager
     {
-        UserRepository userRepository = new UserRepository();
-        public string CurrentEmployeePosition { get; set; }
-
+        UserRepository userRepository;
+        private MD5CryptoServiceProvider MD5;
         public string[] positions = new string[3] { "ProfessionalCaregiver", "SecondaryCaregiver", "Admin" };
 
-        public bool CheckLogin(string email, string password)
+        public Employee CheckLogin(string email, string password)
         {
-            bool result = userRepository.CheckLogin(email, HashPassword(password));
-            if (result)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            userRepository = new UserRepository();
+            return userRepository.CheckLogin(email, HashPassword(password));
         }
 
         public string HashPassword(string password)
         {
-            byte[] inputBytes = Encoding.UTF8.GetBytes(password);
-            SHA256 sha256 = SHA256.Create();
-            byte[] hashBytes = sha256.ComputeHash(inputBytes);
-            string hashString = BitConverter.ToString(hashBytes);
-            return hashString;
+            using (MD5 = new MD5CryptoServiceProvider())
+            {
+                UTF8Encoding utf8Encoding = new UTF8Encoding();
+                byte[] passwordBytes = utf8Encoding.GetBytes(password);
+                byte[] passwordBytesArray = MD5.ComputeHash(passwordBytes);
+                return Convert.ToBase64String(passwordBytesArray);
+            }
         }
     }
 }

@@ -22,41 +22,37 @@ namespace ZooBazaar
 
         private void loginBT_Click(object sender, EventArgs e)
         {
-        
-        
+       
             MainForm mainForm = new MainForm();
-            mainForm.Show();
-            this.Close();
-            /*            MainForm mainForm = new MainForm();
-                        AnimalUC animalUC = new AnimalUC();
-                        LoginManager loginManager = new LoginManager();
+            AnimalUC animalUC = new AnimalUC();
+            LoginManager loginManager = new LoginManager();
 
-                        bool result = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
+            Employee emp = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
 
-                        if (result)
-                        {
-                            switch (loginManager.CurrentEmployeePosition)
-                            {
-                                case "ProfessionalCaregiver":
-                                    mainForm.Show();
-                                    this.Close();
-                                    break;
-                                case "SecondaryCaregiver":
-                                    animalUC.addAnimalButton.Hide();
-                                    animalUC.deleteAnimalButton.Hide();
-                                    mainForm.Show();
-                                    this.Close();
-                                    break;
-                                case "Admin":
-                                    mainForm.Show();
-                                    this.Close();
-                                    break;
-                            }
-                        }
-                        else
-                        {
-                            MessageBox.Show("Wrong login details.");
-                        }*/
+            if (emp == null)
+            {
+                MessageBox.Show("Wrong login details.");
+            }
+            else
+            {
+                switch (emp.Position)
+                {
+                    case "ProfessionalCaregiver":
+                        mainForm.Show();
+                        this.Close();
+                        break;
+                    case "SecondaryCaregiver":
+                        animalUC.addAnimalButton.Hide();
+                        animalUC.deleteAnimalButton.Hide();
+                        mainForm.Show();
+                        this.Close();
+                        break;
+                    case "Admin":
+                        mainForm.Show();
+                        this.Close();
+                        break;
+                }
+            }
         }
 
         private void Login_Load(object sender, EventArgs e)

@@ -8,10 +8,12 @@ namespace ZooBazaar.Model__Business_layer_.Users
 {
     public class Employee
     {
-        public int Id { get; private set; }
-        public string Email { get; private set; }
-        public string password { get; private set; }
-        public string Position { get; private set; }
+        public int Id { get; set; }
+        public string Email { get; set; }
+        public string password { get; set; }
+        public string Position { get; set; }
+
+        public Employee() { }
 
         public Employee(int id, string email, string password, string position) 
         { 
