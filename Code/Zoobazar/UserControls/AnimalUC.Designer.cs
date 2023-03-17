@@ -34,6 +34,7 @@
             this.animalSearchTB = new System.Windows.Forms.TextBox();
             this.deleteAnimalBT = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.panel2 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -99,10 +100,18 @@
             this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.wood;
             this.pictureBox1.Location = new System.Drawing.Point(-6, -3);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(814, 407);
+            this.pictureBox1.Size = new System.Drawing.Size(823, 404);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 5;
             this.pictureBox1.TabStop = false;
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.panel2.Location = new System.Drawing.Point(77, 84);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(440, 237);
+            this.panel2.TabIndex = 35;
             // 
             // AnimalUC
             // 
@@ -114,6 +123,7 @@
             this.Controls.Add(this.addAnimalBT);
             this.Controls.Add(this.animalSearchBT);
             this.Controls.Add(this.listBox1);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.pictureBox1);
             this.Name = "AnimalUC";
             this.Size = new System.Drawing.Size(803, 401);
@@ -131,5 +141,6 @@
         private TextBox animalSearchTB;
         private Button deleteAnimalBT;
         private PictureBox pictureBox1;
+        private Panel panel2;
     }
 }

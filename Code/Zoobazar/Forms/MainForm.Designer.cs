@@ -123,6 +123,7 @@
             this.Controls.Add(this.usercontrolPanel);
             this.Name = "MainForm";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.MainForm_Load);
             this.plNavBar.ResumeLayout(false);
             this.usercontrolPanel.ResumeLayout(false);
             this.ResumeLayout(false);

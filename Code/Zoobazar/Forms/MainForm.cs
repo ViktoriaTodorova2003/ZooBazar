@@ -62,5 +62,12 @@ namespace ZooBazaar.Forms__Presentation_layer_
             var uc = new HomeUC { Dock = DockStyle.Fill };
             panel.Controls.Add(uc);
         }
+
+		private void MainForm_Load(object sender, EventArgs e)
+		{
+            panel.Controls.Clear();
+            var uc = new HomeUC { Dock = DockStyle.Fill };
+            panel.Controls.Add(uc);
+        }
 	}
 }

@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ZooBazaar.Forms;
 
 namespace ZooBazaar.UserControls
 {
@@ -27,7 +28,8 @@ namespace ZooBazaar.UserControls
 
         private void listBox1_DoubleClick(object sender, EventArgs e)
         {
-
+            MyTasks myTasks = new MyTasks();
+            myTasks.Show();
         }
 
         private void accountSettingsBT_Click(object sender, EventArgs e)

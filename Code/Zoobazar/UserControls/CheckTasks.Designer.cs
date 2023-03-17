@@ -110,7 +110,7 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.panel2.Location = new System.Drawing.Point(27, 24);
+            this.panel2.Location = new System.Drawing.Point(27, 25);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(747, 355);
             this.panel2.TabIndex = 34;
