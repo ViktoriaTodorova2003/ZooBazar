@@ -11,9 +11,9 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
     {
         JobRepository jobRepository = new JobRepository();
 
-        public void AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, string location, string name, string description, string status)
+        public void AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, string name, string description, string status)
         {
-            jobRepository.AddJob(startDate, endDate, assignedTo, location, name, description, status);
+            jobRepository.AddJob(startDate, endDate, assignedTo, name, description, status);
         }
 
         public void EditJob(Job job)

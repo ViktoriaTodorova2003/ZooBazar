@@ -31,7 +31,6 @@ namespace ZooBazaar.Operations__Persistance_layer_
                     job.EndDate = dr.GetDateTime("EndDate");
                     job.Name = dr.GetString("Name");
                     job.Description = dr.GetString("Description");
-                    job.Location = dr.GetString("Location");
                     job.Status = dr.GetString("Status");
                     jobs.Add(job);
                 }
@@ -39,17 +38,16 @@ namespace ZooBazaar.Operations__Persistance_layer_
             return jobs;
         }
 
-        public void AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, string location, string name, string description, string status)
+        public void AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, string name, string description, string status)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
-                string sql = "INSERT INTO Tasks(StartDate, EndDate, AssignedTo, Location, Name, Description, Status) VALUES(@StartDate, @EndDate, @AssignedTo, @Name, @Description, @Status)";
+                string sql = "INSERT INTO Tasks(StartDate, EndDate, Assignee,  Name, Description, Status) VALUES(@StartDate, @EndDate, @Assignee, @Name, @Description, @Status)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("StartDate", startDate);
                 cmd.Parameters.AddWithValue("EndDate", endDate);
-                cmd.Parameters.AddWithValue("AssignedTo", assignedTo);
-                cmd.Parameters.AddWithValue("Location", location);
+                cmd.Parameters.AddWithValue("Assignee", assignedTo.Id);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
@@ -61,14 +59,13 @@ namespace ZooBazaar.Operations__Persistance_layer_
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, AssignedTo=@AssignedTo, Location=@Location, Name=@Name, Description=@Description, Status=@Status WHERE Id=@Id";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, AssignedTo=@AssignedTo, Name=@Name, Description=@Description, Status=@Status WHERE Id=@Id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("Id", job.Id);
                 cmd.Parameters.AddWithValue("StartDate", job.StartDate);
                 cmd.Parameters.AddWithValue("EndDate", job.EndDate);
                 cmd.Parameters.AddWithValue("AssignedTo", job.Assignee);
-                cmd.Parameters.AddWithValue("Location", job.Location);
                 cmd.Parameters.AddWithValue("Name", job.Name);
                 cmd.Parameters.AddWithValue("Description", job.Description);
                 cmd.Parameters.AddWithValue("Status", job.Status);

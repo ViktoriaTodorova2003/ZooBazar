@@ -27,7 +27,12 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 SqlDataReader dr = cmd.ExecuteReader();
                 while (dr.Read())
                 {
-                    Employee employee = new Employee(dr.GetInt32("Id"), dr.GetString("Email"), dr.GetString("Password"), dr.GetString("Position"));
+                    Employee employee = new Employee(
+                        dr.GetInt32("Id"),
+                        dr.GetString("Email"),
+                        dr.GetString("Name"),
+                        dr.GetString("Password"),
+                        dr.GetString("Position"));
                     employees.Add(employee);
                 }
             }

@@ -23,5 +23,10 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
         {
 
         }
+
+        public override string ToString()
+        {
+            return $"{Name}, {Description}";
+        }
     }
 }
