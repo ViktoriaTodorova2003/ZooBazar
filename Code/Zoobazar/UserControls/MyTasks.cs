@@ -11,9 +11,9 @@ using ZooBazaar.Forms;
 
 namespace ZooBazaar.UserControls
 {
-    public partial class HomeUC : UserControl
+    public partial class MyTasks : UserControl
     {
-        public HomeUC()
+        public MyTasks()
         {
             InitializeComponent();
             markCompleteBT.FlatStyle = FlatStyle.Flat;
@@ -28,7 +28,7 @@ namespace ZooBazaar.UserControls
 
         private void listBox1_DoubleClick(object sender, EventArgs e)
         {
-            MyTasks myTasks = new MyTasks();
+            Forms.MyTasks myTasks = new Forms.MyTasks();
             myTasks.Show();
         }
 

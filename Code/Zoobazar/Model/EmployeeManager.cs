@@ -10,15 +10,16 @@ namespace ZooBazaar.Model__Business_layer_.Users
     public class EmployeeManager
     {
         EmployeeRepository employeeRepository = new EmployeeRepository();
+        LoginManager loginManager = new LoginManager();
 
-        public void AddEmployee(string email, string password, string position)
+        public void AddEmployee(string email, string password, string position, string name)
         {
-            employeeRepository.AddEmployee(email, password, position);
+            employeeRepository.AddEmployee(email, loginManager.HashPassword(password), position, name);
         }
 
-        public void EditEmployee(Employee employee, string email, string password, string position)
+        public void EditEmployee(Employee employee, string email, string password, string position, string name)
         {
-            employeeRepository.EditEmployee(employee, email, password, position);
+            employeeRepository.EditEmployee(employee, email, password, position, name);
         }
 
         public List<Employee> GetEmployees()

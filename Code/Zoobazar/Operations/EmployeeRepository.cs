@@ -39,30 +39,32 @@ namespace ZooBazaar.Operations__Persistance_layer_
             return employees;
         }
 
-        public void AddEmployee(string email, string password, string position)
+        public void AddEmployee(string email, string password, string position, string name)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "INSERT INTO Employee(Email, Password, Position) VALUES(@Email, @Password, @Position)";
+                string sql = "INSERT INTO Employee(Email, Password, Position, Name) VALUES(@Email, @Password, @Position, @Name)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("Email", email);
                 cmd.Parameters.AddWithValue("Password", password);
                 cmd.Parameters.AddWithValue("Position", position);
+                cmd.Parameters.AddWithValue("Name", name);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
         }
-        public void EditEmployee(Employee employeeToEdit, string newEmail, string newPassword, string newPosition)
+        public void EditEmployee(Employee employeeToEdit, string newEmail, string newPassword, string newPosition, string newName)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Employee SET Email=@Email, Password=@Password, Position=@Position WHERE Id=@Id";
+                string sql = "UPDATE Employee SET Email=@Email, Password=@Password, Position=@Position, Name=@Name WHERE Id=@Id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("Id", employeeToEdit);
                 cmd.Parameters.AddWithValue("Email", newEmail);
                 cmd.Parameters.AddWithValue("Password", newPassword);
                 cmd.Parameters.AddWithValue("Position", newPosition);
+                cmd.Parameters.AddWithValue("Name", newName);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }

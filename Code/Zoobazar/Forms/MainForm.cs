@@ -8,6 +8,7 @@ using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ZooBazaar.Forms;
 using ZooBazaar.UserControls;
 
 namespace ZooBazaar.Forms__Presentation_layer_
@@ -25,8 +26,12 @@ namespace ZooBazaar.Forms__Presentation_layer_
 			btnCheckTasks.FlatAppearance.BorderSize = 0;
 			btnAssignTask.FlatStyle = FlatStyle.Flat;
 			btnAssignTask.FlatAppearance.BorderSize = 0;
+            settingsBT.FlatStyle = FlatStyle.Flat;
+            settingsBT.FlatAppearance.BorderSize = 0;
 
-			animaluc1.Hide();
+
+
+            animaluc1.Hide();
 			assignTask1.Hide();
 			checkTasks1.Hide();
 			homeuc1.Show();
@@ -81,6 +86,16 @@ namespace ZooBazaar.Forms__Presentation_layer_
 		private void MainForm_Load(object sender, EventArgs e)
 		{
 
+        }
+
+		private void settingsBT_Click(object sender, EventArgs e)
+		{
+            animaluc1.Hide();
+            checkTasks1.Hide();
+            assignTask1.Hide();
+			homeuc1.Hide();
+			adminSettings1.Show();
+            adminSettings1.BringToFront();
         }
 	}
 }

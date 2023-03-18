@@ -1,6 +1,6 @@
 ﻿namespace ZooBazaar.UserControls
 {
-    partial class HomeUC
+    partial class MyTasks
     {
         /// <summary> 
         /// Required designer variable.

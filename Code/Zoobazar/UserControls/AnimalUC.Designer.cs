@@ -43,9 +43,6 @@
             this.listBox1.BackColor = System.Drawing.Color.White;
             this.listBox1.FormattingEnabled = true;
             this.listBox1.ItemHeight = 20;
-            this.listBox1.Items.AddRange(new object[] {
-            "TestAnimal1",
-            "TestAnimal2"});
             this.listBox1.Location = new System.Drawing.Point(82, 90);
             this.listBox1.Name = "listBox1";
             this.listBox1.Size = new System.Drawing.Size(429, 224);
