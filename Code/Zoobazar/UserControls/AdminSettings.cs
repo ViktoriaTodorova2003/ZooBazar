@@ -13,10 +13,29 @@ namespace ZooBazaar.UserControls
 {
     public partial class AdminSettings : UserControl
     {
+        private List<Employee> employeesList = new List<Employee>();
+        private Employee selectedEmp;
+
         public AdminSettings()
         {
             InitializeComponent();
             addEmployeePN.Hide();
+            editEmployeePN.Hide();
+            employeeLB.Hide();
+            name1TB.Hide();
+            email1TB.Hide();
+            password1TB.Hide();
+            positions1CB.Hide();
+            submit1BT.Hide();
+            p2.Hide();
+            p3.Hide();
+
+            EmployeeManager mng = new EmployeeManager();
+            employeesList = mng.GetEmployees();
+            foreach (Employee emp in employeesList)
+            {
+                employeeLB.Items.Add(emp.Name);
+            }
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -31,13 +50,99 @@ namespace ZooBazaar.UserControls
 
         private void addBT_Click(object sender, EventArgs e)
         {
+            editEmployeePN.Hide();
             addEmployeePN.Show();
+            p2.Show();
         }
 
         private void submitBT_Click(object sender, EventArgs e)
         {
             EmployeeManager mng = new EmployeeManager();
             mng.AddEmployee(emailTB.Text, passwordTB.Text, positionCB.SelectedText, nameTB.Text);
+        }
+
+        private void editBT_Click(object sender, EventArgs e)
+        {
+            addEmployeePN.Hide();
+            editEmployeePN.Show();
+            p3.Show();
+            employeeLB.Show();
+        }
+
+        private void employeeLB_DoubleClick(object sender, EventArgs e)
+        {
+            p2.Show();
+            editEmployeePN.Show();
+            string selectedEmployeeName = (string)employeeLB.SelectedItem;
+            foreach(Employee emp in employeesList)
+            {
+                if(emp.Name == selectedEmployeeName)
+                {
+                    selectedEmp = emp;
+                    idLB.Text = Convert.ToString(emp.Id);
+                    name1LB.Text = emp.Name;
+                    name1TB.Text = emp.Name;
+                    email1LB.Text = emp.Email;
+                    email1TB.Text = emp.Email;
+                    password1LB.Text = "************";
+                    position1LB.Text = emp.Position;
+                    positions1CB.Text = emp.Position;
+                   
+                }
+            }
+        }
+
+        private void panel1_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            name1TB.Show();
+            email1TB.Show();
+            password1TB.Show();
+            positions1CB.Show();
+            button1.Hide();
+            deleteBT.Hide();
+            submit1BT.Show();
+        }
+
+        private void submit1BT_Click(object sender, EventArgs e)
+        {
+            EmployeeManager mng = new EmployeeManager();
+            bool result = mng.EditEmployee(selectedEmp.Id, email1TB.Text, password1TB.Text, (string)positions1CB.SelectedItem, name1TB.Text);
+            if (result)
+            {
+                MessageBox.Show("Successfully updated employee data.");
+            }
+            idLB.Text = Convert.ToString(selectedEmp.Id);
+            name1LB.Text = selectedEmp.Name;
+            name1TB.Text = selectedEmp.Name;
+            email1LB.Text = selectedEmp.Email;
+            email1TB.Text = selectedEmp.Email;
+            password1LB.Text = "************";
+            position1LB.Text = selectedEmp.Position;
+            positions1CB.Text = selectedEmp.Position;
+
+            submit1BT.Hide();
+            deleteBT.Show();
+            button1.Show();
+            name1TB.Hide();
+            email1TB.Hide();
+            password1TB.Hide();
+            positions1CB.Hide();
+        }
+
+        private void deleteBT_Click(object sender, EventArgs e)
+        {
+            EmployeeManager mng = new EmployeeManager();
+            DialogResult dialogResult = MessageBox.Show("Are you sure?", "Delete employee", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.Yes)
+            {
+                mng.DeleteEmployee(selectedEmp);
+            }
+            
         }
     }
 }

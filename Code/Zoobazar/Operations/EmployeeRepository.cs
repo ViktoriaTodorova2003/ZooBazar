@@ -53,20 +53,21 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.ExecuteNonQuery();
             }
         }
-        public void EditEmployee(Employee employeeToEdit, string newEmail, string newPassword, string newPosition, string newName)
+        public int EditEmployee(int id, string newEmail, string newPassword, string newPosition, string newName)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
                 string sql = "UPDATE Employee SET Email=@Email, Password=@Password, Position=@Position, Name=@Name WHERE Id=@Id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
-                cmd.Parameters.AddWithValue("Id", employeeToEdit);
+                cmd.Parameters.AddWithValue("Id", id);
                 cmd.Parameters.AddWithValue("Email", newEmail);
                 cmd.Parameters.AddWithValue("Password", newPassword);
                 cmd.Parameters.AddWithValue("Position", newPosition);
                 cmd.Parameters.AddWithValue("Name", newName);
                 conn.Open();
-                cmd.ExecuteNonQuery();
+                int result = cmd.ExecuteNonQuery();
+                return result;
             }
         }
 

@@ -17,9 +17,18 @@ namespace ZooBazaar.Model__Business_layer_.Users
             employeeRepository.AddEmployee(email, loginManager.HashPassword(password), position, name);
         }
 
-        public void EditEmployee(Employee employee, string email, string password, string position, string name)
+        public bool EditEmployee(int id, string email, string password, string position, string name)
         {
-            employeeRepository.EditEmployee(employee, email, password, position, name);
+            int result = employeeRepository.EditEmployee(id, email, loginManager.HashPassword(password), position, name);
+            if(result == 0)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+
         }
 
         public List<Employee> GetEmployees()
