@@ -24,7 +24,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             switch (currentEmployee.Position)
             {
                 case "Primary caregiver":
-                    adminBT.Visible = false;
+                    //adminBT.Visible = false;
                     break;
                 case "Dietitian":
                     adminBT.Visible = false;

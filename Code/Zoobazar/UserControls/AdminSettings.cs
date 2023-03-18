@@ -31,12 +31,7 @@ namespace ZooBazaar.UserControls
             p2.Hide();
             p3.Hide();
 
-            EmployeeManager mng = new EmployeeManager();
-            employeesList = mng.GetEmployees();
-            foreach (Employee emp in employeesList)
-            {
-                employeeLB.Items.Add(emp.Name);
-            }
+
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -64,10 +59,21 @@ namespace ZooBazaar.UserControls
 
         private void editBT_Click(object sender, EventArgs e)
         {
+            EmployeeManager mng = new EmployeeManager();
+            employeesList = mng.GetEmployees();
+            foreach (Employee emp in employeesList)
+            {
+                if (!employeeLB.Items.Contains(emp.Name))
+                {
+                    employeeLB.Items.Add(emp.Name);
+                }             
+            }
+
             addEmployeePN.Hide();
             editEmployeePN.Show();
             p3.Show();
             employeeLB.Show();
+
         }
 
         private void employeeLB_DoubleClick(object sender, EventArgs e)
