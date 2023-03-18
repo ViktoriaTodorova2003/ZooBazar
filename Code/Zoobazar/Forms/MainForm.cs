@@ -9,16 +9,39 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms;
+using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.UserControls;
 
 namespace ZooBazaar.Forms__Presentation_layer_
 {
     public partial class MainForm : Form
     {
-        public MainForm()
+        bool HasAccess;
+        public MainForm(Employee employee)
         {
             InitializeComponent();
-			btnHome.FlatStyle = FlatStyle.Flat;
+			Employee currentEmployee = employee;
+            switch (currentEmployee.Position)
+            {
+                case "Primary caregiver":
+                    adminBT.Visible = false;
+                    break;
+                case "Dietitian":
+                    adminBT.Visible = false;
+                    break;
+                case "Veterinarian":
+                    adminBT.Visible = false;
+                    break;
+                case "Secondary caregiver":
+                    adminBT.Visible = false;
+                    HasAccess = false;
+                    animaluc1.addAnimalBT.Visible = false;
+                    break;
+                case "Administration":
+                    break;
+            }
+
+            btnHome.FlatStyle = FlatStyle.Flat;
 			btnHome.FlatAppearance.BorderSize = 0;
 			btnAnimals.FlatStyle = FlatStyle.Flat;
 			btnAnimals.FlatAppearance.BorderSize = 0;
@@ -26,27 +49,25 @@ namespace ZooBazaar.Forms__Presentation_layer_
 			btnCheckTasks.FlatAppearance.BorderSize = 0;
 			btnAssignTask.FlatStyle = FlatStyle.Flat;
 			btnAssignTask.FlatAppearance.BorderSize = 0;
-            settingsBT.FlatStyle = FlatStyle.Flat;
-            settingsBT.FlatAppearance.BorderSize = 0;
-
-
+            adminBT.FlatStyle = FlatStyle.Flat;
+            adminBT.FlatAppearance.BorderSize = 0;
 
             animaluc1.Hide();
 			assignTask1.Hide();
 			checkTasks1.Hide();
 			homeuc1.Show();
 			homeuc1.BringToFront();
-
-			//animaluc1.Hide();
-
 		}
 
 		private void btnAnimals_Click(object sender, EventArgs e)
 		{
+
 			checkTasks1.Hide();
 			assignTask1.Hide();
 			homeuc1.Hide();
-			animaluc1.Show();
+            AnimalUC uc = this.Controls.Find("animaluc1", true).FirstOrDefault() as AnimalUC;
+            uc.SetAccess(HasAccess);
+            animaluc1.Show();
 			animaluc1.BringToFront();
         }
 

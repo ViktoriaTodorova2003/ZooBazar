@@ -12,7 +12,6 @@ namespace ZooBazaar.Model__Business_layer_.Users
     {
         UserRepository userRepository;
         private MD5CryptoServiceProvider MD5;
-        public string[] positions = new string[3] { "ProfessionalCaregiver", "SecondaryCaregiver", "Admin" };
 
         public Employee CheckLogin(string email, string password)
         {

@@ -12,9 +12,13 @@ namespace ZooBazaar.Forms
 {
     public partial class AnimalInfo : Form
     {
-        public AnimalInfo()
+        public AnimalInfo(bool hasAccess)
         {
             InitializeComponent();
+            if(hasAccess == false)
+            {
+                editAnimalBT.Visible = false;
+            }
         }
 
         private void AnimalInfo_Load(object sender, EventArgs e)

@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -14,6 +15,7 @@ namespace ZooBazaar.UserControls
 {
     public partial class AnimalUC : UserControl
     {
+        bool hasAccess;
         public AnimalUC()
         {
             InitializeComponent();
@@ -30,7 +32,7 @@ namespace ZooBazaar.UserControls
 
         private void listBox1_DoubleClick(object sender, EventArgs e)
         {
-            AnimalInfo animalInfo = new AnimalInfo();
+            AnimalInfo animalInfo = new AnimalInfo(hasAccess);
             animalInfo.Show();
         }
 
@@ -49,14 +51,14 @@ namespace ZooBazaar.UserControls
         {
 
         }
-        public Button addAnimalButton
-        {
-            get { return addAnimalBT; }
-        }
 
-        public Button deleteAnimalButton
+        private void pictureBox1_Click(object sender, EventArgs e)
         {
-            get { return deleteAnimalBT; }
+
+        }
+        public void SetAccess(bool access)
+        {
+            hasAccess = access;
         }
     }
 }

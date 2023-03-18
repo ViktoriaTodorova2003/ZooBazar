@@ -15,6 +15,7 @@ namespace ZooBazaar.UserControls
     {
         private List<Employee> employeesList = new List<Employee>();
         private Employee selectedEmp;
+        private string selectedEmployeeName;
 
         public AdminSettings()
         {
@@ -58,7 +59,7 @@ namespace ZooBazaar.UserControls
         private void submitBT_Click(object sender, EventArgs e)
         {
             EmployeeManager mng = new EmployeeManager();
-            mng.AddEmployee(emailTB.Text, passwordTB.Text, positionCB.SelectedText, nameTB.Text);
+            mng.AddEmployee(emailTB.Text, passwordTB.Text, (string)positionCB.SelectedItem, nameTB.Text);
         }
 
         private void editBT_Click(object sender, EventArgs e)
@@ -73,7 +74,7 @@ namespace ZooBazaar.UserControls
         {
             p2.Show();
             editEmployeePN.Show();
-            string selectedEmployeeName = (string)employeeLB.SelectedItem;
+            selectedEmployeeName = (string)employeeLB.SelectedItem;
             foreach(Employee emp in employeesList)
             {
                 if(emp.Name == selectedEmployeeName)
@@ -116,14 +117,22 @@ namespace ZooBazaar.UserControls
             {
                 MessageBox.Show("Successfully updated employee data.");
             }
-            idLB.Text = Convert.ToString(selectedEmp.Id);
-            name1LB.Text = selectedEmp.Name;
-            name1TB.Text = selectedEmp.Name;
-            email1LB.Text = selectedEmp.Email;
-            email1TB.Text = selectedEmp.Email;
-            password1LB.Text = "************";
-            position1LB.Text = selectedEmp.Position;
-            positions1CB.Text = selectedEmp.Position;
+            employeesList = mng.GetEmployees();
+            selectedEmployeeName = (string)employeeLB.SelectedItem;
+            foreach (Employee emp in employeesList)
+            {
+                if (emp.Name == selectedEmployeeName)
+                {
+                    idLB.Text = Convert.ToString(emp.Id);
+                    name1LB.Text = emp.Name;
+                    name1TB.Text = emp.Name;
+                    email1LB.Text = emp.Email;
+                    email1TB.Text = emp.Email;
+                    password1LB.Text = "************";
+                    position1LB.Text = emp.Position;
+                    positions1CB.Text = emp.Position;
+                }
+            }
 
             submit1BT.Hide();
             deleteBT.Show();
@@ -132,9 +141,12 @@ namespace ZooBazaar.UserControls
             email1TB.Hide();
             password1TB.Hide();
             positions1CB.Hide();
+            password1TB.Clear();
         }
 
-        private void deleteBT_Click(object sender, EventArgs e)
+
+
+        private void deleteBT_Click_1(object sender, EventArgs e)
         {
             EmployeeManager mng = new EmployeeManager();
             DialogResult dialogResult = MessageBox.Show("Are you sure?", "Delete employee", MessageBoxButtons.YesNo);
@@ -142,7 +154,6 @@ namespace ZooBazaar.UserControls
             {
                 mng.DeleteEmployee(selectedEmp);
             }
-            
         }
     }
 }

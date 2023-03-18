@@ -39,7 +39,7 @@
             this.btnHome = new System.Windows.Forms.Button();
             this.btnCheckTasks = new System.Windows.Forms.Button();
             this.plNavBar = new System.Windows.Forms.Panel();
-            this.settingsBT = new System.Windows.Forms.Button();
+            this.adminBT = new System.Windows.Forms.Button();
             this.adminSettings1 = new ZooBazaar.UserControls.AdminSettings();
             this.usercontrolPanel.SuspendLayout();
             this.panel.SuspendLayout();
@@ -146,7 +146,7 @@
             // plNavBar
             // 
             this.plNavBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.plNavBar.Controls.Add(this.settingsBT);
+            this.plNavBar.Controls.Add(this.adminBT);
             this.plNavBar.Controls.Add(this.btnCheckTasks);
             this.plNavBar.Controls.Add(this.btnHome);
             this.plNavBar.Controls.Add(this.btnAssignTask);
@@ -156,17 +156,17 @@
             this.plNavBar.Size = new System.Drawing.Size(803, 56);
             this.plNavBar.TabIndex = 0;
             // 
-            // settingsBT
+            // adminBT
             // 
-            this.settingsBT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.settingsBT.ForeColor = System.Drawing.Color.White;
-            this.settingsBT.Location = new System.Drawing.Point(722, 0);
-            this.settingsBT.Name = "settingsBT";
-            this.settingsBT.Size = new System.Drawing.Size(81, 56);
-            this.settingsBT.TabIndex = 5;
-            this.settingsBT.Text = "Admin";
-            this.settingsBT.UseVisualStyleBackColor = false;
-            this.settingsBT.Click += new System.EventHandler(this.settingsBT_Click);
+            this.adminBT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.adminBT.ForeColor = System.Drawing.Color.White;
+            this.adminBT.Location = new System.Drawing.Point(722, 0);
+            this.adminBT.Name = "adminBT";
+            this.adminBT.Size = new System.Drawing.Size(81, 56);
+            this.adminBT.TabIndex = 5;
+            this.adminBT.Text = "Admin";
+            this.adminBT.UseVisualStyleBackColor = false;
+            this.adminBT.Click += new System.EventHandler(this.settingsBT_Click);
             // 
             // adminSettings1
             // 
@@ -204,7 +204,7 @@
         private Button btnHome;
         private Button btnCheckTasks;
         private Panel plNavBar;
-        private Button settingsBT;
+        private Button adminBT;
         private UserControls.AdminSettings adminSettings1;
     }
 }

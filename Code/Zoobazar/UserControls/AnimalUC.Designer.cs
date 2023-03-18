@@ -76,9 +76,9 @@
             // 
             this.animalSearchTB.BackColor = System.Drawing.Color.White;
             this.animalSearchTB.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.animalSearchTB.Location = new System.Drawing.Point(81, 50);
+            this.animalSearchTB.Location = new System.Drawing.Point(77, 50);
             this.animalSearchTB.Name = "animalSearchTB";
-            this.animalSearchTB.Size = new System.Drawing.Size(333, 27);
+            this.animalSearchTB.Size = new System.Drawing.Size(337, 27);
             this.animalSearchTB.TabIndex = 3;
             // 
             // deleteAnimalBT
@@ -101,6 +101,7 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 5;
             this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // panel2
             // 
@@ -134,10 +135,10 @@
 
         private ListBox listBox1;
         private Button animalSearchBT;
-        private Button addAnimalBT;
         private TextBox animalSearchTB;
-        private Button deleteAnimalBT;
         private PictureBox pictureBox1;
         private Panel panel2;
+        public Button addAnimalBT;
+        public Button deleteAnimalBT;
     }
 }

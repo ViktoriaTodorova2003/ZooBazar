@@ -236,7 +236,7 @@
             // 
             this.submit1BT.Location = new System.Drawing.Point(18, 300);
             this.submit1BT.Name = "submit1BT";
-            this.submit1BT.Size = new System.Drawing.Size(311, 29);
+            this.submit1BT.Size = new System.Drawing.Size(314, 29);
             this.submit1BT.TabIndex = 17;
             this.submit1BT.Text = "Submit";
             this.submit1BT.UseVisualStyleBackColor = true;
@@ -285,6 +285,7 @@
             this.deleteBT.TabIndex = 16;
             this.deleteBT.Text = "Delete";
             this.deleteBT.UseVisualStyleBackColor = true;
+            this.deleteBT.Click += new System.EventHandler(this.deleteBT_Click_1);
             // 
             // position1LB
             // 

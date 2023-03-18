@@ -21,13 +21,10 @@ namespace ZooBazaar
         }
 
         private void loginBT_Click(object sender, EventArgs e)
-        {
-       
-            MainForm mainForm = new MainForm();
-            AnimalUC animalUC = new AnimalUC();
+        {         
             LoginManager loginManager = new LoginManager();
-
             Employee emp = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
+            MainForm mainForm = new MainForm(emp);
 
             if (emp == null)
             {
@@ -35,23 +32,8 @@ namespace ZooBazaar
             }
             else
             {
-                switch (emp.Position)
-                {
-                    case "ProfessionalCaregiver":
-                        mainForm.Show();
-                        this.Close();
-                        break;
-                    case "SecondaryCaregiver":
-                        animalUC.addAnimalButton.Hide();
-                        animalUC.deleteAnimalButton.Hide();
-                        mainForm.Show();
-                        this.Close();
-                        break;
-                    case "Admin":
-                        mainForm.Show();
-                        this.Close();
-                        break;
-                }
+                mainForm.Show();
+                this.Hide();
             }
         }
 
