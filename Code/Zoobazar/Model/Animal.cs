@@ -28,6 +28,11 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 			this.diet = diet;
 		}
 
+		public string GetInfo()
+		{
+			return $"{name}: {age} years old, {species} ({tag})";
+		}
+
 		public void AddLog(string notes, Employee edittedBy)
 		{
 			AnimalLog log = new AnimalLog(notes, edittedBy);

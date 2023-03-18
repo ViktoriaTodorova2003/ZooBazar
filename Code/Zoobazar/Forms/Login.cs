@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms__Presentation_layer_;
+using ZooBazaar.Model__Business_layer_.Animals;
 using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.UserControls;
 
@@ -15,7 +16,8 @@ namespace ZooBazaar
 {
     public partial class Login : Form
     {
-        public Login()
+		AnimalManager animalManager = new AnimalManager();
+		public Login()
         {
             InitializeComponent();
         }
@@ -24,7 +26,7 @@ namespace ZooBazaar
         {
        
             MainForm mainForm = new MainForm();
-            AnimalUC animalUC = new AnimalUC();
+            AnimalUC animalUC = new AnimalUC(this.animalManager);
             LoginManager loginManager = new LoginManager();
 
             Employee emp = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
