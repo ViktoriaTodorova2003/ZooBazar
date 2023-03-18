@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms;
+using ZooBazaar.Model__Business_layer_.Animals;
 using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.UserControls;
 
@@ -16,6 +17,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 {
     public partial class MainForm : Form
     {
+        AnimalManager animalManager = new AnimalManager();
         bool HasAccess;
         public MainForm(Employee employee)
         {
@@ -52,9 +54,10 @@ namespace ZooBazaar.Forms__Presentation_layer_
             adminBT.FlatStyle = FlatStyle.Flat;
             adminBT.FlatAppearance.BorderSize = 0;
 
-            animaluc1.Hide();
+            /*animaluc1.Hide();
 			assignTask1.Hide();
-			checkTasks1.Hide();
+			checkTasks1.Hide();*/
+            panel.Controls.Clear();
 			homeuc1.Show();
 			homeuc1.BringToFront();
 		}
@@ -62,14 +65,17 @@ namespace ZooBazaar.Forms__Presentation_layer_
 		private void btnAnimals_Click(object sender, EventArgs e)
 		{
 
-			checkTasks1.Hide();
+            panel.Controls.Clear();
+			var uc = new AnimalUC(this.animalManager) { Dock = DockStyle.Fill };
+			panel.Controls.Add(uc);
+			/*checkTasks1.Hide();
 			assignTask1.Hide();
 			homeuc1.Hide();
             AnimalUC uc = this.Controls.Find("animaluc1", true).FirstOrDefault() as AnimalUC;
             uc.SetAccess(HasAccess);
             animaluc1.Show();
-			animaluc1.BringToFront();
-        }
+			animaluc1.BringToFront();*/
+		}
 
 		private void animaluc1_Load(object sender, EventArgs e)
 		{
@@ -102,11 +108,6 @@ namespace ZooBazaar.Forms__Presentation_layer_
 			assignTask1.Hide();
             homeuc1.Show();
             homeuc1.BringToFront();
-        }
-
-		private void MainForm_Load(object sender, EventArgs e)
-		{
-
         }
 
 		private void settingsBT_Click(object sender, EventArgs e)

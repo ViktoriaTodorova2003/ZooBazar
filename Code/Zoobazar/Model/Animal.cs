@@ -45,5 +45,10 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 		{
 			History.Remove(selectedLog);
 		}
+
+		public string GetInfo()
+		{
+			return $"{name}: {age} years old, {species} ({tag})";
+		}
 	}
 }
