@@ -16,17 +16,24 @@ namespace ZooBazaar.Operations__Persistance_layer_
 
         public Employee CheckLogin(string email, string password)
         {
-            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            try
             {
-                string sql = $"SELECT * FROM Employee WHERE Email = '{email}' AND Password = '{password}';";
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                conn.Open();
-                SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.Read())
+                using (SqlConnection conn = DatabaseConnection.CreateConnection())
                 {
-                    emp = new Employee((int)reader["Id"], (string)reader["Email"], (string)reader["Name"], (string)reader["Password"], (string)reader["Position"]);
+                    string sql = $"SELECT * FROM Employee WHERE Email = '{email}' AND Password = '{password}';";
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+                    conn.Open();
+                    SqlDataReader reader = cmd.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        emp = new Employee((int)reader["Id"], (string)reader["Email"], (string)reader["Name"], (string)reader["Password"], (string)reader["Position"]);
+                    }
+                    return emp;
                 }
-                return emp;
+            }
+            catch (System.Data.SqlClient.SqlException ex)
+            {
+                throw(ex);
             }
         }
     }
