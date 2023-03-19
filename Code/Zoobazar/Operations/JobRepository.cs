@@ -5,6 +5,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ZooBazaar.Model__Business_layer_.Animals;
 using ZooBazaar.Model__Business_layer_.Jobs;
 using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.Operations;
@@ -38,16 +39,17 @@ namespace ZooBazaar.Operations__Persistance_layer_
             return jobs;
         }
 
-        public void AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, string name, string description, string status)
+        public void AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
-                string sql = "INSERT INTO Tasks(StartDate, EndDate, Assignee,  Name, Description, Status) VALUES(@StartDate, @EndDate, @Assignee, @Name, @Description, @Status)";
+                string sql = "INSERT INTO Tasks(StartDate, EndDate, Assignee, Animal,  Name, Description, Status) VALUES(@StartDate, @EndDate, @Assignee, @Animal, @Name, @Description, @Status)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("StartDate", startDate);
                 cmd.Parameters.AddWithValue("EndDate", endDate);
                 cmd.Parameters.AddWithValue("Assignee", assignedTo.Id);
+                cmd.Parameters.AddWithValue("Animal", animal.tag);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
@@ -59,13 +61,13 @@ namespace ZooBazaar.Operations__Persistance_layer_
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, AssignedTo=@AssignedTo, Name=@Name, Description=@Description, Status=@Status WHERE Id=@Id";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status WHERE Id=@Id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("Id", job.Id);
                 cmd.Parameters.AddWithValue("StartDate", job.StartDate);
                 cmd.Parameters.AddWithValue("EndDate", job.EndDate);
-                cmd.Parameters.AddWithValue("AssignedTo", job.Assignee);
+                cmd.Parameters.AddWithValue("Assignee", job.Assignee);
                 cmd.Parameters.AddWithValue("Name", job.Name);
                 cmd.Parameters.AddWithValue("Description", job.Description);
                 cmd.Parameters.AddWithValue("Status", job.Status);
