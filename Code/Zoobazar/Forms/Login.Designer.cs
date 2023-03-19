@@ -39,18 +39,17 @@
             // 
             // emailTB
             // 
-            this.emailTB.Location = new System.Drawing.Point(172, 70);
-            this.emailTB.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.emailTB.Location = new System.Drawing.Point(150, 52);
             this.emailTB.Name = "emailTB";
-            this.emailTB.Size = new System.Drawing.Size(263, 27);
+            this.emailTB.Size = new System.Drawing.Size(231, 23);
             this.emailTB.TabIndex = 0;
             // 
             // passwordTB
             // 
-            this.passwordTB.Location = new System.Drawing.Point(172, 153);
-            this.passwordTB.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.passwordTB.Location = new System.Drawing.Point(150, 115);
             this.passwordTB.Name = "passwordTB";
-            this.passwordTB.Size = new System.Drawing.Size(263, 27);
+            this.passwordTB.PasswordChar = '*';
+            this.passwordTB.Size = new System.Drawing.Size(231, 23);
             this.passwordTB.TabIndex = 1;
             this.passwordTB.UseSystemPasswordChar = true;
             // 
@@ -58,10 +57,9 @@
             // 
             this.loginBT.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.loginBT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.loginBT.Location = new System.Drawing.Point(234, 221);
-            this.loginBT.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.loginBT.Location = new System.Drawing.Point(205, 166);
             this.loginBT.Name = "loginBT";
-            this.loginBT.Size = new System.Drawing.Size(119, 30);
+            this.loginBT.Size = new System.Drawing.Size(104, 22);
             this.loginBT.TabIndex = 2;
             this.loginBT.Text = "Login";
             this.loginBT.UseVisualStyleBackColor = true;
@@ -72,9 +70,9 @@
             this.emailLB.AutoSize = true;
             this.emailLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.emailLB.ForeColor = System.Drawing.Color.White;
-            this.emailLB.Location = new System.Drawing.Point(117, 73);
+            this.emailLB.Location = new System.Drawing.Point(102, 55);
             this.emailLB.Name = "emailLB";
-            this.emailLB.Size = new System.Drawing.Size(51, 20);
+            this.emailLB.Size = new System.Drawing.Size(39, 15);
             this.emailLB.TabIndex = 3;
             this.emailLB.Text = "Email:";
             // 
@@ -83,35 +81,35 @@
             this.passwordLB.AutoSize = true;
             this.passwordLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             this.passwordLB.ForeColor = System.Drawing.Color.White;
-            this.passwordLB.Location = new System.Drawing.Point(93, 156);
+            this.passwordLB.Location = new System.Drawing.Point(81, 117);
             this.passwordLB.Name = "passwordLB";
-            this.passwordLB.Size = new System.Drawing.Size(80, 20);
+            this.passwordLB.Size = new System.Drawing.Size(62, 15);
             this.passwordLB.TabIndex = 4;
             this.passwordLB.Text = "Password:";
             // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.annie_spratt_hX_hf2lPpUU_unsplash_removebg_preview1;
-            this.pictureBox1.Location = new System.Drawing.Point(-6, 70);
+            this.pictureBox1.Location = new System.Drawing.Point(-5, 52);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(581, 187);
+            this.pictureBox1.Size = new System.Drawing.Size(508, 140);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 5;
             this.pictureBox1.TabStop = false;
             // 
             // Login
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.ClientSize = new System.Drawing.Size(602, 321);
+            this.ClientSize = new System.Drawing.Size(527, 241);
             this.Controls.Add(this.passwordLB);
             this.Controls.Add(this.emailLB);
             this.Controls.Add(this.loginBT);
             this.Controls.Add(this.passwordTB);
             this.Controls.Add(this.emailTB);
             this.Controls.Add(this.pictureBox1);
-            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "Login";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Login_Load);

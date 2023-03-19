@@ -10,12 +10,12 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 
     public class Animal
     {
-        private string name;
-		private int age;
-		private string tag;
-		private string species;
-		private string domain;
-		private string diet;
+        public string name;
+        public int age;
+        public string tag;
+        public string species;
+        public string domain;
+        public string diet;
 		private List<AnimalLog> History;
 
 		public Animal (string name, int age, string tag, string species, string domain, string diet)
@@ -80,5 +80,10 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 		{
 			return diet;
 		}
+
+		//public override string ToString()
+		//{
+		//	return $"{name}";
+		//}
 	}
 }

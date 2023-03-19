@@ -31,7 +31,6 @@
             this.btnSubmit = new System.Windows.Forms.Button();
             this.tbxNotes = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.tbxAnimal = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -46,7 +45,9 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.cbxAnimal = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnSubmit
@@ -77,14 +78,6 @@
             this.label6.Size = new System.Drawing.Size(152, 15);
             this.label6.TabIndex = 27;
             this.label6.Text = "Additional notes (optional):";
-            // 
-            // tbxAnimal
-            // 
-            this.tbxAnimal.Location = new System.Drawing.Point(519, 43);
-            this.tbxAnimal.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tbxAnimal.Name = "tbxAnimal";
-            this.tbxAnimal.Size = new System.Drawing.Size(110, 23);
-            this.tbxAnimal.TabIndex = 26;
             // 
             // label5
             // 
@@ -213,6 +206,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.cbxAnimal);
             this.panel1.Location = new System.Drawing.Point(25, 20);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
@@ -228,6 +222,16 @@
             this.panel2.Size = new System.Drawing.Size(658, 266);
             this.panel2.TabIndex = 35;
             // 
+            // cbxAnimal
+            // 
+            this.cbxAnimal.FormattingEnabled = true;
+            this.cbxAnimal.Location = new System.Drawing.Point(460, 21);
+            this.cbxAnimal.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cbxAnimal.Name = "cbxAnimal";
+            this.cbxAnimal.Size = new System.Drawing.Size(133, 23);
+            this.cbxAnimal.TabIndex = 16;
+            this.cbxAnimal.Text = "Pick an Animal";
+            // 
             // AssignTask
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -235,7 +239,6 @@
             this.Controls.Add(this.btnSubmit);
             this.Controls.Add(this.tbxNotes);
             this.Controls.Add(this.label6);
-            this.Controls.Add(this.tbxAnimal);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.label4);
@@ -254,6 +257,7 @@
             this.Name = "AssignTask";
             this.Size = new System.Drawing.Size(701, 298);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -264,7 +268,6 @@
 		private Button btnSubmit;
 		private TextBox tbxNotes;
 		private Label label6;
-		private TextBox tbxAnimal;
 		private Label label5;
 		private TextBox textBox1;
 		private Label label4;
@@ -279,5 +282,6 @@
 		private PictureBox pictureBox1;
         private Panel panel1;
         private Panel panel2;
+        private ComboBox cbxAnimal;
     }
 }
