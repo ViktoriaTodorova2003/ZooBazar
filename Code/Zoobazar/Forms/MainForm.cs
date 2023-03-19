@@ -30,12 +30,18 @@ namespace ZooBazaar.Forms__Presentation_layer_
             {
                 case "Primary caregiver":
                     adminBT.Visible = false;
+                    btnCheckTasks.Location = assignTaskBtnPosition;
+                    btnAssignTask.Hide();
                     break;
                 case "Dietitian":
                     adminBT.Visible = false;
+                    btnCheckTasks.Location = assignTaskBtnPosition;
+                    btnAssignTask.Hide();
                     break;
                 case "Veterinarian":
                     adminBT.Visible = false;
+                    btnCheckTasks.Location = assignTaskBtnPosition;
+                    btnAssignTask.Hide();
                     break;
                 case "Secondary caregiver":
                     adminBT.Visible = false;

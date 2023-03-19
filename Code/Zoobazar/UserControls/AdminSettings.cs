@@ -21,7 +21,7 @@ namespace ZooBazaar.UserControls
         {
             InitializeComponent();
             addBT.FlatStyle = FlatStyle.Flat;
-            editBT.FlatStyle= FlatStyle.Flat;
+            editBT.FlatStyle = FlatStyle.Flat;
             submit1BT.FlatStyle = FlatStyle.Flat;
             deleteBT.FlatStyle = FlatStyle.Flat;
             button1.FlatStyle = FlatStyle.Flat;
@@ -60,7 +60,14 @@ namespace ZooBazaar.UserControls
         private void submitBT_Click(object sender, EventArgs e)
         {
             EmployeeManager mng = new EmployeeManager();
-            mng.AddEmployee(emailTB.Text, passwordTB.Text, (string)positionCB.SelectedItem, nameTB.Text);
+            if (emailTB.Text == "" || passwordTB.Text == "" || positionCB.SelectedItem == null || nameTB.Text == "")
+            {
+                MessageBox.Show("Not all mandatory fields are filled in.");
+            }
+            else
+            {
+                mng.AddEmployee(emailTB.Text, passwordTB.Text, (string)positionCB.SelectedItem, nameTB.Text);
+            }          
         }
 
         private void editBT_Click(object sender, EventArgs e)
@@ -124,39 +131,44 @@ namespace ZooBazaar.UserControls
         private void submit1BT_Click(object sender, EventArgs e)
         {
             EmployeeManager mng = new EmployeeManager();
-            bool result = mng.EditEmployee(selectedEmp.Id, email1TB.Text, password1TB.Text, (string)positions1CB.SelectedItem, name1TB.Text);
-            if (result)
+            if (email1TB.Text == "" || password1TB.Text == "" || positions1CB.SelectedItem == null || name1TB.Text == "")
             {
-                MessageBox.Show("Successfully updated employee data.");
+                MessageBox.Show("Not all mandatory fields are filled in.");
             }
-            employeesList = mng.GetEmployees();
-            selectedEmployeeName = (string)employeeLB.SelectedItem;
-            foreach (Employee emp in employeesList)
+            else
             {
-                if (emp.Name == selectedEmployeeName)
+                bool result = mng.EditEmployee(selectedEmp.Id, email1TB.Text, password1TB.Text, (string)positions1CB.SelectedItem, name1TB.Text);
+                if (result)
                 {
-                    idLB.Text = Convert.ToString(emp.Id);
-                    name1LB.Text = emp.Name;
-                    name1TB.Text = emp.Name;
-                    email1LB.Text = emp.Email;
-                    email1TB.Text = emp.Email;
-                    password1LB.Text = "************";
-                    position1LB.Text = emp.Position;
-                    positions1CB.Text = emp.Position;
+                    MessageBox.Show("Successfully updated employee data.");
                 }
+                employeesList = mng.GetEmployees();
+                selectedEmployeeName = (string)employeeLB.SelectedItem;
+                foreach (Employee emp in employeesList)
+                {
+                    if (emp.Name == selectedEmployeeName)
+                    {
+                        idLB.Text = Convert.ToString(emp.Id);
+                        name1LB.Text = emp.Name;
+                        name1TB.Text = emp.Name;
+                        email1LB.Text = emp.Email;
+                        email1TB.Text = emp.Email;
+                        password1LB.Text = "************";
+                        position1LB.Text = emp.Position;
+                        positions1CB.Text = emp.Position;
+                    }
+                }
+
+                submit1BT.Hide();
+                deleteBT.Show();
+                button1.Show();
+                name1TB.Hide();
+                email1TB.Hide();
+                password1TB.Hide();
+                positions1CB.Hide();
+                password1TB.Clear();
             }
-
-            submit1BT.Hide();
-            deleteBT.Show();
-            button1.Show();
-            name1TB.Hide();
-            email1TB.Hide();
-            password1TB.Hide();
-            positions1CB.Hide();
-            password1TB.Clear();
         }
-
-
 
         private void deleteBT_Click_1(object sender, EventArgs e)
         {
