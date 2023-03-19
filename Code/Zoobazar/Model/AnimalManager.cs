@@ -12,6 +12,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
     public class AnimalManager
     {
         private List<Animal>? allAnimals = new List<Animal>();
+        Animal selectedAnimal;
 
         public void AddAnimal(string name, int age, string tag, string species, string domain, string diet)
         {
@@ -59,5 +60,21 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 
             return Results;
 		}
+
+        public void SetSelectedAnimal(string selectedAnimalInfo)
+        {
+            foreach (Animal a in allAnimals)
+            {
+                if (selectedAnimalInfo == a.GetInfo())
+                {
+                    selectedAnimal = a;
+                }
+            }
+        }
+
+        public Animal GetSelectedAnimal() 
+        {
+            return selectedAnimal;
+        }
     }
 }

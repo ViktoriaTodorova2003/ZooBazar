@@ -7,14 +7,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ZooBazaar.Model__Business_layer_.Animals;
 
 namespace ZooBazaar.Forms
 {
     public partial class AnimalInfo : Form
     {
-        public AnimalInfo(bool hasAccess)
+        AnimalManager animalManager;
+        public AnimalInfo(bool hasAccess, AnimalManager animalManager)
         {
             InitializeComponent();
+            this.animalManager = animalManager;
+
             if(hasAccess == false)
             {
                 editAnimalBT.Visible = false;
@@ -24,7 +28,9 @@ namespace ZooBazaar.Forms
         private void AnimalInfo_Load(object sender, EventArgs e)
         {
             editAnimalPanel.Hide();
-        }
+            /*label1.Text = animalManager.GetSelectedAnimal().GetName();
+			label11.Text = animalManager.GetSelectedAnimal().GetAge().ToString();*/
+		}
 
         private void editAnimalBT_Click(object sender, EventArgs e)
         {
@@ -40,5 +46,5 @@ namespace ZooBazaar.Forms
         {
             editAnimalPanel.Hide();
         }
-    }
+	}
 }
