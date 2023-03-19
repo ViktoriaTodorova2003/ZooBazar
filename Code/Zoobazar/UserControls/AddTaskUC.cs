@@ -33,7 +33,7 @@ namespace ZooBazaar.UserControls
             empMng = new EmployeeManager();
             animalMng = new AnimalManager();
 
-        //    animalMng.SetSelectedAnimal();
+            
 
             employeeList = empMng.GetEmployees();
             foreach(Employee employee in employeeList)
@@ -44,7 +44,10 @@ namespace ZooBazaar.UserControls
                 }
             }
 
-         //   jobMng.AddJob(startDate, endDate, selectedEmployee, 
+            animalMng.SetSelectedAnimal((string)animalCB.SelectedItem);
+
+            jobMng.AddJob(Convert.ToDateTime(startDate), Convert.ToDateTime(endDate), selectedEmployee, 
+                animalMng.GetSelectedAnimal(), titleTB.Text, descriptionTB.Text, (string)statusCB.SelectedItem);
         }
     }
 }
