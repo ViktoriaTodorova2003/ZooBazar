@@ -31,19 +31,18 @@
 			this.logPanel = new System.Windows.Forms.Panel();
 			this.panel2 = new System.Windows.Forms.Panel();
 			this.label1 = new System.Windows.Forms.Label();
-			this.speciesLabel = new System.Windows.Forms.Label();
+			this.lbSpecies = new System.Windows.Forms.Label();
 			this.label3 = new System.Windows.Forms.Label();
-			this.nameLabel = new System.Windows.Forms.Label();
+			this.lbName = new System.Windows.Forms.Label();
 			this.label5 = new System.Windows.Forms.Label();
-			this.tagLabel = new System.Windows.Forms.Label();
+			this.lbTag = new System.Windows.Forms.Label();
 			this.label7 = new System.Windows.Forms.Label();
-			this.domainLabel = new System.Windows.Forms.Label();
+			this.lbDomain = new System.Windows.Forms.Label();
 			this.label9 = new System.Windows.Forms.Label();
 			this.panel3 = new System.Windows.Forms.Panel();
-			this.dietPanel = new System.Windows.Forms.Panel();
-			this.dietLabel = new System.Windows.Forms.Label();
+			this.lbDiet = new System.Windows.Forms.Label();
 			this.editAnimalBT = new System.Windows.Forms.Button();
-			this.ageLabel = new System.Windows.Forms.Label();
+			this.lbAge = new System.Windows.Forms.Label();
 			this.label4 = new System.Windows.Forms.Label();
 			this.editAnimalPanel = new System.Windows.Forms.Panel();
 			this.submitBT = new System.Windows.Forms.Button();
@@ -69,12 +68,14 @@
 			this.pictureBox1 = new System.Windows.Forms.PictureBox();
 			this.panel5 = new System.Windows.Forms.Panel();
 			this.pictureBox2 = new System.Windows.Forms.PictureBox();
+			this.tbDiet = new System.Windows.Forms.TextBox();
 			this.panel2.SuspendLayout();
 			this.panel3.SuspendLayout();
 			this.editAnimalPanel.SuspendLayout();
 			this.panel4.SuspendLayout();
 			this.panel6.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+			this.panel5.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
 			this.SuspendLayout();
 			// 
@@ -107,14 +108,14 @@
 			this.label1.TabIndex = 2;
 			this.label1.Text = "Name:";
 			// 
-			// speciesLabel
+			// lbSpecies
 			// 
-			this.speciesLabel.AutoSize = true;
-			this.speciesLabel.Location = new System.Drawing.Point(112, 118);
-			this.speciesLabel.Name = "speciesLabel";
-			this.speciesLabel.Size = new System.Drawing.Size(50, 20);
-			this.speciesLabel.TabIndex = 3;
-			this.speciesLabel.Text = "label2";
+			this.lbSpecies.AutoSize = true;
+			this.lbSpecies.Location = new System.Drawing.Point(112, 118);
+			this.lbSpecies.Name = "lbSpecies";
+			this.lbSpecies.Size = new System.Drawing.Size(50, 20);
+			this.lbSpecies.TabIndex = 3;
+			this.lbSpecies.Text = "label2";
 			// 
 			// label3
 			// 
@@ -126,14 +127,14 @@
 			this.label3.TabIndex = 4;
 			this.label3.Text = "Tag:";
 			// 
-			// nameLabel
+			// lbName
 			// 
-			this.nameLabel.AutoSize = true;
-			this.nameLabel.Location = new System.Drawing.Point(112, 19);
-			this.nameLabel.Name = "nameLabel";
-			this.nameLabel.Size = new System.Drawing.Size(50, 20);
-			this.nameLabel.TabIndex = 5;
-			this.nameLabel.Text = "label4";
+			this.lbName.AutoSize = true;
+			this.lbName.Location = new System.Drawing.Point(112, 19);
+			this.lbName.Name = "lbName";
+			this.lbName.Size = new System.Drawing.Size(50, 20);
+			this.lbName.TabIndex = 5;
+			this.lbName.Text = "label4";
 			// 
 			// label5
 			// 
@@ -145,14 +146,14 @@
 			this.label5.TabIndex = 6;
 			this.label5.Text = "Species:";
 			// 
-			// tagLabel
+			// lbTag
 			// 
-			this.tagLabel.AutoSize = true;
-			this.tagLabel.Location = new System.Drawing.Point(112, 52);
-			this.tagLabel.Name = "tagLabel";
-			this.tagLabel.Size = new System.Drawing.Size(50, 20);
-			this.tagLabel.TabIndex = 7;
-			this.tagLabel.Text = "label6";
+			this.lbTag.AutoSize = true;
+			this.lbTag.Location = new System.Drawing.Point(112, 52);
+			this.lbTag.Name = "lbTag";
+			this.lbTag.Size = new System.Drawing.Size(50, 20);
+			this.lbTag.TabIndex = 7;
+			this.lbTag.Text = "label6";
 			// 
 			// label7
 			// 
@@ -164,14 +165,14 @@
 			this.label7.TabIndex = 8;
 			this.label7.Text = "Domain:";
 			// 
-			// domainLabel
+			// lbDomain
 			// 
-			this.domainLabel.AutoSize = true;
-			this.domainLabel.Location = new System.Drawing.Point(112, 151);
-			this.domainLabel.Name = "domainLabel";
-			this.domainLabel.Size = new System.Drawing.Size(50, 20);
-			this.domainLabel.TabIndex = 9;
-			this.domainLabel.Text = "label8";
+			this.lbDomain.AutoSize = true;
+			this.lbDomain.Location = new System.Drawing.Point(112, 151);
+			this.lbDomain.Name = "lbDomain";
+			this.lbDomain.Size = new System.Drawing.Size(50, 20);
+			this.lbDomain.TabIndex = 9;
+			this.lbDomain.Text = "label8";
 			// 
 			// label9
 			// 
@@ -186,28 +187,20 @@
 			// panel3
 			// 
 			this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-			this.panel3.Controls.Add(this.dietPanel);
+			this.panel3.Controls.Add(this.tbDiet);
 			this.panel3.Location = new System.Drawing.Point(12, 242);
 			this.panel3.Name = "panel3";
 			this.panel3.Size = new System.Drawing.Size(364, 140);
 			this.panel3.TabIndex = 11;
 			// 
-			// dietPanel
+			// lbDiet
 			// 
-			this.dietPanel.BackColor = System.Drawing.Color.WhiteSmoke;
-			this.dietPanel.Location = new System.Drawing.Point(3, 3);
-			this.dietPanel.Name = "dietPanel";
-			this.dietPanel.Size = new System.Drawing.Size(358, 134);
-			this.dietPanel.TabIndex = 0;
-			// 
-			// dietLabel
-			// 
-			this.dietLabel.AutoSize = true;
-			this.dietLabel.Location = new System.Drawing.Point(108, 219);
-			this.dietLabel.Name = "dietLabel";
-			this.dietLabel.Size = new System.Drawing.Size(58, 20);
-			this.dietLabel.TabIndex = 12;
-			this.dietLabel.Text = "label10";
+			this.lbDiet.AutoSize = true;
+			this.lbDiet.Location = new System.Drawing.Point(108, 219);
+			this.lbDiet.Name = "lbDiet";
+			this.lbDiet.Size = new System.Drawing.Size(58, 20);
+			this.lbDiet.TabIndex = 12;
+			this.lbDiet.Text = "label10";
 			// 
 			// editAnimalBT
 			// 
@@ -220,14 +213,14 @@
 			this.editAnimalBT.UseVisualStyleBackColor = false;
 			this.editAnimalBT.Click += new System.EventHandler(this.editAnimalBT_Click);
 			// 
-			// ageLabel
+			// lbAge
 			// 
-			this.ageLabel.AutoSize = true;
-			this.ageLabel.Location = new System.Drawing.Point(112, 85);
-			this.ageLabel.Name = "ageLabel";
-			this.ageLabel.Size = new System.Drawing.Size(50, 20);
-			this.ageLabel.TabIndex = 14;
-			this.ageLabel.Text = "label2";
+			this.lbAge.AutoSize = true;
+			this.lbAge.Location = new System.Drawing.Point(112, 85);
+			this.lbAge.Name = "lbAge";
+			this.lbAge.Size = new System.Drawing.Size(50, 20);
+			this.lbAge.TabIndex = 14;
+			this.lbAge.Text = "label2";
 			// 
 			// label4
 			// 
@@ -257,11 +250,9 @@
 			this.editAnimalPanel.Controls.Add(this.label17);
 			this.editAnimalPanel.Controls.Add(this.label18);
 			this.editAnimalPanel.Controls.Add(this.panel6);
-			this.editAnimalPanel.Controls.Add(this.panel1);
-			this.editAnimalPanel.Controls.Add(this.pictureBox1);
-			this.editAnimalPanel.Location = new System.Drawing.Point(-6, -1);
+			this.editAnimalPanel.Location = new System.Drawing.Point(6, 5);
 			this.editAnimalPanel.Name = "editAnimalPanel";
-			this.editAnimalPanel.Size = new System.Drawing.Size(728, 405);
+			this.editAnimalPanel.Size = new System.Drawing.Size(707, 390);
 			this.editAnimalPanel.TabIndex = 24;
 			// 
 			// submitBT
@@ -440,7 +431,7 @@
 			// 
 			// panel1
 			// 
-			this.panel1.Location = new System.Drawing.Point(12, 6);
+			this.panel1.Location = new System.Drawing.Point(6, 5);
 			this.panel1.Name = "panel1";
 			this.panel1.Size = new System.Drawing.Size(707, 390);
 			this.panel1.TabIndex = 48;
@@ -448,7 +439,7 @@
 			// pictureBox1
 			// 
 			this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.wood;
-			this.pictureBox1.Location = new System.Drawing.Point(-16, -14);
+			this.pictureBox1.Location = new System.Drawing.Point(-28, -11);
 			this.pictureBox1.Name = "pictureBox1";
 			this.pictureBox1.Size = new System.Drawing.Size(784, 417);
 			this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -457,6 +448,7 @@
 			// 
 			// panel5
 			// 
+			this.panel5.Controls.Add(this.pictureBox1);
 			this.panel5.Location = new System.Drawing.Point(6, 5);
 			this.panel5.Name = "panel5";
 			this.panel5.Size = new System.Drawing.Size(707, 390);
@@ -472,6 +464,14 @@
 			this.pictureBox2.TabIndex = 49;
 			this.pictureBox2.TabStop = false;
 			// 
+			// tbDiet
+			// 
+			this.tbDiet.Location = new System.Drawing.Point(3, 3);
+			this.tbDiet.Multiline = true;
+			this.tbDiet.Name = "tbDiet";
+			this.tbDiet.Size = new System.Drawing.Size(358, 134);
+			this.tbDiet.TabIndex = 0;
+			// 
 			// AnimalInfo
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -479,28 +479,30 @@
 			this.BackColor = System.Drawing.Color.White;
 			this.ClientSize = new System.Drawing.Size(718, 400);
 			this.Controls.Add(this.editAnimalPanel);
-			this.Controls.Add(this.ageLabel);
+			this.Controls.Add(this.lbAge);
 			this.Controls.Add(this.label4);
 			this.Controls.Add(this.editAnimalBT);
-			this.Controls.Add(this.speciesLabel);
-			this.Controls.Add(this.dietLabel);
+			this.Controls.Add(this.lbSpecies);
+			this.Controls.Add(this.lbDiet);
 			this.Controls.Add(this.panel3);
 			this.Controls.Add(this.label9);
-			this.Controls.Add(this.domainLabel);
+			this.Controls.Add(this.lbDomain);
 			this.Controls.Add(this.label7);
-			this.Controls.Add(this.tagLabel);
+			this.Controls.Add(this.lbTag);
 			this.Controls.Add(this.label5);
-			this.Controls.Add(this.nameLabel);
+			this.Controls.Add(this.lbName);
 			this.Controls.Add(this.label3);
 			this.Controls.Add(this.label1);
 			this.Controls.Add(this.panel2);
 			this.Controls.Add(this.panel5);
+			this.Controls.Add(this.panel1);
 			this.Controls.Add(this.pictureBox2);
 			this.Name = "AnimalInfo";
 			this.Text = "AnimalInfo";
 			this.Load += new System.EventHandler(this.AnimalInfo_Load);
 			this.panel2.ResumeLayout(false);
 			this.panel3.ResumeLayout(false);
+			this.panel3.PerformLayout();
 			this.editAnimalPanel.ResumeLayout(false);
 			this.editAnimalPanel.PerformLayout();
 			this.panel4.ResumeLayout(false);
@@ -508,6 +510,7 @@
 			this.panel6.ResumeLayout(false);
 			this.panel6.PerformLayout();
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+			this.panel5.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
 			this.ResumeLayout(false);
 			this.PerformLayout();
@@ -519,19 +522,18 @@
         private Panel logPanel;
         private Panel panel2;
         private Label label1;
-        private Label speciesLabel;
+        private Label lbSpecies;
         private Label label3;
-        private Label nameLabel;
+        private Label lbName;
         private Label label5;
-        private Label tagLabel;
+        private Label lbTag;
         private Label label7;
-        private Label domainLabel;
+        private Label lbDomain;
         private Label label9;
         private Panel panel3;
-        private Panel dietPanel;
-        private Label dietLabel;
+        private Label lbDiet;
         private Button editAnimalBT;
-        private Label ageLabel;
+        private Label lbAge;
         private Label label4;
         private Panel editAnimalPanel;
         private Button submitBT;
@@ -557,5 +559,6 @@
         private PictureBox pictureBox1;
         private Panel panel5;
         private PictureBox pictureBox2;
-    }
+		private TextBox tbDiet;
+	}
 }

@@ -91,9 +91,10 @@ namespace ZooBazaar.UserControls
 
         private void lbAnimals_MouseDoubleClick_1(object sender, MouseEventArgs e)
         {
-            AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
+			animalManager.SetSelectedAnimal(lbAnimals.Text);
+			AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
             animalInfo.Show();
-            animalManager.SetSelectedAnimal(lbAnimals.Text);
+
         }
 
         private void AnimalUC_Load(object sender, EventArgs e)

@@ -28,8 +28,13 @@ namespace ZooBazaar.Forms
         private void AnimalInfo_Load(object sender, EventArgs e)
         {
             editAnimalPanel.Hide();
-            /*label1.Text = animalManager.GetSelectedAnimal().GetName();
-			label11.Text = animalManager.GetSelectedAnimal().GetAge().ToString();*/
+            lbName.Text = animalManager.GetSelectedAnimal().GetName();
+			lbTag.Text = animalManager.GetSelectedAnimal().GetTag().ToString();
+			lbAge.Text = animalManager.GetSelectedAnimal().GetAge().ToString();
+			lbSpecies.Text = animalManager.GetSelectedAnimal().GetSpecies().ToString();
+			lbDomain.Text = animalManager.GetSelectedAnimal().GetDomain().ToString();
+            lbDiet.Visible = false;
+            tbDiet.Text = animalManager.GetSelectedAnimal().GetDiet().ToString();
 		}
 
         private void editAnimalBT_Click(object sender, EventArgs e)
@@ -46,5 +51,10 @@ namespace ZooBazaar.Forms
         {
             editAnimalPanel.Hide();
         }
+
+		private void panel5_Paint(object sender, PaintEventArgs e)
+		{
+
+		}
 	}
 }
