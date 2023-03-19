@@ -16,6 +16,8 @@ namespace ZooBazaar.Operations__Persistance_layer_
     {
         public List<Job> GetJobs()
         {
+            EmployeeManager employeeManager = new EmployeeManager();
+            List<Employee> employees = employeeManager.GetEmployees();
             List<Job> jobs = new List<Job>();
             using(SqlConnection conn = DatabaseConnection.CreateConnection())
             {
@@ -33,6 +35,15 @@ namespace ZooBazaar.Operations__Persistance_layer_
                     job.Name = dr.GetString("Name");
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
+
+                    foreach (Employee employee in employees)
+                    {
+                        if (employee.Id == dr.GetInt32("Assignee"))
+                        {
+                            job.Assignee = employee;
+                        }
+                    }
+
                     jobs.Add(job);
                 }
             }
@@ -67,7 +78,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.Parameters.AddWithValue("Id", job.Id);
                 cmd.Parameters.AddWithValue("StartDate", job.StartDate);
                 cmd.Parameters.AddWithValue("EndDate", job.EndDate);
-                cmd.Parameters.AddWithValue("Assignee", job.Assignee);
+                cmd.Parameters.AddWithValue("Assignee", job.Assignee.Id);
                 cmd.Parameters.AddWithValue("Name", job.Name);
                 cmd.Parameters.AddWithValue("Description", job.Description);
                 cmd.Parameters.AddWithValue("Status", job.Status);

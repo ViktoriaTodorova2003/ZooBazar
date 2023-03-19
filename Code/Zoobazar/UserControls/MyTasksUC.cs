@@ -10,6 +10,8 @@ using System.Windows.Forms;
 using ZooBazaar.Forms;
 using ZooBazaar.Forms__Presentation_layer_;
 using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.Operations__Persistance_layer_;
+using ZooBazaar.Model__Business_layer_.Jobs;
 
 namespace ZooBazaar.UserControls
 {
@@ -17,6 +19,7 @@ namespace ZooBazaar.UserControls
     {
         MainForm main;
         Employee employee;
+        JobManager jobManager = new JobManager();
 
         public MyTasksUC()
         {
@@ -27,28 +30,40 @@ namespace ZooBazaar.UserControls
             button1.FlatStyle = FlatStyle.Flat;
         }
 
-        private void markCompleteBT_Click(object sender, EventArgs e)
+        private void MyTasksUC_Shown(object sender, EventArgs e)
         {
-
+            myTasksLB.Items.Clear();
+            foreach (Job job in jobManager.GetJobs())
+            {
+                if (job.Assignee.Id == employee.Id && job.Status != "Completed")
+                {
+                    myTasksLB.Items.Add(job);
+                }
+            }
         }
 
-        private void listBox1_DoubleClick(object sender, EventArgs e)
+        private void markCompleteBT_Click(object sender, EventArgs e)
         {
-            /*Forms.MyTasks myTasks = new Forms.MyTasks();
-            myTasks.Show();*/
+            Job job = myTasksLB.SelectedItem as Job;
+            if (job != null)
+            {
+                job.Status = "Completed";
+                jobManager.EditJob(job);
+                MyTasksUC_Shown(sender, e);
+            }
         }
 
         private void accountSettingsBT_Click(object sender, EventArgs e)
         {
             Account account = new Account(employee);
-            account.Show();         
+            account.Show();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
             // Log out:
             Login login = new Login();
-            login.Show();    
+            login.Show();
             main.Close();
         }
         public void LogOut(MainForm mainform)
