@@ -47,6 +47,7 @@
             this.btnRefresh.TabIndex = 43;
             this.btnRefresh.Text = "Refresh";
             this.btnRefresh.UseVisualStyleBackColor = true;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click_1);
             // 
             // deleteAnimalBT
             // 
@@ -57,6 +58,7 @@
             this.deleteAnimalBT.TabIndex = 41;
             this.deleteAnimalBT.Text = "Delete animal";
             this.deleteAnimalBT.UseVisualStyleBackColor = false;
+            this.deleteAnimalBT.Click += new System.EventHandler(this.deleteAnimalBT_Click_1);
             // 
             // tbSearchBar
             // 
@@ -76,6 +78,7 @@
             this.addAnimalBT.TabIndex = 39;
             this.addAnimalBT.Text = "Add a new animal";
             this.addAnimalBT.UseVisualStyleBackColor = false;
+            this.addAnimalBT.Click += new System.EventHandler(this.addAnimalBT_Click_1);
             // 
             // animalSearchBT
             // 
@@ -86,6 +89,7 @@
             this.animalSearchBT.TabIndex = 38;
             this.animalSearchBT.Text = "Search";
             this.animalSearchBT.UseVisualStyleBackColor = false;
+            this.animalSearchBT.Click += new System.EventHandler(this.animalSearchBT_Click_1);
             // 
             // lbAnimals
             // 
@@ -96,6 +100,9 @@
             this.lbAnimals.Name = "lbAnimals";
             this.lbAnimals.Size = new System.Drawing.Size(429, 224);
             this.lbAnimals.TabIndex = 37;
+            this.lbAnimals.SelectedIndexChanged += new System.EventHandler(this.lbAnimals_SelectedIndexChanged);
+            this.lbAnimals.DoubleClick += new System.EventHandler(this.lbAnimals_DoubleClick);
+            this.lbAnimals.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.lbAnimals_MouseDoubleClick_1);
             // 
             // pictureBox1
             // 
@@ -116,7 +123,7 @@
             this.panel2.Size = new System.Drawing.Size(440, 237);
             this.panel2.TabIndex = 44;
             // 
-            // AnimalUC2
+            // AnimalUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -128,8 +135,9 @@
             this.Controls.Add(this.lbAnimals);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.pictureBox1);
-            this.Name = "AnimalUC2";
-            this.Size = new System.Drawing.Size(821, 400);
+            this.Name = "AnimalUC";
+            this.Size = new System.Drawing.Size(822, 401);
+            this.Load += new System.EventHandler(this.AnimalUC_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

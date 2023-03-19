@@ -7,24 +7,51 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ZooBazaar.Model__Business_layer_.Users;
 
 namespace ZooBazaar.Forms
 {
     public partial class Account : Form
     {
-        public Account()
+        EmployeeManager mng = new EmployeeManager();
+        public Account(Employee employee)
         {
             InitializeComponent();
-        }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
+            idLB.Text = employee.Id.ToString();
+            nameLB.Text = employee.Name;
+            emailLB.Text = employee.Email;
+            positionLB.Text = employee.Position;
 
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void Account_Load(object sender, EventArgs e)
+        {
+            passwordTB.Hide();
+            submitBT.Hide();
+        }
+
+        private void editBT_Click(object sender, EventArgs e)
+        {
+            passwordTB.Show();
+            submitBT.Show();
+        }
+
+        private void submitBT_Click(object sender, EventArgs e)
+        {
+            // Update employee password
+            bool result = mng.EditEmployee(Convert.ToInt32(idLB.Text), emailLB.Text, passwordTB.Text, positionLB.Text, nameLB.Text);
+            if (result)
+            {
+                MessageBox.Show("Successfully updated password.");
+            }
+            submitBT.Hide();
+            passwordTB.Hide();
         }
     }
 }

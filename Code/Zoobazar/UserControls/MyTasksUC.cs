@@ -9,18 +9,22 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms;
 using ZooBazaar.Forms__Presentation_layer_;
+using ZooBazaar.Model__Business_layer_.Users;
 
 namespace ZooBazaar.UserControls
 {
     public partial class MyTasksUC : UserControl
     {
         MainForm main;
+        Employee employee;
+
         public MyTasksUC()
         {
             InitializeComponent();
             markCompleteBT.FlatStyle = FlatStyle.Flat;
             markCompleteBT.FlatAppearance.BorderColor = Color.FromArgb(113, 205, 86);
             accountSettingsBT.FlatStyle = FlatStyle.Flat;
+            button1.FlatStyle = FlatStyle.Flat;
         }
 
         private void markCompleteBT_Click(object sender, EventArgs e)
@@ -36,7 +40,8 @@ namespace ZooBazaar.UserControls
 
         private void accountSettingsBT_Click(object sender, EventArgs e)
         {
-
+            Account account = new Account(employee);
+            account.Show();         
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -49,6 +54,11 @@ namespace ZooBazaar.UserControls
         public void LogOut(MainForm mainform)
         {
             main = mainform;
+        }
+
+        public void GetEmployee(Employee emp)
+        {
+            employee = emp;
         }
     }
 }

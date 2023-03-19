@@ -52,6 +52,7 @@
             this.passwordTB.Name = "passwordTB";
             this.passwordTB.Size = new System.Drawing.Size(263, 27);
             this.passwordTB.TabIndex = 1;
+            this.passwordTB.UseSystemPasswordChar = true;
             // 
             // loginBT
             // 

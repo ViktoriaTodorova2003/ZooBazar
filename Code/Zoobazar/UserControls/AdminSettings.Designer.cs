@@ -279,12 +279,13 @@
             // 
             // deleteBT
             // 
+            this.deleteBT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
             this.deleteBT.Location = new System.Drawing.Point(181, 300);
             this.deleteBT.Name = "deleteBT";
             this.deleteBT.Size = new System.Drawing.Size(151, 28);
             this.deleteBT.TabIndex = 16;
             this.deleteBT.Text = "Delete";
-            this.deleteBT.UseVisualStyleBackColor = true;
+            this.deleteBT.UseVisualStyleBackColor = false;
             this.deleteBT.Click += new System.EventHandler(this.deleteBT_Click_1);
             // 
             // position1LB

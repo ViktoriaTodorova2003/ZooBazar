@@ -25,21 +25,36 @@ namespace ZooBazaar.UserControls
             deleteAnimalBT.FlatStyle = FlatStyle.Flat;
             deleteAnimalBT.FlatAppearance.BorderColor = Color.FromArgb(240, 92, 108);
             addAnimalBT.FlatStyle = FlatStyle.Flat;
+            btnRefresh.FlatStyle = FlatStyle.Flat;
         }
 
 
-        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void pictureBox1_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void listBox1_DoubleClick(object sender, EventArgs e)
+        public void SetAccess(bool access)
         {
-            AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
-            animalInfo.Show();
+            hasAccess = access;
         }
 
-        private void deleteAnimalBT_Click(object sender, EventArgs e)
+        private void addAnimalBT_Click_1(object sender, EventArgs e)
+        {
+            AddAnimal addAnimal = new AddAnimal(this.animalManager);
+            addAnimal.Show();
+        }
+
+        private void animalSearchBT_Click_1(object sender, EventArgs e)
+        {
+            lbAnimals.Items.Clear();
+            foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text))
+            {
+                lbAnimals.Items.Add(s);
+            }
+        }
+
+        private void deleteAnimalBT_Click_1(object sender, EventArgs e)
         {
             animalManager.RemoveAnimal(lbAnimals.Text);
             lbAnimals.Items.Clear();
@@ -52,28 +67,33 @@ namespace ZooBazaar.UserControls
             }
         }
 
-        private void addAnimalBT_Click(object sender, EventArgs e)
-        {
-            AddAnimal addAnimal = new AddAnimal(this.animalManager);
-            addAnimal.Show();
-        }
-
-        private void animalSearchBT_Click(object sender, EventArgs e)
+        private void btnRefresh_Click_1(object sender, EventArgs e)
         {
             lbAnimals.Items.Clear();
-            foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text))
+            if (animalManager.GetAllAnimals() != null)
             {
-                lbAnimals.Items.Add(s);
+                foreach (Animal a in animalManager.GetAllAnimals())
+                {
+                    lbAnimals.Items.Add(a.GetInfo());
+                }
             }
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private void lbAnimals_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
-        public void SetAccess(bool access)
+
+        private void lbAnimals_DoubleClick(object sender, EventArgs e)
         {
-            hasAccess = access;
+            
+        }
+
+        private void lbAnimals_MouseDoubleClick_1(object sender, MouseEventArgs e)
+        {
+            AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
+            animalInfo.Show();
+            animalManager.SetSelectedAnimal(lbAnimals.Text);
         }
 
         private void AnimalUC_Load(object sender, EventArgs e)
@@ -86,33 +106,6 @@ namespace ZooBazaar.UserControls
                     lbAnimals.Items.Add(a.GetInfo());
                 }
             }
-        }
-
-        private void btnRefresh_Click(object sender, EventArgs e)
-        {
-            lbAnimals.Items.Clear();
-            if (animalManager.GetAllAnimals() != null)
-            {
-                foreach (Animal a in animalManager.GetAllAnimals())
-                {
-                    lbAnimals.Items.Add(a.GetInfo());
-                }
-            }
-        }
-
-        private void lbAnimals_MouseDoubleClick(object sender, MouseEventArgs e)
-        {
-            animalManager.SetSelectedAnimal(lbAnimals.Text);
-        }
-
-        private void pictureBox1_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tbSearchBar_TextChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }

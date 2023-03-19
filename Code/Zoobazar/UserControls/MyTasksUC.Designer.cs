@@ -43,10 +43,6 @@
             // 
             this.myTasksLB.FormattingEnabled = true;
             this.myTasksLB.ItemHeight = 20;
-            this.myTasksLB.Items.AddRange(new object[] {
-            "Task 1 - Clean enclosure: Elephants - 20-03-2023",
-            "Task 2 - Feed: Fish group 2 - 19-03-2023",
-            "Task 3 - Clean enclosure: Giraffe - 19-03-2023"});
             this.myTasksLB.Location = new System.Drawing.Point(140, 60);
             this.myTasksLB.Name = "myTasksLB";
             this.myTasksLB.Size = new System.Drawing.Size(473, 184);
@@ -66,7 +62,7 @@
             // accountSettingsBT
             // 
             this.accountSettingsBT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.accountSettingsBT.Location = new System.Drawing.Point(636, 338);
+            this.accountSettingsBT.Location = new System.Drawing.Point(644, 329);
             this.accountSettingsBT.Name = "accountSettingsBT";
             this.accountSettingsBT.Size = new System.Drawing.Size(148, 29);
             this.accountSettingsBT.TabIndex = 3;
@@ -106,7 +102,7 @@
             // button1
             // 
             this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(128)))));
-            this.button1.Location = new System.Drawing.Point(636, 369);
+            this.button1.Location = new System.Drawing.Point(644, 361);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(148, 29);
             this.button1.TabIndex = 35;
@@ -114,7 +110,7 @@
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
-            // MyTasks
+            // MyTasksUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -124,7 +120,7 @@
             this.Controls.Add(this.myTasksLB);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pictureBox1);
-            this.Name = "MyTasks";
+            this.Name = "MyTasksUC";
             this.Size = new System.Drawing.Size(803, 401);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);

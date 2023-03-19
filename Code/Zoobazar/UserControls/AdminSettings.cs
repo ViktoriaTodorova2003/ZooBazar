@@ -20,6 +20,12 @@ namespace ZooBazaar.UserControls
         public AdminSettings()
         {
             InitializeComponent();
+            addBT.FlatStyle = FlatStyle.Flat;
+            editBT.FlatStyle= FlatStyle.Flat;
+            submit1BT.FlatStyle = FlatStyle.Flat;
+            deleteBT.FlatStyle = FlatStyle.Flat;
+            button1.FlatStyle = FlatStyle.Flat;
+
             addEmployeePN.Hide();
             editEmployeePN.Hide();
             employeeLB.Hide();
