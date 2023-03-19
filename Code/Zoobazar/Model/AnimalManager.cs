@@ -6,11 +6,13 @@ using System.Threading.Tasks;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using System.Xml.Linq;
 using ZooBazaar.Model__Business_layer_.Animals;
+using ZooBazaar.Operations__Persistance_layer_;
 
 namespace ZooBazaar.Model__Business_layer_.Animals
 {
     public class AnimalManager
     {
+        AnimalRepository animalRepository = new AnimalRepository();
         private List<Animal>? allAnimals = new List<Animal>();
         Animal selectedAnimal;
 
@@ -18,6 +20,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
         {
             Animal newAnimal = new Animal(name, age, tag, species, domain, diet);
             allAnimals.Add(newAnimal);
+            animalRepository.StoreAnimal(newAnimal);
         }
 
         public void RemoveAnimal(string selectedAnimal)
@@ -31,6 +34,8 @@ namespace ZooBazaar.Model__Business_layer_.Animals
                 }
             }
             allAnimals.Remove(toBeDeleted);
+            animalRepository.DeleteAnimal(toBeDeleted);
+
 		}
 
         public void DeleteAnimal(Animal selectedAnimal)
@@ -40,6 +45,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 
         public List<Animal> GetAllAnimals()
         {
+            allAnimals = this.animalRepository.GetAnimals();
             return allAnimals;
         }
 
