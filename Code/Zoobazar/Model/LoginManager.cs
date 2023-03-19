@@ -12,13 +12,15 @@ namespace ZooBazaar.Model__Business_layer_.Users
     {
         UserRepository userRepository;
         private MD5CryptoServiceProvider MD5;
+        static public Employee loggedInEmployee { get; private set; }
 
         public Employee CheckLogin(string email, string password)
         {
             userRepository = new UserRepository();
             try
             {
-                return userRepository.CheckLogin(email, HashPassword(password));
+                loggedInEmployee = userRepository.CheckLogin(email, HashPassword(password));
+                return loggedInEmployee;
             }
             catch (System.Data.SqlClient.SqlException ex)
             {

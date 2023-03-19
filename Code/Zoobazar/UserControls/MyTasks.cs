@@ -28,8 +28,8 @@ namespace ZooBazaar.UserControls
 
         private void listBox1_DoubleClick(object sender, EventArgs e)
         {
-            Forms.MyTasks myTasks = new Forms.MyTasks();
-            myTasks.Show();
+            /*Forms.MyTasks myTasks = new Forms.MyTasks();
+            myTasks.Show();*/
         }
 
         private void accountSettingsBT_Click(object sender, EventArgs e)
