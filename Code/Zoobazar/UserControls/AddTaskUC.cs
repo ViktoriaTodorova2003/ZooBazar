@@ -20,6 +20,7 @@ namespace ZooBazaar.UserControls
         AnimalManager animalMng;
 
         Employee selectedEmployee;
+        List<Employee> employeeList;
 
         public AddTaskUC()
         {
@@ -32,9 +33,9 @@ namespace ZooBazaar.UserControls
             empMng = new EmployeeManager();
             animalMng = new AnimalManager();
 
-            animalMng.SetSelectedAnimal(
+        //    animalMng.SetSelectedAnimal();
 
-            List<Employee> employeeList = empMng.GetEmployees();
+            employeeList = empMng.GetEmployees();
             foreach(Employee employee in employeeList)
             {
                 if (employee.Name == employeeCB.SelectedItem.ToString())
@@ -43,7 +44,7 @@ namespace ZooBazaar.UserControls
                 }
             }
 
-            jobMng.AddJob(startDate, endDate, selectedEmployee, 
+         //   jobMng.AddJob(startDate, endDate, selectedEmployee, 
         }
     }
 }

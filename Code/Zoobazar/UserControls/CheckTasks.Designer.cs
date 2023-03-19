@@ -38,39 +38,39 @@
             // 
             // radioButton1
             // 
-            this.radioButton1.AutoSize = true;
-            this.radioButton1.Location = new System.Drawing.Point(87, 80);
-            this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(106, 24);
-            this.radioButton1.TabIndex = 0;
-            this.radioButton1.TabStop = true;
-            this.radioButton1.Text = "Unassigned";
-            this.radioButton1.UseVisualStyleBackColor = true;
-            this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
+            //  this.radioButton1.AutoSize = true;
+            //   this.radioButton1.Location = new System.Drawing.Point(87, 80);
+            //   this.radioButton1.Name = "radioButton1";
+            //  this.radioButton1.Size = new System.Drawing.Size(106, 24);
+            //  this.radioButton1.TabIndex = 0;
+            //  this.radioButton1.TabStop = true;
+            //   this.radioButton1.Text = "Unassigned";
+            //  this.radioButton1.UseVisualStyleBackColor = true;
+            //  this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
             // 
             // radioButton2
             // 
-            this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(342, 80);
-            this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(103, 24);
-            this.radioButton2.TabIndex = 1;
-            this.radioButton2.TabStop = true;
-            this.radioButton2.Text = "In progress";
-            this.radioButton2.UseVisualStyleBackColor = true;
-            this.radioButton2.CheckedChanged += new System.EventHandler(this.radioButton2_CheckedChanged);
+            //   this.radioButton2.AutoSize = true;
+            //   this.radioButton2.Location = new System.Drawing.Point(342, 80);
+            //   this.radioButton2.Name = "radioButton2";
+            // this.radioButton2.Size = new System.Drawing.Size(103, 24);
+            //  this.radioButton2.TabIndex = 1;
+            //  this.radioButton2.TabStop = true;
+            //  this.radioButton2.Text = "In progress";
+            //  this.radioButton2.UseVisualStyleBackColor = true;
+            //  this.radioButton2.CheckedChanged += new System.EventHandler(this.radioButton2_CheckedChanged);
             // 
             // radioButton3
             // 
-            this.radioButton3.AutoSize = true;
-            this.radioButton3.Location = new System.Drawing.Point(620, 80);
-            this.radioButton3.Name = "radioButton3";
-            this.radioButton3.Size = new System.Drawing.Size(84, 24);
-            this.radioButton3.TabIndex = 2;
-            this.radioButton3.TabStop = true;
-            this.radioButton3.Text = "Finished";
-            this.radioButton3.UseVisualStyleBackColor = true;
-            this.radioButton3.CheckedChanged += new System.EventHandler(this.radioButton3_CheckedChanged);
+            //   this.radioButton3.AutoSize = true;
+            //    this.radioButton3.Location = new System.Drawing.Point(620, 80);
+            //    this.radioButton3.Name = "radioButton3";
+            //     this.radioButton3.Size = new System.Drawing.Size(84, 24);
+            //   this.radioButton3.TabIndex = 2;
+            //     this.radioButton3.TabStop = true;
+            //    this.radioButton3.Text = "Finished";
+            //     this.radioButton3.UseVisualStyleBackColor = true;
+            //   this.radioButton3.CheckedChanged += new System.EventHandler(this.radioButton3_CheckedChanged);
             // 
             // label1
             // 
@@ -108,7 +108,7 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 32;
             this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
+            // //         this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // panel2
             // 
