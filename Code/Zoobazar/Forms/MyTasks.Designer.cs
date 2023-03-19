@@ -148,7 +148,7 @@
             pictureBox1.Image = Properties.Resources.wood;
             pictureBox1.Location = new Point(0, -2);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(493, 305);
+            pictureBox1.Size = new Size(635, 370);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 10;
             pictureBox1.TabStop = false;
@@ -171,15 +171,14 @@
             panel1.Controls.Add(species1LB);
             panel1.Location = new Point(12, 12);
             panel1.Name = "panel1";
-            panel1.Size = new Size(469, 280);
+            panel1.Size = new Size(607, 340);
             panel1.TabIndex = 11;
             // 
             // description1LB
             // 
-            description1LB.AutoSize = true;
             description1LB.Location = new Point(180, 194);
             description1LB.Name = "description1LB";
-            description1LB.Size = new Size(50, 20);
+            description1LB.Size = new Size(405, 129);
             description1LB.TabIndex = 13;
             description1LB.Text = "label5";
             // 
@@ -217,7 +216,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(113, 205, 86);
-            ClientSize = new Size(493, 304);
+            ClientSize = new Size(635, 367);
             Controls.Add(panel1);
             Controls.Add(pictureBox1);
             Name = "MyTasks";

@@ -18,19 +18,14 @@ namespace ZooBazaar.Forms
         public MyTasks(Job job)
         {
             InitializeComponent();
-            // No access to Animal properties
-            /*animal1LB.Text = job.Animal.Name;
-            species1LB.Text = job.Animal.Species;
-            domain1LB.Text = job.Animal.Domain;*/
-            start1LB.Text = job.StartDate.ToString();
-            end1LB.Text = job.EndDate.ToString();
+            //No animal db connection yet
+            /*animal1LB.Text = job.Animal.GetName();
+            species1LB.Text = job.Animal.GetSpecies();
+            domain1LB.Text = job.Animal.GetDomain();*/
+            start1LB.Text = job.StartDate.Date.ToString();
+            end1LB.Text = job.EndDate.Date.ToString();
             status1LB.Text = job.Status.ToString();
             description1LB.Text = job.Description.ToString();
-        }
-
-        private void MyTasks_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }
