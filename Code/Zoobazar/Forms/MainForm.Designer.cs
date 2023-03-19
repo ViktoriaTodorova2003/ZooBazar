@@ -34,7 +34,7 @@
             this.assignTask1 = new ZooBazaar.AssignTask();
             this.animaluc2 = new ZooBazaar.UserControls.AnimalUC();
             this.adminSettings1 = new ZooBazaar.UserControls.AdminSettings();
-            this.homeuc1 = new ZooBazaar.UserControls.MyTasks();
+            this.homeuc1 = new ZooBazaar.UserControls.MyTasksUC();
             this.btnAnimals = new System.Windows.Forms.Button();
             this.btnAssignTask = new System.Windows.Forms.Button();
             this.btnHome = new System.Windows.Forms.Button();
@@ -105,7 +105,7 @@
             // 
             this.btnAnimals.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
             this.btnAnimals.ForeColor = System.Drawing.Color.White;
-            this.btnAnimals.Location = new System.Drawing.Point(2, -1);
+            this.btnAnimals.Location = new System.Drawing.Point(145, -1);
             this.btnAnimals.Name = "btnAnimals";
             this.btnAnimals.Size = new System.Drawing.Size(144, 56);
             this.btnAnimals.TabIndex = 1;
@@ -129,7 +129,7 @@
             // 
             this.btnHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
             this.btnHome.ForeColor = System.Drawing.Color.White;
-            this.btnHome.Location = new System.Drawing.Point(143, -1);
+            this.btnHome.Location = new System.Drawing.Point(2, -1);
             this.btnHome.Name = "btnHome";
             this.btnHome.Size = new System.Drawing.Size(144, 56);
             this.btnHome.TabIndex = 0;
@@ -204,7 +204,7 @@
         private Panel plNavBar;
         private Button adminBT;
         private UserControls.AdminSettings adminSettings1;
-        private UserControls.MyTasks homeuc1;
+        private UserControls.MyTasksUC homeuc1;
         private UserControls.AnimalUC animaluc2;
         private CheckTasks checkTasks2;
     }

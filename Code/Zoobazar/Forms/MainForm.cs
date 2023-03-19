@@ -19,6 +19,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
     {
         AnimalManager animalManager = new AnimalManager();
         bool HasAccess;
+        public MainForm() { }
         public MainForm(Employee employee)
         {
             InitializeComponent();
@@ -26,7 +27,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             switch (currentEmployee.Position)
             {
                 case "Primary caregiver":
-                    //adminBT.Visible = false;
+                    adminBT.Visible = false;
                     break;
                 case "Dietitian":
                     adminBT.Visible = false;
@@ -42,6 +43,9 @@ namespace ZooBazaar.Forms__Presentation_layer_
                 case "Administration":
                     break;
             }
+
+            MyTasksUC uc = this.Controls.Find("homeuc1", true).FirstOrDefault() as MyTasksUC;
+            uc.LogOut(this);
 
             btnHome.FlatStyle = FlatStyle.Flat;
 			btnHome.FlatAppearance.BorderSize = 0;
@@ -84,7 +88,6 @@ namespace ZooBazaar.Forms__Presentation_layer_
             homeuc1.Hide();
             assignTask1.Show();
 			assignTask1.BringToFront();
-
 		}
 
 		private void btnCheckTasks_Click(object sender, EventArgs e)
@@ -98,7 +101,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
 		private void btnHome_Click(object sender, EventArgs e)
 		{
-			animaluc2.Hide();
+            animaluc2.Hide();
 			checkTasks2.Hide();
 			assignTask1.Hide();
             homeuc1.Show();

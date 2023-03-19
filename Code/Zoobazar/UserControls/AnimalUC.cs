@@ -20,8 +20,7 @@ namespace ZooBazaar.UserControls
         public AnimalUC()
         {
             InitializeComponent();
-           // this.animalManager = animalmanager;
-
+            animalManager = new AnimalManager();
             animalSearchBT.FlatStyle = FlatStyle.Flat;
             deleteAnimalBT.FlatStyle = FlatStyle.Flat;
             deleteAnimalBT.FlatAppearance.BorderColor = Color.FromArgb(240, 92, 108);

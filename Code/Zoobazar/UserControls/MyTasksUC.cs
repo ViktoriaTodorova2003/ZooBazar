@@ -8,12 +8,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms;
+using ZooBazaar.Forms__Presentation_layer_;
 
 namespace ZooBazaar.UserControls
 {
-    public partial class MyTasks : UserControl
+    public partial class MyTasksUC : UserControl
     {
-        public MyTasks()
+        MainForm main;
+        public MyTasksUC()
         {
             InitializeComponent();
             markCompleteBT.FlatStyle = FlatStyle.Flat;
@@ -35,6 +37,18 @@ namespace ZooBazaar.UserControls
         private void accountSettingsBT_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // Log out:
+            Login login = new Login();
+            login.Show();    
+            main.Close();
+        }
+        public void LogOut(MainForm mainform)
+        {
+            main = mainform;
         }
     }
 }
