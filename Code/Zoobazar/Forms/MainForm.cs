@@ -18,38 +18,40 @@ namespace ZooBazaar.Forms__Presentation_layer_
     public partial class MainForm : Form
     {
         bool HasAccess;
-        public MainForm() { }
+
         public MainForm(Employee employee)
         {
             InitializeComponent();
-            Point checkTaskBtnPosition = btnCheckTasks.Location;
-            Point assignTaskBtnPosition = btnAssignTask.Location;
 
             Employee currentEmployee = employee;
             switch (currentEmployee.Position)
             {
                 case "Primary caregiver":
-                    adminBT.Visible = false;
-                    btnCheckTasks.Location = assignTaskBtnPosition;
-                    btnAssignTask.Hide();
+                    adminBT.Visible = false;              
+                    btnAssignTask.Visible = false;
+                    addTasBtn.Visible = false;
+                    btnAssignTask.Visible = false;
                     break;
                 case "Dietitian":
                     adminBT.Visible = false;
-                    btnCheckTasks.Location = assignTaskBtnPosition;
-                    btnAssignTask.Hide();
+                    btnAssignTask.Visible = false;
+                    addTasBtn.Visible = false;
+                    btnAssignTask.Visible = false;
                     break;
                 case "Veterinarian":
                     adminBT.Visible = false;
-                    btnCheckTasks.Location = assignTaskBtnPosition;
-                    btnAssignTask.Hide();
+                    btnAssignTask.Visible = false;
+                    addTasBtn.Visible = false;
+                    btnAssignTask.Visible = false;
                     break;
                 case "Secondary caregiver":
                     adminBT.Visible = false;
                     HasAccess = false;
                     animaluc2.addAnimalBT.Visible = false;
                     animaluc2.deleteAnimalBT.Visible = false;
-                    btnCheckTasks.Location = assignTaskBtnPosition;
-                    btnAssignTask.Hide();
+                    btnAssignTask.Visible = false;
+                    addTasBtn.Visible = false;
+                    btnAssignTask.Visible = false;
                     break;
                 case "Administration":
                     break;
@@ -67,8 +69,11 @@ namespace ZooBazaar.Forms__Presentation_layer_
             btnCheckTasks.FlatAppearance.BorderSize = 0;
             btnAssignTask.FlatStyle = FlatStyle.Flat;
             btnAssignTask.FlatAppearance.BorderSize = 0;
+            addTasBtn.FlatStyle = FlatStyle.Flat;
+            addTasBtn.FlatAppearance.BorderSize = 0;
             adminBT.FlatStyle = FlatStyle.Flat;
             adminBT.FlatAppearance.BorderSize = 0;
+
 
             animaluc2.Hide();
             assignTask1.Hide();
@@ -77,7 +82,30 @@ namespace ZooBazaar.Forms__Presentation_layer_
             homeuc1.BringToFront();
         }
 
-        private void btnAnimals_Click(object sender, EventArgs e)
+        private void addTasBtn_Click(object sender, EventArgs e)
+        {
+            //////// Add a task!!
+        }
+
+        private void btnHome_Click_1(object sender, EventArgs e)
+        {
+            animaluc2.Hide();
+            checkTasks2.Hide();
+            assignTask1.Hide();
+            homeuc1.Show();
+            homeuc1.BringToFront();
+        }
+
+        private void btnCheckTasks_Click_1(object sender, EventArgs e)
+        {
+            animaluc2.Hide();
+            assignTask1.Hide();
+            homeuc1.Hide();
+            checkTasks2.Show();
+            checkTasks2.BringToFront();
+        }
+
+        private void btnAnimals_Click_1(object sender, EventArgs e)
         {
             checkTasks2.Hide();
             assignTask1.Hide();
@@ -88,8 +116,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             animaluc2.BringToFront();
         }
 
-
-        private void btnAssignTask_Click(object sender, EventArgs e)
+        private void btnAssignTask_Click_1(object sender, EventArgs e)
         {
             animaluc2.Hide();
             checkTasks2.Hide();
@@ -98,25 +125,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             assignTask1.BringToFront();
         }
 
-        private void btnCheckTasks_Click(object sender, EventArgs e)
-        {
-            animaluc2.Hide();
-            assignTask1.Hide();
-            homeuc1.Hide();
-            checkTasks2.Show();
-            checkTasks2.BringToFront();
-        }
-
-        private void btnHome_Click(object sender, EventArgs e)
-        {
-            animaluc2.Hide();
-            checkTasks2.Hide();
-            assignTask1.Hide();
-            homeuc1.Show();
-            homeuc1.BringToFront();
-        }
-
-        private void settingsBT_Click(object sender, EventArgs e)
+        private void adminBT_Click(object sender, EventArgs e)
         {
             animaluc2.Hide();
             checkTasks2.Hide();
@@ -124,11 +133,6 @@ namespace ZooBazaar.Forms__Presentation_layer_
             homeuc1.Hide();
             adminSettings1.Show();
             adminSettings1.BringToFront();
-        }
-
-        private void MainForm_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

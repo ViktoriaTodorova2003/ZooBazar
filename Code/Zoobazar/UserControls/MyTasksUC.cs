@@ -21,6 +21,7 @@ namespace ZooBazaar.UserControls
         Employee employee;
         JobManager jobManager = new JobManager();
 
+           
         public MyTasksUC()
         {
             InitializeComponent();
@@ -44,6 +45,43 @@ namespace ZooBazaar.UserControls
 
         private void markCompleteBT_Click(object sender, EventArgs e)
         {
+
+        }
+
+
+
+
+        public void LogOut(MainForm mainform)
+        {
+            main = mainform;
+        }
+
+        public void GetEmployee(Employee emp)
+        {
+            employee = emp;
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void accountSettingsBT_Click_1(object sender, EventArgs e)
+        {
+            Account account = new Account(employee);
+            account.Show();
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            // Log out:
+            Login login = new Login();
+            login.Show();
+            main.Close();
+        }
+
+        private void markCompleteBT_Click_1(object sender, EventArgs e)
+        {
             Job job = myTasksLB.SelectedItem as Job;
             if (job != null)
             {
@@ -53,27 +91,9 @@ namespace ZooBazaar.UserControls
             }
         }
 
-        private void accountSettingsBT_Click(object sender, EventArgs e)
+        private void myTasksLB_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Account account = new Account(employee);
-            account.Show();
-        }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            // Log out:
-            Login login = new Login();
-            login.Show();
-            main.Close();
-        }
-        public void LogOut(MainForm mainform)
-        {
-            main = mainform;
-        }
-
-        public void GetEmployee(Employee emp)
-        {
-            employee = emp;
         }
     }
 }
