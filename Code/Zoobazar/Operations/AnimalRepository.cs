@@ -34,7 +34,8 @@ namespace ZooBazaar.Operations__Persistance_layer_
 						dr.GetString("Tag"),
 						dr.GetString("Species"),
 						dr.GetString("Domain"),
-						dr.GetString("Diet"));
+						dr.GetString("Diet"),
+						dr.GetString("DietType"));
 					animals.Add(animal);
 				}
 			}

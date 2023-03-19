@@ -17,6 +17,7 @@ namespace ZooBazaar.Forms
     public partial class AddAnimal : Form
     {
         AnimalManager animalManager;
+        string type;
         public AddAnimal(AnimalManager animalManager)
         {
             InitializeComponent();
@@ -25,7 +26,15 @@ namespace ZooBazaar.Forms
 
         private void submit1BT_Click(object sender, EventArgs e)
         {
-            animalManager.AddAnimal(tbName.Text, int.Parse(tbAge.Text), tbTag.Text, tbSpecies.Text, cbDomain.Text, tbDiet.Text);
+            if (default1RB.Checked)
+            {
+                type = "Default";
+            }
+            if (special1RB.Checked)
+            {
+                type = "Special";
+            }
+            animalManager.AddAnimal(tbName.Text, int.Parse(tbAge.Text), tbTag.Text, tbSpecies.Text, cbDomain.Text, tbDiet.Text, type);
             this.Close();
         }
     }

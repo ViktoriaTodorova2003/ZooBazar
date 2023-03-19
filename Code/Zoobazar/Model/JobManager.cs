@@ -12,9 +12,17 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
     {
         JobRepository jobRepository = new JobRepository();
 
-        public void AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status)
+        public bool AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status)
         {
-            jobRepository.AddJob(startDate, endDate, assignedTo, animal, name, description, status);
+            bool successfull = jobRepository.AddJob(startDate, endDate, assignedTo, animal, name, description, status);
+            if (!successfull)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
         }
 
         public void EditJob(Job job)

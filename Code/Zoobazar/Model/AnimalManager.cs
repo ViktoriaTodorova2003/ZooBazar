@@ -16,9 +16,9 @@ namespace ZooBazaar.Model__Business_layer_.Animals
         private List<Animal>? allAnimals = new List<Animal>();
         Animal selectedAnimal;
 
-        public void AddAnimal(string name, int age, string tag, string species, string domain, string diet)
+        public void AddAnimal(string name, int age, string tag, string species, string domain, string diet, string dietType)
         {
-            Animal newAnimal = new Animal(name, age, tag, species, domain, diet);
+            Animal newAnimal = new Animal(name, age, tag, species, domain, diet, dietType);
             allAnimals.Add(newAnimal);
             animalRepository.StoreAnimal(newAnimal);
         }

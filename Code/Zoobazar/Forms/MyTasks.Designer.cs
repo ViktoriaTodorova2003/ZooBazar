@@ -28,203 +28,205 @@
         /// </summary>
         private void InitializeComponent()
         {
-            animalLB = new Label();
-            animal1LB = new Label();
-            speciesLB = new Label();
-            species1LB = new Label();
-            domainLB = new Label();
-            domain1LB = new Label();
-            startLB = new Label();
-            start1LB = new Label();
-            descriptionLB = new Label();
-            end1LB = new Label();
-            pictureBox1 = new PictureBox();
-            panel1 = new Panel();
-            description1LB = new Label();
-            status1LB = new Label();
-            statusLB = new Label();
-            endLB = new Label();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            panel1.SuspendLayout();
-            SuspendLayout();
+            this.animalLB = new System.Windows.Forms.Label();
+            this.animal1LB = new System.Windows.Forms.Label();
+            this.speciesLB = new System.Windows.Forms.Label();
+            this.species1LB = new System.Windows.Forms.Label();
+            this.domainLB = new System.Windows.Forms.Label();
+            this.domain1LB = new System.Windows.Forms.Label();
+            this.startLB = new System.Windows.Forms.Label();
+            this.start1LB = new System.Windows.Forms.Label();
+            this.descriptionLB = new System.Windows.Forms.Label();
+            this.end1LB = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.description1LB = new System.Windows.Forms.Label();
+            this.status1LB = new System.Windows.Forms.Label();
+            this.statusLB = new System.Windows.Forms.Label();
+            this.endLB = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panel1.SuspendLayout();
+            this.SuspendLayout();
             // 
             // animalLB
             // 
-            animalLB.AutoSize = true;
-            animalLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            animalLB.Location = new Point(104, 18);
-            animalLB.Name = "animalLB";
-            animalLB.Size = new Size(63, 20);
-            animalLB.TabIndex = 0;
-            animalLB.Text = "Animal:";
+            this.animalLB.AutoSize = true;
+            this.animalLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.animalLB.Location = new System.Drawing.Point(104, 18);
+            this.animalLB.Name = "animalLB";
+            this.animalLB.Size = new System.Drawing.Size(63, 20);
+            this.animalLB.TabIndex = 0;
+            this.animalLB.Text = "Animal:";
             // 
             // animal1LB
             // 
-            animal1LB.AutoSize = true;
-            animal1LB.Location = new Point(180, 18);
-            animal1LB.Name = "animal1LB";
-            animal1LB.Size = new Size(50, 20);
-            animal1LB.TabIndex = 1;
-            animal1LB.Text = "label2";
+            this.animal1LB.AutoSize = true;
+            this.animal1LB.Location = new System.Drawing.Point(180, 18);
+            this.animal1LB.Name = "animal1LB";
+            this.animal1LB.Size = new System.Drawing.Size(50, 20);
+            this.animal1LB.TabIndex = 1;
+            this.animal1LB.Text = "label2";
             // 
             // speciesLB
             // 
-            speciesLB.AutoSize = true;
-            speciesLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            speciesLB.Location = new Point(103, 48);
-            speciesLB.Name = "speciesLB";
-            speciesLB.Size = new Size(64, 20);
-            speciesLB.TabIndex = 2;
-            speciesLB.Text = "Species:";
+            this.speciesLB.AutoSize = true;
+            this.speciesLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.speciesLB.Location = new System.Drawing.Point(103, 48);
+            this.speciesLB.Name = "speciesLB";
+            this.speciesLB.Size = new System.Drawing.Size(64, 20);
+            this.speciesLB.TabIndex = 2;
+            this.speciesLB.Text = "Species:";
             // 
             // species1LB
             // 
-            species1LB.AutoSize = true;
-            species1LB.Location = new Point(180, 48);
-            species1LB.Name = "species1LB";
-            species1LB.Size = new Size(50, 20);
-            species1LB.TabIndex = 3;
-            species1LB.Text = "label4";
+            this.species1LB.AutoSize = true;
+            this.species1LB.Location = new System.Drawing.Point(180, 48);
+            this.species1LB.Name = "species1LB";
+            this.species1LB.Size = new System.Drawing.Size(50, 20);
+            this.species1LB.TabIndex = 3;
+            this.species1LB.Text = "label4";
             // 
             // domainLB
             // 
-            domainLB.AutoSize = true;
-            domainLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            domainLB.Location = new Point(99, 76);
-            domainLB.Name = "domainLB";
-            domainLB.Size = new Size(68, 20);
-            domainLB.TabIndex = 4;
-            domainLB.Text = "Domain:";
+            this.domainLB.AutoSize = true;
+            this.domainLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.domainLB.Location = new System.Drawing.Point(99, 76);
+            this.domainLB.Name = "domainLB";
+            this.domainLB.Size = new System.Drawing.Size(68, 20);
+            this.domainLB.TabIndex = 4;
+            this.domainLB.Text = "Domain:";
             // 
             // domain1LB
             // 
-            domain1LB.AutoSize = true;
-            domain1LB.Location = new Point(180, 76);
-            domain1LB.Name = "domain1LB";
-            domain1LB.Size = new Size(50, 20);
-            domain1LB.TabIndex = 5;
-            domain1LB.Text = "label6";
+            this.domain1LB.AutoSize = true;
+            this.domain1LB.Location = new System.Drawing.Point(180, 76);
+            this.domain1LB.Name = "domain1LB";
+            this.domain1LB.Size = new System.Drawing.Size(50, 20);
+            this.domain1LB.TabIndex = 5;
+            this.domain1LB.Text = "label6";
             // 
             // startLB
             // 
-            startLB.AutoSize = true;
-            startLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            startLB.Location = new Point(120, 105);
-            startLB.Name = "startLB";
-            startLB.Size = new Size(47, 20);
-            startLB.TabIndex = 6;
-            startLB.Text = "Start:";
+            this.startLB.AutoSize = true;
+            this.startLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.startLB.Location = new System.Drawing.Point(120, 105);
+            this.startLB.Name = "startLB";
+            this.startLB.Size = new System.Drawing.Size(47, 20);
+            this.startLB.TabIndex = 6;
+            this.startLB.Text = "Start:";
             // 
             // start1LB
             // 
-            start1LB.AutoSize = true;
-            start1LB.Location = new Point(180, 105);
-            start1LB.Name = "start1LB";
-            start1LB.Size = new Size(50, 20);
-            start1LB.TabIndex = 7;
-            start1LB.Text = "label8";
+            this.start1LB.AutoSize = true;
+            this.start1LB.Location = new System.Drawing.Point(180, 105);
+            this.start1LB.Name = "start1LB";
+            this.start1LB.Size = new System.Drawing.Size(50, 20);
+            this.start1LB.TabIndex = 7;
+            this.start1LB.Text = "label8";
             // 
             // descriptionLB
             // 
-            descriptionLB.AutoSize = true;
-            descriptionLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            descriptionLB.Location = new Point(74, 194);
-            descriptionLB.Name = "descriptionLB";
-            descriptionLB.Size = new Size(93, 20);
-            descriptionLB.TabIndex = 8;
-            descriptionLB.Text = "Description:";
+            this.descriptionLB.AutoSize = true;
+            this.descriptionLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.descriptionLB.Location = new System.Drawing.Point(74, 194);
+            this.descriptionLB.Name = "descriptionLB";
+            this.descriptionLB.Size = new System.Drawing.Size(93, 20);
+            this.descriptionLB.TabIndex = 8;
+            this.descriptionLB.Text = "Description:";
             // 
             // end1LB
             // 
-            end1LB.AutoSize = true;
-            end1LB.Location = new Point(180, 136);
-            end1LB.Name = "end1LB";
-            end1LB.Size = new Size(50, 20);
-            end1LB.TabIndex = 9;
-            end1LB.Text = "label3";
+            this.end1LB.AutoSize = true;
+            this.end1LB.Location = new System.Drawing.Point(180, 136);
+            this.end1LB.Name = "end1LB";
+            this.end1LB.Size = new System.Drawing.Size(50, 20);
+            this.end1LB.TabIndex = 9;
+            this.end1LB.Text = "label3";
             // 
             // pictureBox1
             // 
-            pictureBox1.Image = Properties.Resources.wood;
-            pictureBox1.Location = new Point(0, -2);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(635, 370);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox1.TabIndex = 10;
-            pictureBox1.TabStop = false;
+            this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.wood;
+            this.pictureBox1.Location = new System.Drawing.Point(0, -2);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(635, 370);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 10;
+            this.pictureBox1.TabStop = false;
             // 
             // panel1
             // 
-            panel1.Controls.Add(description1LB);
-            panel1.Controls.Add(status1LB);
-            panel1.Controls.Add(statusLB);
-            panel1.Controls.Add(endLB);
-            panel1.Controls.Add(end1LB);
-            panel1.Controls.Add(animalLB);
-            panel1.Controls.Add(descriptionLB);
-            panel1.Controls.Add(domainLB);
-            panel1.Controls.Add(start1LB);
-            panel1.Controls.Add(animal1LB);
-            panel1.Controls.Add(startLB);
-            panel1.Controls.Add(speciesLB);
-            panel1.Controls.Add(domain1LB);
-            panel1.Controls.Add(species1LB);
-            panel1.Location = new Point(12, 12);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(607, 340);
-            panel1.TabIndex = 11;
+            this.panel1.Controls.Add(this.description1LB);
+            this.panel1.Controls.Add(this.status1LB);
+            this.panel1.Controls.Add(this.statusLB);
+            this.panel1.Controls.Add(this.endLB);
+            this.panel1.Controls.Add(this.end1LB);
+            this.panel1.Controls.Add(this.animalLB);
+            this.panel1.Controls.Add(this.descriptionLB);
+            this.panel1.Controls.Add(this.domainLB);
+            this.panel1.Controls.Add(this.start1LB);
+            this.panel1.Controls.Add(this.animal1LB);
+            this.panel1.Controls.Add(this.startLB);
+            this.panel1.Controls.Add(this.speciesLB);
+            this.panel1.Controls.Add(this.domain1LB);
+            this.panel1.Controls.Add(this.species1LB);
+            this.panel1.Location = new System.Drawing.Point(12, 12);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(607, 340);
+            this.panel1.TabIndex = 11;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // description1LB
             // 
-            description1LB.Location = new Point(180, 194);
-            description1LB.Name = "description1LB";
-            description1LB.Size = new Size(405, 129);
-            description1LB.TabIndex = 13;
-            description1LB.Text = "label5";
+            this.description1LB.Location = new System.Drawing.Point(180, 194);
+            this.description1LB.Name = "description1LB";
+            this.description1LB.Size = new System.Drawing.Size(405, 129);
+            this.description1LB.TabIndex = 13;
+            this.description1LB.Text = "label5";
             // 
             // status1LB
             // 
-            status1LB.AutoSize = true;
-            status1LB.Location = new Point(180, 165);
-            status1LB.Name = "status1LB";
-            status1LB.Size = new Size(50, 20);
-            status1LB.TabIndex = 12;
-            status1LB.Text = "label1";
+            this.status1LB.AutoSize = true;
+            this.status1LB.Location = new System.Drawing.Point(180, 165);
+            this.status1LB.Name = "status1LB";
+            this.status1LB.Size = new System.Drawing.Size(50, 20);
+            this.status1LB.TabIndex = 12;
+            this.status1LB.Text = "label1";
             // 
             // statusLB
             // 
-            statusLB.AutoSize = true;
-            statusLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            statusLB.Location = new Point(110, 165);
-            statusLB.Name = "statusLB";
-            statusLB.Size = new Size(57, 20);
-            statusLB.TabIndex = 11;
-            statusLB.Text = "Status:";
+            this.statusLB.AutoSize = true;
+            this.statusLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.statusLB.Location = new System.Drawing.Point(110, 165);
+            this.statusLB.Name = "statusLB";
+            this.statusLB.Size = new System.Drawing.Size(57, 20);
+            this.statusLB.TabIndex = 11;
+            this.statusLB.Text = "Status:";
             // 
             // endLB
             // 
-            endLB.AutoSize = true;
-            endLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            endLB.Location = new Point(128, 136);
-            endLB.Name = "endLB";
-            endLB.Size = new Size(39, 20);
-            endLB.TabIndex = 10;
-            endLB.Text = "End:";
+            this.endLB.AutoSize = true;
+            this.endLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.endLB.Location = new System.Drawing.Point(128, 136);
+            this.endLB.Name = "endLB";
+            this.endLB.Size = new System.Drawing.Size(39, 20);
+            this.endLB.TabIndex = 10;
+            this.endLB.Text = "End:";
             // 
             // MyTasks
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(113, 205, 86);
-            ClientSize = new Size(635, 367);
-            Controls.Add(panel1);
-            Controls.Add(pictureBox1);
-            Name = "MyTasks";
-            Text = "MyTasks";
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.ClientSize = new System.Drawing.Size(635, 367);
+            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.pictureBox1);
+            this.Name = "MyTasks";
+            this.Text = "MyTasks";
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
+            this.ResumeLayout(false);
+
         }
 
         #endregion

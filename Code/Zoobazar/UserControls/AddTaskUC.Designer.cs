@@ -87,6 +87,10 @@
             // statusCB
             // 
             this.statusCB.FormattingEnabled = true;
+            this.statusCB.Items.AddRange(new object[] {
+            "Unassigned",
+            "In progress",
+            "Finished"});
             this.statusCB.Location = new System.Drawing.Point(467, 84);
             this.statusCB.Name = "statusCB";
             this.statusCB.Size = new System.Drawing.Size(181, 28);

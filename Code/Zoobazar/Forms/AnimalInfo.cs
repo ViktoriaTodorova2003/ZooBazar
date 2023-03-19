@@ -19,23 +19,31 @@ namespace ZooBazaar.Forms
             InitializeComponent();
             this.animalManager = animalManager;
 
-            if(hasAccess == false)
+            /*if(hasAccess == false)
             {
                 editAnimalBT.Visible = false;
-            }
+            */
         }
 
         private void AnimalInfo_Load(object sender, EventArgs e)
         {
             editAnimalPanel.Hide();
+
+            List<Animal> animalList = animalManager.GetAllAnimals();
+            int totalItems = animalList.Count;
+
             lbName.Text = animalManager.GetSelectedAnimal().GetName();
 			lbTag.Text = animalManager.GetSelectedAnimal().GetTag().ToString();
-			lbAge.Text = animalManager.GetSelectedAnimal().GetAge().ToString();
-			lbSpecies.Text = animalManager.GetSelectedAnimal().GetSpecies().ToString();
+            lbAge.Text = animalManager.GetSelectedAnimal().GetAge().ToString();		
 			lbDomain.Text = animalManager.GetSelectedAnimal().GetDomain().ToString();
-            lbDiet.Visible = false;
-            tbDiet.Text = animalManager.GetSelectedAnimal().GetDiet().ToString();
-		}
+            label2.Text = animalManager.GetSelectedAnimal().GetDiet().ToString();
+            lbDiet.Text = animalManager.GetSelectedAnimal().GetDietType().ToString();
+            totalAnimalsLB.Text = totalItems.ToString();
+            string species = animalManager.GetSelectedAnimal().GetSpecies().ToString();
+            lbSpecies.Text = species;
+            int totalSpecies = animalList.Count(a => a.species == species);
+            totalSpeciesLB.Text = totalSpecies.ToString();
+        }
 
         private void editAnimalBT_Click(object sender, EventArgs e)
         {
@@ -52,6 +60,9 @@ namespace ZooBazaar.Forms
             editAnimalPanel.Hide();
         }
 
+        private void editAnimalPanel_Paint(object sender, PaintEventArgs e)
+        {
 
-	}
+        }
+    }
 }

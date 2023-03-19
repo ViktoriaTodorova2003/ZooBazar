@@ -76,22 +76,28 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
 
             animaluc2.Hide();
-            assignTask1.Hide();
+            assignTask2.Hide();
             checkTasks2.Hide();
+            addTaskuc2.Hide();
             homeuc1.Show();
             homeuc1.BringToFront();
         }
 
         private void addTasBtn_Click(object sender, EventArgs e)
         {
-            //////// Add a task!!
+            animaluc2.Hide();
+            assignTask2.Hide();
+            checkTasks2.Hide();
+            homeuc1.Hide();
+            addTaskuc2.Show();
+            addTaskuc2.BringToFront();
         }
 
         private void btnHome_Click_1(object sender, EventArgs e)
         {
             animaluc2.Hide();
             checkTasks2.Hide();
-            assignTask1.Hide();
+            assignTask2.Hide();
             homeuc1.Show();
             homeuc1.BringToFront();
         }
@@ -99,7 +105,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
         private void btnCheckTasks_Click_1(object sender, EventArgs e)
         {
             animaluc2.Hide();
-            assignTask1.Hide();
+            assignTask2.Hide();
             homeuc1.Hide();
             checkTasks2.Show();
             checkTasks2.BringToFront();
@@ -108,7 +114,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
         private void btnAnimals_Click_1(object sender, EventArgs e)
         {
             checkTasks2.Hide();
-            assignTask1.Hide();
+            assignTask2.Hide();
             homeuc1.Hide();
             AnimalUC uc = this.Controls.Find("animaluc2", true).FirstOrDefault() as AnimalUC;
             uc.SetAccess(HasAccess);
@@ -121,18 +127,28 @@ namespace ZooBazaar.Forms__Presentation_layer_
             animaluc2.Hide();
             checkTasks2.Hide();
             homeuc1.Hide();
-            assignTask1.Show();
-            assignTask1.BringToFront();
+            assignTask2.Show();
+            assignTask2.BringToFront();
         }
 
         private void adminBT_Click(object sender, EventArgs e)
         {
             animaluc2.Hide();
             checkTasks2.Hide();
-            assignTask1.Hide();
+            assignTask2.Hide();
             homeuc1.Hide();
             adminSettings1.Show();
             adminSettings1.BringToFront();
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkTasks2_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

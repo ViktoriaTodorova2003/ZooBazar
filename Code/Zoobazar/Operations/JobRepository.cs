@@ -14,6 +14,8 @@ namespace ZooBazaar.Operations__Persistance_layer_
 {
     public class JobRepository
     {
+        private int effectedRows;
+
         public List<Job> GetJobs()
         {
             EmployeeManager employeeManager = new EmployeeManager();
@@ -50,7 +52,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             return jobs;
         }
 
-        public void AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status)
+        public bool AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
@@ -65,7 +67,15 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
                 conn.Open();
-                cmd.ExecuteNonQuery();
+                effectedRows = cmd.ExecuteNonQuery();
+            }
+            if(effectedRows == 0)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
             }
         }
         public void EditJob(Job job)

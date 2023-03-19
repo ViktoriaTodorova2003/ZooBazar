@@ -30,8 +30,8 @@
         {
             this.usercontrolPanel = new System.Windows.Forms.Panel();
             this.panel = new System.Windows.Forms.Panel();
+            this.assignTask2 = new ZooBazaar.AssignTask();
             this.checkTasks2 = new ZooBazaar.CheckTasks();
-            this.assignTask1 = new ZooBazaar.AssignTask();
             this.animaluc2 = new ZooBazaar.UserControls.AnimalUC();
             this.adminSettings1 = new ZooBazaar.UserControls.AdminSettings();
             this.homeuc1 = new ZooBazaar.UserControls.MyTasksUC();
@@ -42,6 +42,7 @@
             this.plNavBar = new System.Windows.Forms.Panel();
             this.addTasBtn = new System.Windows.Forms.Button();
             this.adminBT = new System.Windows.Forms.Button();
+            this.addTaskuc2 = new ZooBazaar.UserControls.AddTaskUC();
             this.usercontrolPanel.SuspendLayout();
             this.panel.SuspendLayout();
             this.plNavBar.SuspendLayout();
@@ -57,8 +58,9 @@
             // 
             // panel
             // 
+            this.panel.Controls.Add(this.addTaskuc2);
+            this.panel.Controls.Add(this.assignTask2);
             this.panel.Controls.Add(this.checkTasks2);
-            this.panel.Controls.Add(this.assignTask1);
             this.panel.Controls.Add(this.animaluc2);
             this.panel.Controls.Add(this.adminSettings1);
             this.panel.Controls.Add(this.homeuc1);
@@ -67,19 +69,20 @@
             this.panel.Size = new System.Drawing.Size(801, 398);
             this.panel.TabIndex = 0;
             // 
+            // assignTask2
+            // 
+            this.assignTask2.Location = new System.Drawing.Point(-2, 0);
+            this.assignTask2.Name = "assignTask2";
+            this.assignTask2.Size = new System.Drawing.Size(1001, 496);
+            this.assignTask2.TabIndex = 7;
+            // 
             // checkTasks2
             // 
             this.checkTasks2.Location = new System.Drawing.Point(-2, 0);
             this.checkTasks2.Name = "checkTasks2";
             this.checkTasks2.Size = new System.Drawing.Size(803, 398);
             this.checkTasks2.TabIndex = 6;
-            // 
-            // assignTask1
-            // 
-            this.assignTask1.Location = new System.Drawing.Point(-2, -1);
-            this.assignTask1.Name = "assignTask1";
-            this.assignTask1.Size = new System.Drawing.Size(802, 398);
-            this.assignTask1.TabIndex = 5;
+            this.checkTasks2.Load += new System.EventHandler(this.checkTasks2_Load);
             // 
             // animaluc2
             // 
@@ -188,6 +191,13 @@
             this.adminBT.UseVisualStyleBackColor = false;
             this.adminBT.Click += new System.EventHandler(this.adminBT_Click);
             // 
+            // addTaskuc2
+            // 
+            this.addTaskuc2.Location = new System.Drawing.Point(-5, -3);
+            this.addTaskuc2.Name = "addTaskuc2";
+            this.addTaskuc2.Size = new System.Drawing.Size(1010, 502);
+            this.addTaskuc2.TabIndex = 8;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -197,6 +207,7 @@
             this.Controls.Add(this.usercontrolPanel);
             this.Name = "MainForm";
             this.Text = "Main form";
+            this.Load += new System.EventHandler(this.MainForm_Load);
             this.usercontrolPanel.ResumeLayout(false);
             this.panel.ResumeLayout(false);
             this.plNavBar.ResumeLayout(false);
@@ -221,5 +232,8 @@
         private UserControls.AnimalUC animaluc2;
         private CheckTasks checkTasks2;
         private Button addTasBtn;
+        private UserControls.AddTaskUC addTaskuc1;
+        private AssignTask assignTask2;
+        private UserControls.AddTaskUC addTaskuc2;
     }
 }

@@ -20,22 +20,34 @@ namespace ZooBazaar.UserControls
         AnimalManager animalMng;
 
         Employee selectedEmployee;
+        Animal selectedAnimal;
+
         List<Employee> employeeList;
+        List<Animal> animalList;
 
         public AddTaskUC()
         {
             InitializeComponent();
-        }
-
-        private void submitBtn_Click(object sender, EventArgs e)
-        {
             jobMng = new JobManager();
             empMng = new EmployeeManager();
             animalMng = new AnimalManager();
 
-            
-
             employeeList = empMng.GetEmployees();
+            animalList = animalMng.GetAllAnimals();
+
+            foreach(Employee employee in employeeList)
+            {
+                employeeCB.Items.Add(employee.Name);
+            }
+
+            foreach(Animal animal in animalList)
+            {
+                animalCB.Items.Add(animal.name);
+            }
+        }
+
+        private void submitBtn_Click(object sender, EventArgs e)
+        {
             foreach(Employee employee in employeeList)
             {
                 if (employee.Name == employeeCB.SelectedItem.ToString())
@@ -44,10 +56,24 @@ namespace ZooBazaar.UserControls
                 }
             }
 
-            animalMng.SetSelectedAnimal((string)animalCB.SelectedItem);
+            foreach(Animal animal in animalList)
+            {
+                if (animal.name == animalCB.SelectedItem.ToString())
+                {
+                    selectedAnimal = animal;
+                }
+            }
+           
 
-            jobMng.AddJob(Convert.ToDateTime(startDate), Convert.ToDateTime(endDate), selectedEmployee, 
-                animalMng.GetSelectedAnimal(), titleTB.Text, descriptionTB.Text, (string)statusCB.SelectedItem);
+            bool successfull = jobMng.AddJob(startDate.Value, endDate.Value, selectedEmployee, 
+                selectedAnimal, titleTB.Text, descriptionTB.Text, (string)statusCB.SelectedItem);
+
+            if (successfull)
+            {
+                MessageBox.Show("Successfully added task!");
+                titleTB.Clear();
+                descriptionTB.Clear();
+            }
         }
     }
 }

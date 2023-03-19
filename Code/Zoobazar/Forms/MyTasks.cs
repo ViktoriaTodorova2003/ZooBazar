@@ -27,5 +27,10 @@ namespace ZooBazaar.Forms
             status1LB.Text = job.Status.ToString();
             description1LB.Text = job.Description.ToString();
         }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
