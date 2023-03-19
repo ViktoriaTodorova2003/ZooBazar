@@ -23,7 +23,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
         {
             InitializeComponent();
             Point checkTaskBtnPosition = btnCheckTasks.Location;
-            Point assignTaskBtnPosition= btnAssignTask.Location;
+            Point assignTaskBtnPosition = btnAssignTask.Location;
 
             Employee currentEmployee = employee;
             switch (currentEmployee.Position)
@@ -60,69 +60,69 @@ namespace ZooBazaar.Forms__Presentation_layer_
             uc.GetEmployee(employee);
 
             btnHome.FlatStyle = FlatStyle.Flat;
-			btnHome.FlatAppearance.BorderSize = 0;
-			btnAnimals.FlatStyle = FlatStyle.Flat;
-			btnAnimals.FlatAppearance.BorderSize = 0;
-			btnCheckTasks.FlatStyle = FlatStyle.Flat;
-			btnCheckTasks.FlatAppearance.BorderSize = 0;
-			btnAssignTask.FlatStyle = FlatStyle.Flat;
-			btnAssignTask.FlatAppearance.BorderSize = 0;
+            btnHome.FlatAppearance.BorderSize = 0;
+            btnAnimals.FlatStyle = FlatStyle.Flat;
+            btnAnimals.FlatAppearance.BorderSize = 0;
+            btnCheckTasks.FlatStyle = FlatStyle.Flat;
+            btnCheckTasks.FlatAppearance.BorderSize = 0;
+            btnAssignTask.FlatStyle = FlatStyle.Flat;
+            btnAssignTask.FlatAppearance.BorderSize = 0;
             adminBT.FlatStyle = FlatStyle.Flat;
             adminBT.FlatAppearance.BorderSize = 0;
 
             animaluc2.Hide();
-			assignTask1.Hide();
-			checkTasks2.Hide();
-			homeuc1.Show();
-			homeuc1.BringToFront();
-		}
-
-		private void btnAnimals_Click(object sender, EventArgs e)
-		{
-			checkTasks2.Hide();
-			assignTask1.Hide();
-			homeuc1.Hide();
-            AnimalUC uc = this.Controls.Find("animaluc2", true).FirstOrDefault() as AnimalUC;
-            uc.SetAccess(HasAccess);
-            animaluc2.Show();
-			animaluc2.BringToFront();
-		}
-
-
-		private void btnAssignTask_Click(object sender, EventArgs e)
-		{
-            animaluc2.Hide();
-            checkTasks2.Hide();
-            homeuc1.Hide();
-            assignTask1.Show();
-            assignTask1.BringToFront();           
-		}
-
-		private void btnCheckTasks_Click(object sender, EventArgs e)
-		{
-            animaluc2.Hide();
             assignTask1.Hide();
-			homeuc1.Hide();
-            checkTasks2.Show();
-            checkTasks2.BringToFront();
-        }
-
-		private void btnHome_Click(object sender, EventArgs e)
-		{
-            animaluc2.Hide();
-			checkTasks2.Hide();
-			assignTask1.Hide();
+            checkTasks2.Hide();
             homeuc1.Show();
             homeuc1.BringToFront();
         }
 
-		private void settingsBT_Click(object sender, EventArgs e)
-		{
+        private void btnAnimals_Click(object sender, EventArgs e)
+        {
+            checkTasks2.Hide();
+            assignTask1.Hide();
+            homeuc1.Hide();
+            AnimalUC uc = this.Controls.Find("animaluc2", true).FirstOrDefault() as AnimalUC;
+            uc.SetAccess(HasAccess);
+            animaluc2.Show();
+            animaluc2.BringToFront();
+        }
+
+
+        private void btnAssignTask_Click(object sender, EventArgs e)
+        {
+            animaluc2.Hide();
+            checkTasks2.Hide();
+            homeuc1.Hide();
+            assignTask1.Show();
+            assignTask1.BringToFront();
+        }
+
+        private void btnCheckTasks_Click(object sender, EventArgs e)
+        {
+            animaluc2.Hide();
+            assignTask1.Hide();
+            homeuc1.Hide();
+            checkTasks2.Show();
+            checkTasks2.BringToFront();
+        }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
             animaluc2.Hide();
             checkTasks2.Hide();
             assignTask1.Hide();
-			homeuc1.Hide();
-			adminSettings1.Show();
+            homeuc1.Show();
+            homeuc1.BringToFront();
+        }
+
+        private void settingsBT_Click(object sender, EventArgs e)
+        {
+            animaluc2.Hide();
+            checkTasks2.Hide();
+            assignTask1.Hide();
+            homeuc1.Hide();
+            adminSettings1.Show();
             adminSettings1.BringToFront();
         }
 
