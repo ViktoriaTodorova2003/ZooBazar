@@ -50,6 +50,7 @@
 			this.lbAnimals.TabIndex = 0;
 			this.lbAnimals.SelectedIndexChanged += new System.EventHandler(this.listBox1_SelectedIndexChanged);
 			this.lbAnimals.DoubleClick += new System.EventHandler(this.listBox1_DoubleClick);
+			this.lbAnimals.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.lbAnimals_MouseDoubleClick);
 			// 
 			// animalSearchBT
 			// 

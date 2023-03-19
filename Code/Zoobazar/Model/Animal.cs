@@ -50,5 +50,35 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 		{
 			return $"{name}: {age} years old, {species} ({tag})";
 		}
+
+		public string GetName()
+		{
+			return name;
+		}
+
+		public int GetAge()
+		{
+			return age;
+		}
+
+		public string GetTag()
+		{
+			return tag;
+		}
+
+		public string GetSpecies()
+		{
+			return species;
+		}
+
+		public string GetDomain()
+		{
+			return domain;
+		}
+
+		public string GetDiet()
+		{
+			return diet;
+		}
 	}
 }

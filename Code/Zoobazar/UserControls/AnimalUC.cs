@@ -38,7 +38,7 @@ namespace ZooBazaar.UserControls
 
         private void listBox1_DoubleClick(object sender, EventArgs e)
         {
-            AnimalInfo animalInfo = new AnimalInfo(hasAccess);
+            AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
             animalInfo.Show();
         }
 
@@ -101,6 +101,11 @@ namespace ZooBazaar.UserControls
 					lbAnimals.Items.Add(a.GetInfo());
 				}
 			}
+		}
+
+		private void lbAnimals_MouseDoubleClick(object sender, MouseEventArgs e)
+		{
+            animalManager.SetSelectedAnimal(lbAnimals.Text);
 		}
 	}
 }
