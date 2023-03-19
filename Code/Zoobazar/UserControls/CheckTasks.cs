@@ -7,43 +7,60 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ZooBazaar.Forms;
 using ZooBazaar.Model__Business_layer_.Jobs;
 
 namespace ZooBazaar
 {
-	public partial class CheckTasks : UserControl
-	{
-		JobManager jobManager = new JobManager();
-		
-		public CheckTasks()
-		{
-			InitializeComponent();
+    public partial class CheckTasks : UserControl
+    {
+        JobManager jobManager = new JobManager();
+
+        public CheckTasks()
+        {
+            InitializeComponent();
             List<Job> jobs = jobManager.GetJobs();
-            foreach (Job j in jobs)
-			{
-                lbTasks.Items.Add(j);
+            foreach (Job job in jobs)
+            {
+                lbTasks.Items.Add($"{job.Name} | Status: {job.Status}");
             }
-			
-		}
+        }
 
-		private void pictureBox1_Click(object sender, EventArgs e)
-		{
+        private void lbTasks_DoubleClick(object sender, EventArgs e)
+        {
+            if (lbTasks.SelectedItem != null)
+            {
+                string jobString = "";
+                Job selectedJob = new Job();
 
-		}
+                foreach (char c in lbTasks.SelectedItem.ToString())
+                {
+                    if (c == 124 && jobString.Count() > 0)
+                    {
+                        jobString = jobString.Remove(jobString.Count() - 1);
+                        break;
+                    }
+                    else
+                    {
+                        jobString += c;
+                    }
+                }
 
-		private void radioButton1_CheckedChanged(object sender, EventArgs e)
-		{
+                foreach (Job job in jobManager.GetJobs())
+                {
+                    if (jobString == job.Name)
+                    {
+                        selectedJob = job;
+                    }
+                }
 
-		}
-
-		private void radioButton2_CheckedChanged(object sender, EventArgs e)
-		{
-
-		}
-
-		private void radioButton3_CheckedChanged(object sender, EventArgs e)
-		{
-
-		}
-	}
+                if (selectedJob != null)
+                {
+                    MyTasks taskInfo = new MyTasks(selectedJob);
+                    taskInfo.Show();
+                    taskInfo.Update();
+                }
+            }
+        }
+    }
 }

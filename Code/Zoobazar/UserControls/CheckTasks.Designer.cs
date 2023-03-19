@@ -1,43 +1,40 @@
 ﻿namespace ZooBazaar
 {
-	partial class CheckTasks
-	{
-		/// <summary> 
-		/// Required designer variable.
-		/// </summary>
-		private System.ComponentModel.IContainer components = null;
+    partial class CheckTasks
+    {
+        /// <summary> 
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
 
-		/// <summary> 
-		/// Clean up any resources being used.
-		/// </summary>
-		/// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-		protected override void Dispose(bool disposing)
-		{
-			if (disposing && (components != null))
-			{
-				components.Dispose();
-			}
-			base.Dispose(disposing);
-		}
+        /// <summary> 
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
 
-		#region Component Designer generated code
+        #region Component Designer generated code
 
-		/// <summary> 
-		/// Required method for Designer support - do not modify 
-		/// the contents of this method with the code editor.
-		/// </summary>
-		private void InitializeComponent()
-		{
-            this.radioButton1 = new System.Windows.Forms.RadioButton();
-            this.radioButton2 = new System.Windows.Forms.RadioButton();
-            this.radioButton3 = new System.Windows.Forms.RadioButton();
-            this.label1 = new System.Windows.Forms.Label();
-            this.lbTasks = new System.Windows.Forms.ListBox();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.panel2 = new System.Windows.Forms.Panel();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.SuspendLayout();
+        /// <summary> 
+        /// Required method for Designer support - do not modify 
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            label1 = new Label();
+            lbTasks = new ListBox();
+            panel1 = new Panel();
+            pictureBox1 = new PictureBox();
+            panel2 = new Panel();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            SuspendLayout();
             // 
             // radioButton1
             // 
@@ -77,28 +74,30 @@
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(87, 48);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(328, 20);
-            this.label1.TabIndex = 3;
-            this.label1.Text = "Pick the status of the tasks you would like to see:";
+            label1.AutoSize = true;
+            label1.Location = new Point(87, 48);
+            label1.Name = "label1";
+            label1.Size = new Size(254, 20);
+            label1.TabIndex = 3;
+            label1.Text = "Double click a task to view more info";
             // 
             // lbTasks
             // 
-            this.lbTasks.FormattingEnabled = true;
-            this.lbTasks.ItemHeight = 20;
-            this.lbTasks.Location = new System.Drawing.Point(87, 130);
-            this.lbTasks.Name = "lbTasks";
-            this.lbTasks.Size = new System.Drawing.Size(628, 204);
-            this.lbTasks.TabIndex = 4;
+            lbTasks.FormattingEnabled = true;
+            lbTasks.ItemHeight = 20;
+            lbTasks.Location = new Point(87, 90);
+            lbTasks.MultiColumn = true;
+            lbTasks.Name = "lbTasks";
+            lbTasks.Size = new Size(628, 244);
+            lbTasks.TabIndex = 4;
+            lbTasks.DoubleClick += lbTasks_DoubleClick;
             // 
             // panel1
             // 
-            this.panel1.Location = new System.Drawing.Point(30, 29);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(740, 346);
-            this.panel1.TabIndex = 33;
+            panel1.Location = new Point(30, 29);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(740, 346);
+            panel1.TabIndex = 33;
             // 
             // pictureBox1
             // 
@@ -113,41 +112,33 @@
             // 
             // panel2
             // 
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.panel2.Location = new System.Drawing.Point(27, 25);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(747, 355);
-            this.panel2.TabIndex = 34;
+            panel2.BackColor = Color.FromArgb(113, 205, 86);
+            panel2.Location = new Point(27, 25);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(747, 355);
+            panel2.TabIndex = 34;
             // 
             // CheckTasks
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.lbTasks);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.radioButton3);
-            this.Controls.Add(this.radioButton2);
-            this.Controls.Add(this.radioButton1);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.pictureBox1);
-            this.Name = "CheckTasks";
-            this.Size = new System.Drawing.Size(801, 398);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(lbTasks);
+            Controls.Add(label1);
+            Controls.Add(panel1);
+            Controls.Add(panel2);
+            Controls.Add(pictureBox1);
+            Name = "CheckTasks";
+            Size = new Size(801, 398);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
 
-		}
-
-		#endregion
-
-		private RadioButton radioButton1;
-		private RadioButton radioButton2;
-		private RadioButton radioButton3;
-		private Label label1;
-		private ListBox lbTasks;
-		private Panel panel1;
-		private PictureBox pictureBox1;
+        #endregion
+        private Label label1;
+        private ListBox lbTasks;
+        private Panel panel1;
+        private PictureBox pictureBox1;
         private Panel panel2;
     }
 }
