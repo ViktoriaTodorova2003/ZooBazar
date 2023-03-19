@@ -44,8 +44,16 @@ namespace ZooBazaar.UserControls
 
         private void deleteAnimalBT_Click(object sender, EventArgs e)
         {
-
-        }
+            animalManager.RemoveAnimal(lbAnimals.Text);
+			lbAnimals.Items.Clear();
+			if (animalManager.GetAllAnimals() != null)
+			{
+				foreach (Animal a in animalManager.GetAllAnimals())
+				{
+					lbAnimals.Items.Add(a.GetInfo());
+				}
+			}
+		}
 
         private void addAnimalBT_Click(object sender, EventArgs e)
         {
@@ -55,6 +63,7 @@ namespace ZooBazaar.UserControls
 
         private void animalSearchBT_Click(object sender, EventArgs e)
         {
+            lbAnimals.Items.Clear();
 			foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text))
             {
                 lbAnimals.Items.Add(s);
@@ -80,6 +89,18 @@ namespace ZooBazaar.UserControls
                     lbAnimals.Items.Add(a.GetInfo());
                 }
             }
+		}
+
+		private void btnRefresh_Click(object sender, EventArgs e)
+		{
+			lbAnimals.Items.Clear();
+			if (animalManager.GetAllAnimals() != null)
+			{
+				foreach (Animal a in animalManager.GetAllAnimals())
+				{
+					lbAnimals.Items.Add(a.GetInfo());
+				}
+			}
 		}
 	}
 }

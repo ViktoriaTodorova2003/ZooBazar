@@ -35,6 +35,7 @@
 			this.deleteAnimalBT = new System.Windows.Forms.Button();
 			this.pictureBox1 = new System.Windows.Forms.PictureBox();
 			this.panel2 = new System.Windows.Forms.Panel();
+			this.btnRefresh = new System.Windows.Forms.Button();
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
 			this.SuspendLayout();
 			// 
@@ -110,11 +111,22 @@
 			this.panel2.Size = new System.Drawing.Size(440, 237);
 			this.panel2.TabIndex = 35;
 			// 
+			// btnRefresh
+			// 
+			this.btnRefresh.Location = new System.Drawing.Point(423, 330);
+			this.btnRefresh.Name = "btnRefresh";
+			this.btnRefresh.Size = new System.Drawing.Size(94, 29);
+			this.btnRefresh.TabIndex = 36;
+			this.btnRefresh.Text = "Refresh";
+			this.btnRefresh.UseVisualStyleBackColor = true;
+			this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+			// 
 			// AnimalUC
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.WhiteSmoke;
+			this.Controls.Add(this.btnRefresh);
 			this.Controls.Add(this.deleteAnimalBT);
 			this.Controls.Add(this.tbSearchBar);
 			this.Controls.Add(this.addAnimalBT);
@@ -140,5 +152,6 @@
         private Panel panel2;
         public Button addAnimalBT;
         public Button deleteAnimalBT;
-    }
+		private Button btnRefresh;
+	}
 }

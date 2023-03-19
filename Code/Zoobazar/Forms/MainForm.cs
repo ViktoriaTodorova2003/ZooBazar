@@ -84,11 +84,14 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
 		private void btnAssignTask_Click(object sender, EventArgs e)
 		{
-            animaluc1.Hide();
+			panel.Controls.Clear();
+			var uc = new AssignTask() { Dock = DockStyle.Fill };
+			panel.Controls.Add(uc);
+			/*animaluc1.Hide();
             checkTasks1.Hide();
             homeuc1.Hide();
             assignTask1.Show();
-			assignTask1.BringToFront();
+			assignTask1.BringToFront();*/
 
 		}
 
