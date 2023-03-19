@@ -16,7 +16,14 @@ namespace ZooBazaar.Model__Business_layer_.Users
         public Employee CheckLogin(string email, string password)
         {
             userRepository = new UserRepository();
-            return userRepository.CheckLogin(email, HashPassword(password));
+            try
+            {
+                return userRepository.CheckLogin(email, HashPassword(password));
+            }
+            catch (System.Data.SqlClient.SqlException ex)
+            {
+                throw (ex);
+            }
         }
 
         public string HashPassword(string password)
