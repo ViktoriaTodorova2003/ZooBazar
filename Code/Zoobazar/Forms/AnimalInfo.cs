@@ -32,6 +32,7 @@ namespace ZooBazaar.Forms
             }
 
             logTB.Text = animalLog;
+            logPanel.Controls.Add(logTB);
         }
 
         private void AnimalInfo_Load(object sender, EventArgs e)
