@@ -24,7 +24,7 @@ namespace ZooBazaar
         }
 
         private void loginBT_Click(object sender, EventArgs e)
-        {         
+        {
             LoginManager loginManager = new LoginManager();
             Employee emp = null;
 
