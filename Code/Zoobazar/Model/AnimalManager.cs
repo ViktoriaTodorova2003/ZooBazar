@@ -82,5 +82,10 @@ namespace ZooBazaar.Model__Business_layer_.Animals
         {
             return selectedAnimal;
         }
+
+        public List<AnimalLog> GetLogs()
+        {
+            return animalRepository.GetAnimalLogs();
+        }
     }
 }

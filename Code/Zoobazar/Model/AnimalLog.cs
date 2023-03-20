@@ -9,15 +9,17 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 {
     public class AnimalLog
     {
-		private int id;
-		private string notes;
-		private Employee author;
-		private DateTime lastUpdated;
+		public int id { get; private set; }
+		public string notes { get; private set; }
+		public Employee author { get; private set; }
+		public DateTime lastUpdated { get; private set; }
 
-		public AnimalLog(string notes, Employee author)
+		public AnimalLog(int id, Animal animal, string notes, DateTime lastUpdated, Employee author)
 		{
+			this.id = id;
 			this.notes = notes;
 			this.author = author;
+			this.lastUpdated = lastUpdated;
 		}
 	}
 }

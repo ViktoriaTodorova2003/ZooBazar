@@ -20,6 +20,8 @@ namespace ZooBazaar.Operations__Persistance_layer_
         {
             EmployeeManager employeeManager = new EmployeeManager();
             List<Employee> employees = employeeManager.GetEmployees();
+            AnimalManager animalManager = new AnimalManager();
+            List<Animal> animals = animalManager.GetAllAnimals();
             List<Job> jobs = new List<Job>();
             using(SqlConnection conn = DatabaseConnection.CreateConnection())
             {
@@ -43,6 +45,14 @@ namespace ZooBazaar.Operations__Persistance_layer_
                         if (employee.Id == dr.GetInt32("Assignee"))
                         {
                             job.Assignee = employee;
+                        }
+                    }
+
+                    foreach (Animal animal in animals)
+                    {
+                        if (animal.tag == dr.GetString("Animal"))
+                        {
+                            job.Animal = animal;
                         }
                     }
 

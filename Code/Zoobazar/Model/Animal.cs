@@ -25,7 +25,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 			this.dietType = dietType;
 		}
 
-		public void AddLog(string notes, Employee edittedBy)
+		/*public void AddLog(string notes, Employee edittedBy)
 		{
 			AnimalLog log = new AnimalLog(notes, edittedBy);
 			History.Add(log);
@@ -41,7 +41,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 		public void DeleteLog(AnimalLog selectedLog) 
 		{
 			History.Remove(selectedLog);
-		}
+		}*/
 
 		public string GetInfo()
 		{
