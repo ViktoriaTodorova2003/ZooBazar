@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Model__Business_layer_.Animals;
+using ZooBazaar.Model__Business_layer_.Users;
 
 namespace ZooBazaar.Forms
 {
@@ -76,7 +77,8 @@ namespace ZooBazaar.Forms
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            animalManager.AddLog(animalManager.GetSelectedAnimal(), textBox1.Text, LoginManager.loggedInEmployee);
+            this.Close();
         }
     }
 }

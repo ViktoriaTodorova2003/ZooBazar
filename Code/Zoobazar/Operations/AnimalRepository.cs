@@ -117,5 +117,19 @@ namespace ZooBazaar.Operations__Persistance_layer_
             }
             return logs;
         }
+        public void StoreLog(AnimalLog log)
+        {
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "INSERT INTO Logs(AnimalId, Notes, LastUpdated, EdittedBy) VALUES(@AnimalId, @Notes, @LastUpdated, @EdittedBy)";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("AnimalId", log.Animal.GetTag());
+                cmd.Parameters.AddWithValue("Notes", log.notes);
+                cmd.Parameters.AddWithValue("LastUpdated", log.lastUpdated);
+                cmd.Parameters.AddWithValue("EdittedBy", log.author.Id);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
     }
 }

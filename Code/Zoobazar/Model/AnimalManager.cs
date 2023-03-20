@@ -7,6 +7,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using System.Xml.Linq;
 using ZooBazaar.Model__Business_layer_.Animals;
 using ZooBazaar.Operations__Persistance_layer_;
+using ZooBazaar.Model__Business_layer_.Users;
 
 namespace ZooBazaar.Model__Business_layer_.Animals
 {
@@ -86,6 +87,12 @@ namespace ZooBazaar.Model__Business_layer_.Animals
         public List<AnimalLog> GetLogs()
         {
             return animalRepository.GetAnimalLogs();
+        }
+
+        public void AddLog(Animal animal, string notes, Employee author)
+        {
+            AnimalLog log = new AnimalLog(animal, notes, DateTime.UtcNow, author);
+            animalRepository.StoreLog(log);
         }
     }
 }
