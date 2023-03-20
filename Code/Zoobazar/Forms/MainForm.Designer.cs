@@ -30,6 +30,7 @@
         {
             this.usercontrolPanel = new System.Windows.Forms.Panel();
             this.panel = new System.Windows.Forms.Panel();
+            this.addTaskuc2 = new ZooBazaar.UserControls.AddTaskUC();
             this.assignTask2 = new ZooBazaar.AssignTask();
             this.checkTasks2 = new ZooBazaar.CheckTasks();
             this.animaluc2 = new ZooBazaar.UserControls.AnimalUC();
@@ -42,7 +43,6 @@
             this.plNavBar = new System.Windows.Forms.Panel();
             this.addTasBtn = new System.Windows.Forms.Button();
             this.adminBT = new System.Windows.Forms.Button();
-            this.addTaskuc2 = new ZooBazaar.UserControls.AddTaskUC();
             this.usercontrolPanel.SuspendLayout();
             this.panel.SuspendLayout();
             this.plNavBar.SuspendLayout();
@@ -68,6 +68,14 @@
             this.panel.Name = "panel";
             this.panel.Size = new System.Drawing.Size(801, 398);
             this.panel.TabIndex = 0;
+            // 
+            // addTaskuc2
+            // 
+            this.addTaskuc2.Location = new System.Drawing.Point(-5, -3);
+            this.addTaskuc2.Name = "addTaskuc2";
+            this.addTaskuc2.Size = new System.Drawing.Size(1010, 502);
+            this.addTaskuc2.TabIndex = 8;
+            this.addTaskuc2.Load += new System.EventHandler(this.addTaskuc2_Load);
             // 
             // assignTask2
             // 
@@ -190,13 +198,6 @@
             this.adminBT.Text = "Admin";
             this.adminBT.UseVisualStyleBackColor = false;
             this.adminBT.Click += new System.EventHandler(this.adminBT_Click);
-            // 
-            // addTaskuc2
-            // 
-            this.addTaskuc2.Location = new System.Drawing.Point(-5, -3);
-            this.addTaskuc2.Name = "addTaskuc2";
-            this.addTaskuc2.Size = new System.Drawing.Size(1010, 502);
-            this.addTaskuc2.TabIndex = 8;
             // 
             // MainForm
             // 

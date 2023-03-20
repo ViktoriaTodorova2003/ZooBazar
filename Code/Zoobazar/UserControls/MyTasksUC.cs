@@ -1,17 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using ZooBazaar.Forms;
+﻿using ZooBazaar.Forms;
 using ZooBazaar.Forms__Presentation_layer_;
-using ZooBazaar.Model__Business_layer_.Users;
-using ZooBazaar.Operations__Persistance_layer_;
 using ZooBazaar.Model__Business_layer_.Jobs;
+using ZooBazaar.Model__Business_layer_.Users;
 
 namespace ZooBazaar.UserControls
 {
@@ -42,14 +32,6 @@ namespace ZooBazaar.UserControls
                 }
             }
         }
-
-        private void markCompleteBT_Click(object sender, EventArgs e)
-        {
-
-        }
-
-
-
 
         public void LogOut(MainForm mainform)
         {

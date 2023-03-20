@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ZooBazaar.Model__Business_layer_.Users;
+﻿using ZooBazaar.Model__Business_layer_.Users;
 
 namespace ZooBazaar.Model__Business_layer_.Animals
 {
 
-    public class Animal
+	public class Animal
     {
         public string name;
         public int age;
