@@ -18,10 +18,9 @@ namespace ZooBazaar.Forms
         public MyTasks(Job job)
         {
             InitializeComponent();
-            //No animal db connection yet
-            /*animal1LB.Text = job.Animal.GetName();
+            animal1LB.Text = job.Animal.GetName();
             species1LB.Text = job.Animal.GetSpecies();
-            domain1LB.Text = job.Animal.GetDomain();*/
+            domain1LB.Text = job.Animal.GetDomain();
             start1LB.Text = DateOnly.FromDateTime(job.StartDate).ToString();
             end1LB.Text = DateOnly.FromDateTime(job.EndDate).ToString();
             status1LB.Text = job.Status.ToString();
