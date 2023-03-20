@@ -58,7 +58,9 @@ namespace ZooBazaar.Forms__Presentation_layer_
             }
 
             MyTasksUC uc = this.Controls.Find("homeuc1", true).FirstOrDefault() as MyTasksUC;
+
             uc.LogOut(this);
+
             uc.GetEmployee(employee);
 
             btnHome.FlatStyle = FlatStyle.Flat;
@@ -147,6 +149,11 @@ namespace ZooBazaar.Forms__Presentation_layer_
         }
 
         private void checkTasks2_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void addTaskuc2_Load(object sender, EventArgs e)
         {
 
         }
