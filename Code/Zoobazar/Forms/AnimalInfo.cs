@@ -23,6 +23,15 @@ namespace ZooBazaar.Forms
             {
                 editAnimalBT.Visible = false;
             */
+
+
+            string animalLog = "";
+            foreach (AnimalLog log in animalManager.GetLogs())
+            {
+                animalLog += $"{log.notes}\n---------------------------------------------\n";
+            }
+
+            logTB.Text = animalLog;
         }
 
         private void AnimalInfo_Load(object sender, EventArgs e)
@@ -33,9 +42,9 @@ namespace ZooBazaar.Forms
             int totalItems = animalList.Count;
 
             lbName.Text = animalManager.GetSelectedAnimal().GetName();
-			lbTag.Text = animalManager.GetSelectedAnimal().GetTag().ToString();
-            lbAge.Text = animalManager.GetSelectedAnimal().GetAge().ToString();		
-			lbDomain.Text = animalManager.GetSelectedAnimal().GetDomain().ToString();
+            lbTag.Text = animalManager.GetSelectedAnimal().GetTag().ToString();
+            lbAge.Text = animalManager.GetSelectedAnimal().GetAge().ToString();
+            lbDomain.Text = animalManager.GetSelectedAnimal().GetDomain().ToString();
             label2.Text = animalManager.GetSelectedAnimal().GetDiet().ToString();
             lbDiet.Text = animalManager.GetSelectedAnimal().GetDietType().ToString();
             totalAnimalsLB.Text = totalItems.ToString();
@@ -61,6 +70,11 @@ namespace ZooBazaar.Forms
         }
 
         private void editAnimalPanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
         {
 
         }

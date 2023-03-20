@@ -7,8 +7,10 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using ZooBazaar.Model__Business_layer_.Animals;
+using ZooBazaar.Model__Business_layer_.Jobs;
 using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.Operations;
+using ZooBazaar.UserControls;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace ZooBazaar.Operations__Persistance_layer_
@@ -70,5 +72,50 @@ namespace ZooBazaar.Operations__Persistance_layer_
 				cmd.ExecuteNonQuery();
 			}
 		}
+
+		public List<AnimalLog> GetAnimalLogs()
+		{
+            EmployeeManager employeeManager = new EmployeeManager();
+            List<Employee> employees = employeeManager.GetEmployees();
+            AnimalManager animalManager = new AnimalManager();
+            List<Animal> animals = animalManager.GetAllAnimals();
+            List<AnimalLog> logs = new List<AnimalLog>();
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "SELECT * FROM Logs";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                conn.Open();
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+					Employee edittedBy = null;
+                    foreach (Employee employee in employees)
+                    {
+                        if (employee.Id == dr.GetInt32("EdittedBy"))
+                        {
+                            edittedBy = employee;
+                        }
+                    }
+
+					Animal animalId = null;
+                    foreach (Animal animal in animals)
+                    {
+                        if (animal.tag == dr.GetString("AnimalId"))
+                        {
+                            animalId = animal;
+                        }
+                    }
+
+                    AnimalLog log = new AnimalLog(
+                        dr.GetInt32("Id"),
+                        animalId,
+                        dr.GetString("Notes"),
+                        dr.GetDateTime("LastUpdated"),
+                        edittedBy);
+                    logs.Add(log);
+                }
+            }
+            return logs;
+        }
     }
 }
