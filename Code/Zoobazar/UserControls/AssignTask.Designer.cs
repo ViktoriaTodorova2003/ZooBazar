@@ -44,8 +44,8 @@
             this.cbTasks = new System.Windows.Forms.ComboBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
             this.cbxAnimal = new System.Windows.Forms.ComboBox();
+            this.panel2 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -90,6 +90,7 @@
             // 
             // textBox1
             // 
+            this.textBox1.Enabled = false;
             this.textBox1.Location = new System.Drawing.Point(186, 224);
             this.textBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBox1.Name = "textBox1";
@@ -213,15 +214,6 @@
             this.panel1.Size = new System.Drawing.Size(648, 260);
             this.panel1.TabIndex = 31;
             // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.panel2.Location = new System.Drawing.Point(20, 17);
-            this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(658, 266);
-            this.panel2.TabIndex = 35;
-            // 
             // cbxAnimal
             // 
             this.cbxAnimal.FormattingEnabled = true;
@@ -231,6 +223,15 @@
             this.cbxAnimal.Size = new System.Drawing.Size(133, 23);
             this.cbxAnimal.TabIndex = 16;
             this.cbxAnimal.Text = "Pick an Animal";
+            // 
+            // panel2
+            // 
+            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.panel2.Location = new System.Drawing.Point(20, 17);
+            this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(658, 266);
+            this.panel2.TabIndex = 35;
             // 
             // AssignTask
             // 

@@ -68,7 +68,7 @@ namespace ZooBazaar
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
-			jobManager.AddJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem,(Animal)cbxAnimal.SelectedItem, cbTasks.Text, tbxNotes.Text, "UNASSIGNED"); //change to correct inputs
+			jobManager.AddJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem,(Animal)cbxAnimal.SelectedItem, cbTasks.Text, tbxNotes.Text, "UNASSIGNED");
         }
     }
 }

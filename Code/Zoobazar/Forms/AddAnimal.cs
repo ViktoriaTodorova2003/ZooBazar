@@ -30,9 +30,13 @@ namespace ZooBazaar.Forms
             {
                 type = "Default";
             }
-            if (special1RB.Checked)
+            else if (special1RB.Checked)
             {
                 type = "Special";
+            }
+            else
+            {
+                type= "Default";
             }
             animalManager.AddAnimal(tbName.Text, int.Parse(tbAge.Text), tbTag.Text, tbSpecies.Text, cbDomain.Text, tbDiet.Text, type);
             this.Close();

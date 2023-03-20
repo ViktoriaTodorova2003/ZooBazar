@@ -57,7 +57,6 @@ namespace ZooBazaar.Operations__Persistance_layer_
 				cmd.Parameters.AddWithValue("Diet", animal.GetDiet());
 				conn.Open();
 				cmd.ExecuteNonQuery();
-				conn.Close();
 			}
         }
 
