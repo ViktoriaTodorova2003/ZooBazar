@@ -42,10 +42,12 @@ namespace ZooBazaar.Operations__Persistance_layer_
 
                     foreach (Employee employee in employees)
                     {
+
                         if (employee.Id == dr.GetInt32("Assignee"))
                         {
                             job.Assignee = employee;
                         }
+                        
                     }
 
                     foreach (Animal animal in animals)
@@ -66,6 +68,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
+
                 string sql = "INSERT INTO Tasks(StartDate, EndDate, Assignee, Animal,  Name, Description, Status) VALUES(@StartDate, @EndDate, @Assignee, @Animal, @Name, @Description, @Status)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
@@ -77,7 +80,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
                 conn.Open();
-                effectedRows = cmd.ExecuteNonQuery();
+                effectedRows = cmd.ExecuteNonQuery();                      
             }
             if(effectedRows == 0)
             {

@@ -58,22 +58,34 @@ namespace ZooBazaar.UserControls
 
             foreach(Animal animal in animalList)
             {
-                if (animal.name == animalCB.SelectedItem.ToString())
+                if (animal.name == employeeCB.SelectedItem.ToString())
                 {
                     selectedAnimal = animal;
                 }
             }
-           
 
-            bool successfull = jobMng.AddJob(startDate.Value, endDate.Value, selectedEmployee, 
+            if (titleTB.Text != null && descriptionTB.Text != null || statusCB.SelectedItem != null)
+            {
+                bool successfull = jobMng.AddJob(startDate.Value, endDate.Value, selectedEmployee,
                 selectedAnimal, titleTB.Text, descriptionTB.Text, (string)statusCB.SelectedItem);
 
-            if (successfull)
-            {
-                MessageBox.Show("Successfully added task!");
-                titleTB.Clear();
-                descriptionTB.Clear();
+                if (successfull)
+                {
+                    MessageBox.Show("Successfully added task!");
+                    titleTB.Clear();
+                    descriptionTB.Clear();
+                }
             }
+            else
+            {
+                MessageBox.Show("Not all mandatory fields are filled.");
+            }
+
+        }
+
+        private void animalCB_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

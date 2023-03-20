@@ -18,24 +18,13 @@ namespace ZooBazaar
 		JobManager jobManager = new JobManager();
 		EmployeeManager employeeManager = new EmployeeManager();
 		AnimalManager animalManager = new AnimalManager();
-		public AssignTask()
+		List<Animal> animals;
+        Animal selectedAnimal;
+
+        public AssignTask()
 		{
 			InitializeComponent();
-			List<Job> jobs = jobManager.GetJobs();
-			List<Employee> employees = employeeManager.GetEmployees();
-			List<Animal> animals = animalManager.GetAllAnimals();
-			foreach (Job j in jobs) 
-			{
-                cbTasks.Items.Add(j.Name);
-            }
-			foreach(Employee em in employees)
-			{
-				cbEmployee.Items.Add(em);
-			}
-			foreach(Animal a in animals)
-			{
-				cbxAnimal.Items.Add(a.name);
-			}
+
 		}
 
 		
@@ -68,7 +57,39 @@ namespace ZooBazaar
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
-			jobManager.AddJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem,(Animal)cbxAnimal.SelectedItem, cbTasks.Text, tbxNotes.Text, "UNASSIGNED"); //change to correct inputs
+			
+			foreach(Animal animal in animals)
+			{
+				if(animal.name == (string)cbxAnimal.SelectedItem)
+				{
+					selectedAnimal = animal;
+				}
+			}
+			jobManager.AddJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "ASSIGNED"); //change to correct inputs
         }
-    }
+
+		private void pictureBox1_Click(object sender, EventArgs e)
+		{
+
+		}
+
+		private void AssignTask_Load(object sender, EventArgs e)
+		{
+            List<Job> jobs = jobManager.GetJobs();
+            List<Employee> employees = employeeManager.GetEmployees();
+            animals = animalManager.GetAllAnimals();
+            foreach (Job j in jobs)
+            {
+                cbTasks.Items.Add(j.Name);
+            }
+            foreach (Employee em in employees)
+            {
+                cbEmployee.Items.Add(em);
+            }
+            foreach (Animal a in animals)
+            {
+                cbxAnimal.Items.Add(a.name);
+            }
+        }
+	}
 }
