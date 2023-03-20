@@ -65,6 +65,8 @@
             label17 = new Label();
             label18 = new Label();
             panel6 = new Panel();
+            textBox1 = new TextBox();
+            label14 = new Label();
             label19 = new Label();
             logTB = new TextBox();
             panel1 = new Panel();
@@ -444,6 +446,8 @@
             // panel6
             // 
             panel6.BackColor = Color.FromArgb(113, 205, 86);
+            panel6.Controls.Add(textBox1);
+            panel6.Controls.Add(label14);
             panel6.Controls.Add(label19);
             panel6.Controls.Add(logTB);
             panel6.Location = new Point(411, 17);
@@ -451,11 +455,30 @@
             panel6.Size = new Size(289, 327);
             panel6.TabIndex = 24;
             // 
+            // textBox1
+            // 
+            textBox1.BorderStyle = BorderStyle.FixedSingle;
+            textBox1.Location = new Point(3, 197);
+            textBox1.Multiline = true;
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(283, 122);
+            textBox1.TabIndex = 3;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            label14.Location = new Point(3, 4);
+            label14.Name = "label14";
+            label14.Size = new Size(144, 20);
+            label14.TabIndex = 2;
+            label14.Text = "Current log entries:";
+            // 
             // label19
             // 
             label19.AutoSize = true;
             label19.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            label19.Location = new Point(3, 7);
+            label19.Location = new Point(3, 174);
             label19.Name = "label19";
             label19.Size = new Size(155, 20);
             label19.TabIndex = 1;
@@ -467,7 +490,8 @@
             logTB.Location = new Point(3, 30);
             logTB.Multiline = true;
             logTB.Name = "logTB";
-            logTB.Size = new Size(283, 294);
+            logTB.ScrollBars = ScrollBars.Vertical;
+            logTB.Size = new Size(283, 141);
             logTB.TabIndex = 0;
             // 
             // panel1
@@ -652,5 +676,7 @@
         private Label totalSpeciesLB;
         private Label totalAnimalsLB;
         private Button button1;
+        private TextBox textBox1;
+        private Label label14;
     }
 }
