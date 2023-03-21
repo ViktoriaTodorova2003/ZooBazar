@@ -56,8 +56,15 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 			foreach (Animal a in allAnimals)
 			{
 				if (a.GetInfo().ToLower().Contains(searchBarText.ToLower()))
-				{
-                    Results.Add(a.GetInfo());
+				{                                       
+                    if (a.name.ToLower().Contains(searchBarText.ToLower()))
+                    {
+                        Results.Add(a.GetInfo());
+                    }
+                    else
+                    {
+                        Results.Add(a.GetInfo());
+                    }
 				}
 			}
             if (Results.Count == 0)

@@ -35,8 +35,17 @@ namespace ZooBazaar.Forms
                 type = "Default";
             }
 
-            animalManager.AddAnimal(tbName.Text, int.Parse(tbAge.Text), tbTag.Text, tbSpecies.Text, cbDomain.Text, tbDiet.Text, type);
-            this.Close();
+            if (tbName.Text == "" || tbAge.Text == "" || tbTag.Text == "" || tbSpecies.Text == "" || cbDomain.Text == ""|| tbDiet.Text == "" || type == "")
+            {
+                MessageBox.Show("Not all mandatory fields are filled in!");
+            }
+            else
+            {
+                animalManager.AddAnimal(tbName.Text, int.Parse(tbAge.Text), tbTag.Text, tbSpecies.Text, cbDomain.Text, tbDiet.Text, type);
+                MessageBox.Show("Successfully added a new animal. \nRefresh to view information.");
+                this.Close();
+            }
+            
         }
     }
 }

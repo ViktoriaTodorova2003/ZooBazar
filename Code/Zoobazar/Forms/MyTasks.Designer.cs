@@ -52,7 +52,7 @@
             // 
             this.animalLB.AutoSize = true;
             this.animalLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.animalLB.Location = new System.Drawing.Point(104, 18);
+            this.animalLB.Location = new System.Drawing.Point(40, 25);
             this.animalLB.Name = "animalLB";
             this.animalLB.Size = new System.Drawing.Size(63, 20);
             this.animalLB.TabIndex = 0;
@@ -61,7 +61,7 @@
             // animal1LB
             // 
             this.animal1LB.AutoSize = true;
-            this.animal1LB.Location = new System.Drawing.Point(180, 18);
+            this.animal1LB.Location = new System.Drawing.Point(146, 25);
             this.animal1LB.Name = "animal1LB";
             this.animal1LB.Size = new System.Drawing.Size(50, 20);
             this.animal1LB.TabIndex = 1;
@@ -71,7 +71,7 @@
             // 
             this.speciesLB.AutoSize = true;
             this.speciesLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.speciesLB.Location = new System.Drawing.Point(103, 48);
+            this.speciesLB.Location = new System.Drawing.Point(40, 55);
             this.speciesLB.Name = "speciesLB";
             this.speciesLB.Size = new System.Drawing.Size(64, 20);
             this.speciesLB.TabIndex = 2;
@@ -80,7 +80,7 @@
             // species1LB
             // 
             this.species1LB.AutoSize = true;
-            this.species1LB.Location = new System.Drawing.Point(180, 48);
+            this.species1LB.Location = new System.Drawing.Point(146, 55);
             this.species1LB.Name = "species1LB";
             this.species1LB.Size = new System.Drawing.Size(50, 20);
             this.species1LB.TabIndex = 3;
@@ -90,7 +90,7 @@
             // 
             this.domainLB.AutoSize = true;
             this.domainLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.domainLB.Location = new System.Drawing.Point(99, 76);
+            this.domainLB.Location = new System.Drawing.Point(40, 83);
             this.domainLB.Name = "domainLB";
             this.domainLB.Size = new System.Drawing.Size(68, 20);
             this.domainLB.TabIndex = 4;
@@ -99,7 +99,7 @@
             // domain1LB
             // 
             this.domain1LB.AutoSize = true;
-            this.domain1LB.Location = new System.Drawing.Point(180, 76);
+            this.domain1LB.Location = new System.Drawing.Point(146, 83);
             this.domain1LB.Name = "domain1LB";
             this.domain1LB.Size = new System.Drawing.Size(50, 20);
             this.domain1LB.TabIndex = 5;
@@ -109,7 +109,7 @@
             // 
             this.startLB.AutoSize = true;
             this.startLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.startLB.Location = new System.Drawing.Point(120, 105);
+            this.startLB.Location = new System.Drawing.Point(40, 112);
             this.startLB.Name = "startLB";
             this.startLB.Size = new System.Drawing.Size(47, 20);
             this.startLB.TabIndex = 6;
@@ -118,7 +118,7 @@
             // start1LB
             // 
             this.start1LB.AutoSize = true;
-            this.start1LB.Location = new System.Drawing.Point(180, 105);
+            this.start1LB.Location = new System.Drawing.Point(146, 112);
             this.start1LB.Name = "start1LB";
             this.start1LB.Size = new System.Drawing.Size(50, 20);
             this.start1LB.TabIndex = 7;
@@ -128,7 +128,7 @@
             // 
             this.descriptionLB.AutoSize = true;
             this.descriptionLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.descriptionLB.Location = new System.Drawing.Point(74, 194);
+            this.descriptionLB.Location = new System.Drawing.Point(40, 201);
             this.descriptionLB.Name = "descriptionLB";
             this.descriptionLB.Size = new System.Drawing.Size(93, 20);
             this.descriptionLB.TabIndex = 8;
@@ -137,7 +137,7 @@
             // end1LB
             // 
             this.end1LB.AutoSize = true;
-            this.end1LB.Location = new System.Drawing.Point(180, 136);
+            this.end1LB.Location = new System.Drawing.Point(146, 143);
             this.end1LB.Name = "end1LB";
             this.end1LB.Size = new System.Drawing.Size(50, 20);
             this.end1LB.TabIndex = 9;
@@ -171,22 +171,22 @@
             this.panel1.Controls.Add(this.species1LB);
             this.panel1.Location = new System.Drawing.Point(12, 12);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(607, 340);
+            this.panel1.Size = new System.Drawing.Size(530, 340);
             this.panel1.TabIndex = 11;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // description1LB
             // 
-            this.description1LB.Location = new System.Drawing.Point(180, 194);
+            this.description1LB.Location = new System.Drawing.Point(146, 201);
             this.description1LB.Name = "description1LB";
-            this.description1LB.Size = new System.Drawing.Size(405, 129);
+            this.description1LB.Size = new System.Drawing.Size(287, 101);
             this.description1LB.TabIndex = 13;
             this.description1LB.Text = "label5";
             // 
             // status1LB
             // 
             this.status1LB.AutoSize = true;
-            this.status1LB.Location = new System.Drawing.Point(180, 165);
+            this.status1LB.Location = new System.Drawing.Point(146, 172);
             this.status1LB.Name = "status1LB";
             this.status1LB.Size = new System.Drawing.Size(50, 20);
             this.status1LB.TabIndex = 12;
@@ -196,7 +196,7 @@
             // 
             this.statusLB.AutoSize = true;
             this.statusLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.statusLB.Location = new System.Drawing.Point(110, 165);
+            this.statusLB.Location = new System.Drawing.Point(40, 172);
             this.statusLB.Name = "statusLB";
             this.statusLB.Size = new System.Drawing.Size(57, 20);
             this.statusLB.TabIndex = 11;
@@ -206,7 +206,7 @@
             // 
             this.endLB.AutoSize = true;
             this.endLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.endLB.Location = new System.Drawing.Point(128, 136);
+            this.endLB.Location = new System.Drawing.Point(40, 143);
             this.endLB.Name = "endLB";
             this.endLB.Size = new System.Drawing.Size(39, 20);
             this.endLB.TabIndex = 10;
@@ -217,11 +217,12 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.ClientSize = new System.Drawing.Size(635, 367);
+            this.ClientSize = new System.Drawing.Size(562, 367);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pictureBox1);
             this.Name = "MyTasks";
             this.Text = "MyTasks";
+            this.Load += new System.EventHandler(this.MyTasks_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

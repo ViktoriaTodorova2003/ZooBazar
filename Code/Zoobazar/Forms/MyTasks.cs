@@ -31,5 +31,10 @@ namespace ZooBazaar.Forms
         {
 
         }
+
+        private void MyTasks_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

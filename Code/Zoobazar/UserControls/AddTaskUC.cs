@@ -16,58 +16,20 @@ namespace ZooBazaar.UserControls
     public partial class AddTaskUC : UserControl
     {
         JobManager jobMng;
-        EmployeeManager empMng;
-        AnimalManager animalMng;
-
-        Employee selectedEmployee;
-        Animal selectedAnimal;
-
-        List<Employee> employeeList;
-        List<Animal> animalList;
 
         public AddTaskUC()
         {
             InitializeComponent();
             jobMng = new JobManager();
-            empMng = new EmployeeManager();
-            animalMng = new AnimalManager();
-
-            employeeList = empMng.GetEmployees();
-            animalList = animalMng.GetAllAnimals();
-
-            foreach(Employee employee in employeeList)
-            {
-                employeeCB.Items.Add(employee.Name);
-            }
-
-            foreach(Animal animal in animalList)
-            {
-                animalCB.Items.Add(animal.name);
-            }
         }
 
         private void submitBtn_Click(object sender, EventArgs e)
         {
-            foreach(Employee employee in employeeList)
-            {
-                if (employee.Name == employeeCB.SelectedItem.ToString())
-                {
-                    selectedEmployee = employee;
-                }
-            }
 
-            foreach(Animal animal in animalList)
-            {
-                if (animal.name == employeeCB.SelectedItem.ToString())
-                {
-                    selectedAnimal = animal;
-                }
-            }
 
-            if (titleTB.Text != null && descriptionTB.Text != null || statusCB.SelectedItem != null)
+            if (titleTB.Text != null && descriptionTB.Text != null)
             {
-                bool successfull = jobMng.AddJob(startDate.Value, endDate.Value, selectedEmployee,
-                selectedAnimal, titleTB.Text, descriptionTB.Text, (string)statusCB.SelectedItem);
+                bool successfull = jobMng.AddJob(startDate.Value, endDate.Value, titleTB.Text, descriptionTB.Text, "Unassigned");
 
                 if (successfull)
                 {

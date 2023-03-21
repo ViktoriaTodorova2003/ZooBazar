@@ -68,7 +68,7 @@ namespace ZooBazaar.UserControls
             if (job != null)
             {
                 job.Status = "Completed";
-                jobManager.EditJob(job);
+                jobManager.UpdateStatus(job);
                 MyTasksUC_Shown(sender, e);
             }
         }

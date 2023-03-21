@@ -70,6 +70,7 @@ namespace ZooBazaar.UserControls
         private void btnRefresh_Click_1(object sender, EventArgs e)
         {
             lbAnimals.Items.Clear();
+            tbSearchBar.Text = "";
             if (animalManager.GetAllAnimals() != null)
             {
                 foreach (Animal a in animalManager.GetAllAnimals())

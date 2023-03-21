@@ -19,35 +19,56 @@ namespace ZooBazaar
 		EmployeeManager employeeManager = new EmployeeManager();
 		AnimalManager animalManager = new AnimalManager();
 		List<Animal> animals;
-        Animal selectedAnimal;
+		Animal selectedAnimal;
 
-        public AssignTask()
+		public AssignTask()
 		{
 			InitializeComponent();
 
 		}
 
-		
+
 		private void cbTasks_SelectedIndexChanged(object sender, EventArgs e)
 		{
 
 		}
 
-		
+
 		private void radioButton1_CheckedChanged(object sender, EventArgs e)
 		{
-
-		}
+            cbEmployee.Items.Clear();
+            List<Employee> employees = employeeManager.GetEmployees();
+            foreach (Employee em in employees)
+            {
+				if(em.Position == "Primary caregiver" || em.Position == "Veterinarian" || em.Position == "Dietitian" || em.Position == "Administration")
+				{
+                    cbEmployee.Items.Add(em);
+                }
+            }
+        }
 
 		private void radioButton2_CheckedChanged(object sender, EventArgs e)
 		{
-
-		}
+            cbEmployee.Items.Clear();
+            List<Employee> employees = employeeManager.GetEmployees();
+            foreach (Employee em in employees)
+            {
+                if (em.Position == "Secondary caregiver")
+                {
+                    cbEmployee.Items.Add(em);
+                }
+            }
+        }
 
 		private void radioButton3_CheckedChanged(object sender, EventArgs e)
 		{
-
-		}
+			cbEmployee.Items.Clear();
+            List<Employee> employees = employeeManager.GetEmployees();
+            foreach (Employee em in employees)
+            {
+                cbEmployee.Items.Add(em);
+            }
+        }
 
 		private void cbEmployee_SelectedIndexChanged(object sender, EventArgs e)
 		{
@@ -55,21 +76,31 @@ namespace ZooBazaar
 		}
 
 
-        private void btnSubmit_Click(object sender, EventArgs e)
-        {
+		private void btnSubmit_Click(object sender, EventArgs e)
+		{
 
-			
-			foreach(Animal animal in animals)
+
+			foreach (Animal animal in animals)
 			{
-				if(animal.name == (string)cbxAnimal.SelectedItem)
+				if (animal.name == (string)cbxAnimal.SelectedItem)
 				{
 					selectedAnimal = animal;
 				}
 			}
-			jobManager.AddJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "ASSIGNED"); //change to correct inputs
 
-			jobManager.AddJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem,(Animal)cbxAnimal.SelectedItem, cbTasks.Text, tbxNotes.Text, "UNASSIGNED");
+			if (cbEmployee.SelectedIndex == -1 || selectedAnimal == null || cbTasks.SelectedIndex == -1 || tbxNotes.Text == "" || cbTasks.SelectedIndex == -1)
+			{
+				MessageBox.Show("Not all mandatory fields are filled!");
+			}
+			else
+			{
+                jobManager.EditJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "ASSIGNED", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
+				MessageBox.Show("Successfully assigned task!");
+				tbxNotes.Text = "";
 
+            }
+			
+			
         }
 
 		private void pictureBox1_Click(object sender, EventArgs e)

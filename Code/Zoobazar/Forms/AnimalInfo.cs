@@ -18,6 +18,9 @@ namespace ZooBazaar.Forms
         public AnimalInfo(bool hasAccess, AnimalManager animalManager)
         {
             InitializeComponent();
+            editAnimalPanel.Hide();
+            panel.Show();
+            panel.BringToFront();
             this.animalManager = animalManager;
 
             /*if(hasAccess == false)
@@ -25,44 +28,27 @@ namespace ZooBazaar.Forms
                 editAnimalBT.Visible = false;
             */
 
-
             string animalLog = "";
             foreach (AnimalLog log in animalManager.GetLogs())
             {
-                animalLog += $"{log.notes}\n---------------------------------------------\n";
+                animalLog += $"{log.notes}\n-----------------------------------------\n";
             }
 
             logTB.Text = animalLog;
-            logPanel.Controls.Add(logTB);
+            textBox2.Text = animalLog;
             panel7.Controls.Add(logTB);
+
         }
 
         private void AnimalInfo_Load(object sender, EventArgs e)
         {
-            editAnimalPanel.Hide();
-            panel.Show();
-            panel.BringToFront();
 
-            List<Animal> animalList = animalManager.GetAllAnimals();
-            int totalItems = animalList.Count;
 
-            lbName.Text = animalManager.GetSelectedAnimal().GetName();
-            lbTag.Text = animalManager.GetSelectedAnimal().GetTag().ToString();
-            lbAge.Text = animalManager.GetSelectedAnimal().GetAge().ToString();
-            lbDomain.Text = animalManager.GetSelectedAnimal().GetDomain().ToString();
-            label2.Text = animalManager.GetSelectedAnimal().GetDiet().ToString();
-            lbDiet.Text = animalManager.GetSelectedAnimal().GetDietType().ToString();
-            totalAnimalsLB.Text = totalItems.ToString();
-            string species = animalManager.GetSelectedAnimal().GetSpecies().ToString();
-            lbSpecies.Text = species;
-            int totalSpecies = animalList.Count(a => a.species == species);
-            totalSpeciesLB.Text = totalSpecies.ToString();
         }
 
         private void editAnimalBT_Click(object sender, EventArgs e)
         {
-            editAnimalPanel.Show();
-            editAnimalPanel.BringToFront();
+            
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -97,6 +83,30 @@ namespace ZooBazaar.Forms
         }
 
         private void AnimalInfo_Load_1(object sender, EventArgs e)
+        {
+            List<Animal> animalList = animalManager.GetAllAnimals();
+            int totalItems = animalList.Count;
+
+            lb1Name.Text = animalManager.GetSelectedAnimal().GetName();
+            lbTag.Text = animalManager.GetSelectedAnimal().GetTag().ToString();
+            lbAge.Text = animalManager.GetSelectedAnimal().GetAge().ToString();
+            lbDomain.Text = animalManager.GetSelectedAnimal().GetDomain().ToString();
+            label2.Text = animalManager.GetSelectedAnimal().GetDiet().ToString();
+            lbDiet.Text = animalManager.GetSelectedAnimal().GetDietType().ToString();
+            totalAnimalsLB.Text = totalItems.ToString();
+            string species = animalManager.GetSelectedAnimal().GetSpecies().ToString();
+            lbSpecies.Text = species;
+            int totalSpecies = animalList.Count(a => a.species == species);
+            totalSpeciesLB.Text = totalSpecies.ToString();
+        }
+
+        private void editAnimalBT_Click_1(object sender, EventArgs e)
+        {
+            editAnimalPanel.Show();
+            editAnimalPanel.BringToFront();
+        }
+
+        private void lbName_Click(object sender, EventArgs e)
         {
 
         }

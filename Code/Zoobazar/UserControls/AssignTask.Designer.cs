@@ -32,7 +32,7 @@
             this.tbxNotes = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.tbInterval = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.cbEmployee = new System.Windows.Forms.ComboBox();
@@ -86,28 +86,27 @@
             this.label5.TabIndex = 25;
             this.label5.Text = "Animal:";
             // 
-            // textBox1
+            // tbInterval
             // 
-            this.textBox1.Enabled = false;
-            this.textBox1.Location = new System.Drawing.Point(184, 277);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(151, 27);
-            this.textBox1.TabIndex = 24;
+            this.tbInterval.Location = new System.Drawing.Point(232, 231);
+            this.tbInterval.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.tbInterval.Name = "tbInterval";
+            this.tbInterval.Size = new System.Drawing.Size(87, 27);
+            this.tbInterval.TabIndex = 24;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(86, 307);
+            this.label4.Location = new System.Drawing.Point(84, 231);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(98, 20);
+            this.label4.Size = new System.Drawing.Size(142, 20);
             this.label4.TabIndex = 23;
-            this.label4.Text = "Time Interval:";
+            this.label4.Text = "Time Interval (days):";
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(57, 193);
+            this.label3.Location = new System.Drawing.Point(84, 165);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(78, 20);
             this.label3.TabIndex = 22;
@@ -116,7 +115,7 @@
             // cbEmployee
             // 
             this.cbEmployee.FormattingEnabled = true;
-            this.cbEmployee.Location = new System.Drawing.Point(213, 216);
+            this.cbEmployee.Location = new System.Drawing.Point(168, 162);
             this.cbEmployee.Name = "cbEmployee";
             this.cbEmployee.Size = new System.Drawing.Size(151, 28);
             this.cbEmployee.TabIndex = 21;
@@ -126,7 +125,7 @@
             // radioButton3
             // 
             this.radioButton3.AutoSize = true;
-            this.radioButton3.Location = new System.Drawing.Point(303, 147);
+            this.radioButton3.Location = new System.Drawing.Point(274, 112);
             this.radioButton3.Name = "radioButton3";
             this.radioButton3.Size = new System.Drawing.Size(61, 24);
             this.radioButton3.TabIndex = 20;
@@ -138,7 +137,7 @@
             // radioButton2
             // 
             this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(185, 147);
+            this.radioButton2.Location = new System.Drawing.Point(171, 112);
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(97, 24);
             this.radioButton2.TabIndex = 19;
@@ -150,19 +149,19 @@
             // radioButton1
             // 
             this.radioButton1.AutoSize = true;
-            this.radioButton1.Location = new System.Drawing.Point(86, 147);
+            this.radioButton1.Location = new System.Drawing.Point(84, 112);
             this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(81, 24);
+            this.radioButton1.Size = new System.Drawing.Size(111, 24);
             this.radioButton1.TabIndex = 18;
             this.radioButton1.TabStop = true;
-            this.radioButton1.Text = "primary";
+            this.radioButton1.Text = "professional";
             this.radioButton1.UseVisualStyleBackColor = true;
             this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(86, 124);
+            this.label2.Location = new System.Drawing.Point(84, 84);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(126, 20);
             this.label2.TabIndex = 17;
@@ -171,7 +170,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(86, 65);
+            this.label1.Location = new System.Drawing.Point(84, 28);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(39, 20);
             this.label1.TabIndex = 16;
@@ -180,7 +179,7 @@
             // cbTasks
             // 
             this.cbTasks.FormattingEnabled = true;
-            this.cbTasks.Location = new System.Drawing.Point(213, 57);
+            this.cbTasks.Location = new System.Drawing.Point(168, 28);
             this.cbTasks.Name = "cbTasks";
             this.cbTasks.Size = new System.Drawing.Size(151, 28);
             this.cbTasks.TabIndex = 15;
@@ -200,9 +199,17 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.tbInterval);
             this.panel1.Controls.Add(this.cbxAnimal);
-            this.panel1.Controls.Add(this.textBox1);
             this.panel1.Controls.Add(this.label3);
+            this.panel1.Controls.Add(this.label4);
+            this.panel1.Controls.Add(this.cbTasks);
+            this.panel1.Controls.Add(this.cbEmployee);
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.radioButton3);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Controls.Add(this.radioButton2);
+            this.panel1.Controls.Add(this.radioButton1);
             this.panel1.Location = new System.Drawing.Point(29, 27);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(741, 347);
@@ -223,7 +230,7 @@
             this.panel2.Location = new System.Drawing.Point(20, 17);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(658, 266);
+            this.panel2.Size = new System.Drawing.Size(758, 368);
             this.panel2.TabIndex = 35;
             // 
             // AssignTask
@@ -234,14 +241,6 @@
             this.Controls.Add(this.tbxNotes);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.cbEmployee);
-            this.Controls.Add(this.radioButton3);
-            this.Controls.Add(this.radioButton2);
-            this.Controls.Add(this.radioButton1);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.cbTasks);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.pictureBox1);
@@ -262,7 +261,7 @@
 		private TextBox tbxNotes;
 		private Label label6;
 		private Label label5;
-		private TextBox textBox1;
+		private TextBox tbInterval;
 		private Label label4;
 		private Label label3;
 		private ComboBox cbEmployee;

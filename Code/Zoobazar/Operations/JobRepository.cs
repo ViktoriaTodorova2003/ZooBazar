@@ -5,10 +5,13 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using ZooBazaar.Model__Business_layer_.Animals;
 using ZooBazaar.Model__Business_layer_.Jobs;
 using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.Operations;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using ZooBazaar.UserControls;
 
 namespace ZooBazaar.Operations__Persistance_layer_
 {
@@ -64,18 +67,16 @@ namespace ZooBazaar.Operations__Persistance_layer_
             return jobs;
         }
 
-        public bool AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status)
+        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
 
-                string sql = "INSERT INTO Tasks(StartDate, EndDate, Assignee, Animal,  Name, Description, Status) VALUES(@StartDate, @EndDate, @Assignee, @Animal, @Name, @Description, @Status)";
+                string sql = "INSERT INTO Tasks(StartDate, EndDate, Name, Description, Status) VALUES(@StartDate, @EndDate, @Name, @Description, @Status)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("StartDate", startDate);
                 cmd.Parameters.AddWithValue("EndDate", endDate);
-                cmd.Parameters.AddWithValue("Assignee", assignedTo.Id);
-                cmd.Parameters.AddWithValue("Animal", animal.tag);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
@@ -91,20 +92,22 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 return true;
             }
         }
-        public void EditJob(Job job)
+        public void EditJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status WHERE Id=@Id";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal @TimeIntervalDays=@Interval WHERE Name=@jobName";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
-                cmd.Parameters.AddWithValue("Id", job.Id);
-                cmd.Parameters.AddWithValue("StartDate", job.StartDate);
-                cmd.Parameters.AddWithValue("EndDate", job.EndDate);
-                cmd.Parameters.AddWithValue("Assignee", job.Assignee.Id);
-                cmd.Parameters.AddWithValue("Name", job.Name);
-                cmd.Parameters.AddWithValue("Description", job.Description);
-                cmd.Parameters.AddWithValue("Status", job.Status);
+                cmd.Parameters.AddWithValue("jobName", jobName);
+                cmd.Parameters.AddWithValue("StartDate", startDate);
+                cmd.Parameters.AddWithValue("EndDate", endDate);
+                cmd.Parameters.AddWithValue("Assignee", assignedTo);
+                cmd.Parameters.AddWithValue("Animal", animal.tag);
+                cmd.Parameters.AddWithValue("Name", name);
+                cmd.Parameters.AddWithValue("Description", description);
+                cmd.Parameters.AddWithValue("Status", status);
+                cmd.Parameters.AddWithValue("Interval", interval);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
@@ -118,6 +121,18 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 SqlCommand cmd= new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("Id", job.Id);
 
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void EditStatus(Job job)
+        {
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "UPDATE Tasks SET Status=@Status WHERE Id=@ID";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("ID", job.Id);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }

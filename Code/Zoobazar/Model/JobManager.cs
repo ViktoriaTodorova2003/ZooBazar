@@ -12,9 +12,9 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
     {
         JobRepository jobRepository = new JobRepository();
 
-        public bool AddJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status)
+        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status)
         {
-            bool successfull = jobRepository.AddJob(startDate, endDate, assignedTo, animal, name, description, status);
+            bool successfull = jobRepository.AddJob(startDate, endDate, name, description, status);
             if (!successfull)
             {
                 return false;
@@ -25,9 +25,9 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
             }
         }
 
-        public void EditJob(Job job)
+        public void EditJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval)
         {
-            jobRepository.EditJob(job);
+            jobRepository.EditJob(startDate, endDate, assignedTo, animal, name, description, status, jobName, interval);
         }
 
         public void DeleteJob(Job job)
@@ -38,6 +38,11 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
         public List<Job> GetJobs()
         {
             return jobRepository.GetJobs();
+        }
+        
+        public void UpdateStatus(Job job)
+        {
+            jobRepository.EditStatus(job);
         }
     }
 }
