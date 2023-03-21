@@ -70,6 +70,7 @@ namespace ZooBazaar.UserControls
                 job.Status = "Completed";
                 jobManager.UpdateStatus(job);
                 MyTasksUC_Shown(sender, e);
+                MessageBox.Show("Successfully completed task!");
             }
         }
 

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using ZooBazaar.Model__Business_layer_.Animals;
+﻿using ZooBazaar.Model__Business_layer_.Animals;
 using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.Operations__Persistance_layer_;
 

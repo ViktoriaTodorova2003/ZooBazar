@@ -1,17 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
+﻿using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 using ZooBazaar.Model__Business_layer_.Animals;
 using ZooBazaar.Model__Business_layer_.Jobs;
 using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.Operations;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using ZooBazaar.UserControls;
 
 namespace ZooBazaar.Operations__Persistance_layer_
 {

@@ -57,6 +57,7 @@
             this.lbTasks.Name = "lbTasks";
             this.lbTasks.Size = new System.Drawing.Size(319, 244);
             this.lbTasks.TabIndex = 4;
+            this.lbTasks.DoubleClick += new System.EventHandler(this.lbTasks_DoubleClick_1);
             // 
             // panel1
             // 
@@ -67,6 +68,7 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(740, 346);
             this.panel1.TabIndex = 33;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint_1);
             // 
             // comboBox1
             // 

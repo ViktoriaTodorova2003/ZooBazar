@@ -28,191 +28,190 @@
         /// </summary>
         private void InitializeComponent()
         {
-            usercontrolPanel = new Panel();
-            panel = new Panel();
-            addTaskuc2 = new UserControls.AddTaskUC();
-            assignTask2 = new AssignTask();
-            checkTasks2 = new CheckTasks();
-            animaluc2 = new UserControls.AnimalUC();
-            adminSettings1 = new UserControls.AdminSettings();
-            homeuc1 = new UserControls.MyTasksUC();
-            btnAnimals = new Button();
-            btnAssignTask = new Button();
-            btnHome = new Button();
-            btnCheckTasks = new Button();
-            plNavBar = new Panel();
-            addTasBtn = new Button();
-            adminBT = new Button();
-            usercontrolPanel.SuspendLayout();
-            panel.SuspendLayout();
-            plNavBar.SuspendLayout();
-            SuspendLayout();
+            this.usercontrolPanel = new System.Windows.Forms.Panel();
+            this.panel = new System.Windows.Forms.Panel();
+            this.addTaskuc2 = new ZooBazaar.UserControls.AddTaskUC();
+            this.assignTask2 = new ZooBazaar.AssignTask();
+            this.checkTasks2 = new ZooBazaar.CheckTasks();
+            this.animaluc2 = new ZooBazaar.UserControls.AnimalUC();
+            this.adminSettings1 = new ZooBazaar.UserControls.AdminSettings();
+            this.homeuc1 = new ZooBazaar.UserControls.MyTasksUC();
+            this.btnAnimals = new System.Windows.Forms.Button();
+            this.btnAssignTask = new System.Windows.Forms.Button();
+            this.btnHome = new System.Windows.Forms.Button();
+            this.btnCheckTasks = new System.Windows.Forms.Button();
+            this.plNavBar = new System.Windows.Forms.Panel();
+            this.addTasBtn = new System.Windows.Forms.Button();
+            this.adminBT = new System.Windows.Forms.Button();
+            this.usercontrolPanel.SuspendLayout();
+            this.panel.SuspendLayout();
+            this.plNavBar.SuspendLayout();
+            this.SuspendLayout();
             // 
             // usercontrolPanel
             // 
-            usercontrolPanel.Controls.Add(panel);
-            usercontrolPanel.Location = new Point(-1, 48);
-            usercontrolPanel.Name = "usercontrolPanel";
-            usercontrolPanel.Size = new Size(802, 404);
-            usercontrolPanel.TabIndex = 1;
+            this.usercontrolPanel.Controls.Add(this.panel);
+            this.usercontrolPanel.Location = new System.Drawing.Point(-1, 48);
+            this.usercontrolPanel.Name = "usercontrolPanel";
+            this.usercontrolPanel.Size = new System.Drawing.Size(802, 404);
+            this.usercontrolPanel.TabIndex = 1;
             // 
             // panel
             // 
-            panel.Controls.Add(addTaskuc2);
-            panel.Controls.Add(assignTask2);
-            panel.Controls.Add(checkTasks2);
-            panel.Controls.Add(animaluc2);
-            panel.Controls.Add(adminSettings1);
-            panel.Controls.Add(homeuc1);
-            panel.Location = new Point(1, 6);
-            panel.Name = "panel";
-            panel.Size = new Size(801, 398);
-            panel.TabIndex = 0;
+            this.panel.Controls.Add(this.addTaskuc2);
+            this.panel.Controls.Add(this.assignTask2);
+            this.panel.Controls.Add(this.checkTasks2);
+            this.panel.Controls.Add(this.animaluc2);
+            this.panel.Controls.Add(this.adminSettings1);
+            this.panel.Controls.Add(this.homeuc1);
+            this.panel.Location = new System.Drawing.Point(1, 6);
+            this.panel.Name = "panel";
+            this.panel.Size = new System.Drawing.Size(801, 398);
+            this.panel.TabIndex = 0;
             // 
             // addTaskuc2
             // 
-            addTaskuc2.Location = new Point(-5, -3);
-            addTaskuc2.Name = "addTaskuc2";
-            addTaskuc2.Size = new Size(1010, 502);
-            addTaskuc2.TabIndex = 8;
-            addTaskuc2.Load += addTaskuc2_Load;
+            this.addTaskuc2.Location = new System.Drawing.Point(-5, -3);
+            this.addTaskuc2.Name = "addTaskuc2";
+            this.addTaskuc2.Size = new System.Drawing.Size(1010, 502);
+            this.addTaskuc2.TabIndex = 8;
             // 
             // assignTask2
             // 
-            assignTask2.Location = new Point(-2, 0);
-            assignTask2.Name = "assignTask2";
-            assignTask2.Size = new Size(1001, 496);
-            assignTask2.TabIndex = 7;
+            this.assignTask2.Location = new System.Drawing.Point(-2, 0);
+            this.assignTask2.Name = "assignTask2";
+            this.assignTask2.Size = new System.Drawing.Size(1001, 496);
+            this.assignTask2.TabIndex = 7;
             // 
             // checkTasks2
             // 
-            checkTasks2.Location = new Point(-2, 0);
-            checkTasks2.Name = "checkTasks2";
-            checkTasks2.Size = new Size(803, 398);
-            checkTasks2.TabIndex = 6;
-            checkTasks2.Load += checkTasks2_Load;
+            this.checkTasks2.Location = new System.Drawing.Point(-2, 0);
+            this.checkTasks2.Name = "checkTasks2";
+            this.checkTasks2.Size = new System.Drawing.Size(803, 398);
+            this.checkTasks2.TabIndex = 6;
             // 
             // animaluc2
             // 
-            animaluc2.Location = new Point(3, 0);
-            animaluc2.Name = "animaluc2";
-            animaluc2.Size = new Size(798, 398);
-            animaluc2.TabIndex = 2;
+            this.animaluc2.Location = new System.Drawing.Point(3, 0);
+            this.animaluc2.Name = "animaluc2";
+            this.animaluc2.Size = new System.Drawing.Size(798, 398);
+            this.animaluc2.TabIndex = 2;
             // 
             // adminSettings1
             // 
-            adminSettings1.Location = new Point(-3, -2);
-            adminSettings1.Name = "adminSettings1";
-            adminSettings1.Size = new Size(804, 400);
-            adminSettings1.TabIndex = 4;
+            this.adminSettings1.Location = new System.Drawing.Point(-3, -2);
+            this.adminSettings1.Name = "adminSettings1";
+            this.adminSettings1.Size = new System.Drawing.Size(804, 400);
+            this.adminSettings1.TabIndex = 4;
             // 
             // homeuc1
             // 
-            homeuc1.Location = new Point(0, 0);
-            homeuc1.Name = "homeuc1";
-            homeuc1.Size = new Size(801, 398);
-            homeuc1.TabIndex = 3;
+            this.homeuc1.Location = new System.Drawing.Point(0, 0);
+            this.homeuc1.Name = "homeuc1";
+            this.homeuc1.Size = new System.Drawing.Size(801, 398);
+            this.homeuc1.TabIndex = 3;
             // 
             // btnAnimals
             // 
-            btnAnimals.BackColor = Color.FromArgb(113, 205, 86);
-            btnAnimals.ForeColor = Color.White;
-            btnAnimals.Location = new Point(132, -1);
-            btnAnimals.Name = "btnAnimals";
-            btnAnimals.Size = new Size(132, 56);
-            btnAnimals.TabIndex = 1;
-            btnAnimals.Text = "Animals";
-            btnAnimals.UseVisualStyleBackColor = false;
-            btnAnimals.Click += btnAnimals_Click_1;
+            this.btnAnimals.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.btnAnimals.ForeColor = System.Drawing.Color.White;
+            this.btnAnimals.Location = new System.Drawing.Point(132, -1);
+            this.btnAnimals.Name = "btnAnimals";
+            this.btnAnimals.Size = new System.Drawing.Size(132, 56);
+            this.btnAnimals.TabIndex = 1;
+            this.btnAnimals.Text = "Animals";
+            this.btnAnimals.UseVisualStyleBackColor = false;
+            this.btnAnimals.Click += new System.EventHandler(this.btnAnimals_Click);
             // 
             // btnAssignTask
             // 
-            btnAssignTask.BackColor = Color.FromArgb(113, 205, 86);
-            btnAssignTask.ForeColor = Color.White;
-            btnAssignTask.Location = new Point(395, -1);
-            btnAssignTask.Name = "btnAssignTask";
-            btnAssignTask.Size = new Size(132, 57);
-            btnAssignTask.TabIndex = 4;
-            btnAssignTask.Text = "Assign Task";
-            btnAssignTask.UseVisualStyleBackColor = false;
-            btnAssignTask.Click += btnAssignTask_Click_1;
+            this.btnAssignTask.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.btnAssignTask.ForeColor = System.Drawing.Color.White;
+            this.btnAssignTask.Location = new System.Drawing.Point(395, -1);
+            this.btnAssignTask.Name = "btnAssignTask";
+            this.btnAssignTask.Size = new System.Drawing.Size(132, 57);
+            this.btnAssignTask.TabIndex = 4;
+            this.btnAssignTask.Text = "Assign Task";
+            this.btnAssignTask.UseVisualStyleBackColor = false;
+            this.btnAssignTask.Click += new System.EventHandler(this.btnAssignTask_Click);
             // 
             // btnHome
             // 
-            btnHome.BackColor = Color.FromArgb(113, 205, 86);
-            btnHome.ForeColor = Color.White;
-            btnHome.Location = new Point(2, -1);
-            btnHome.Name = "btnHome";
-            btnHome.Size = new Size(132, 56);
-            btnHome.TabIndex = 0;
-            btnHome.Text = "My tasks";
-            btnHome.UseVisualStyleBackColor = false;
-            btnHome.Click += btnHome_Click_1;
+            this.btnHome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.btnHome.ForeColor = System.Drawing.Color.White;
+            this.btnHome.Location = new System.Drawing.Point(2, -1);
+            this.btnHome.Name = "btnHome";
+            this.btnHome.Size = new System.Drawing.Size(132, 56);
+            this.btnHome.TabIndex = 0;
+            this.btnHome.Text = "My tasks";
+            this.btnHome.UseVisualStyleBackColor = false;
+            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
             // 
             // btnCheckTasks
             // 
-            btnCheckTasks.BackColor = Color.FromArgb(113, 205, 86);
-            btnCheckTasks.ForeColor = Color.White;
-            btnCheckTasks.Location = new Point(263, -1);
-            btnCheckTasks.Name = "btnCheckTasks";
-            btnCheckTasks.Size = new Size(132, 56);
-            btnCheckTasks.TabIndex = 2;
-            btnCheckTasks.Text = "Check Tasks";
-            btnCheckTasks.UseVisualStyleBackColor = false;
-            btnCheckTasks.Click += btnCheckTasks_Click_1;
+            this.btnCheckTasks.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.btnCheckTasks.ForeColor = System.Drawing.Color.White;
+            this.btnCheckTasks.Location = new System.Drawing.Point(263, -1);
+            this.btnCheckTasks.Name = "btnCheckTasks";
+            this.btnCheckTasks.Size = new System.Drawing.Size(132, 56);
+            this.btnCheckTasks.TabIndex = 2;
+            this.btnCheckTasks.Text = "Check Tasks";
+            this.btnCheckTasks.UseVisualStyleBackColor = false;
+            this.btnCheckTasks.Click += new System.EventHandler(this.btnCheckTasks_Click_1);
             // 
             // plNavBar
             // 
-            plNavBar.BackColor = Color.FromArgb(113, 205, 86);
-            plNavBar.Controls.Add(addTasBtn);
-            plNavBar.Controls.Add(adminBT);
-            plNavBar.Controls.Add(btnCheckTasks);
-            plNavBar.Controls.Add(btnHome);
-            plNavBar.Controls.Add(btnAssignTask);
-            plNavBar.Controls.Add(btnAnimals);
-            plNavBar.Location = new Point(-2, 0);
-            plNavBar.Name = "plNavBar";
-            plNavBar.Size = new Size(803, 56);
-            plNavBar.TabIndex = 0;
+            this.plNavBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.plNavBar.Controls.Add(this.addTasBtn);
+            this.plNavBar.Controls.Add(this.adminBT);
+            this.plNavBar.Controls.Add(this.btnCheckTasks);
+            this.plNavBar.Controls.Add(this.btnHome);
+            this.plNavBar.Controls.Add(this.btnAssignTask);
+            this.plNavBar.Controls.Add(this.btnAnimals);
+            this.plNavBar.Location = new System.Drawing.Point(-2, 0);
+            this.plNavBar.Name = "plNavBar";
+            this.plNavBar.Size = new System.Drawing.Size(803, 56);
+            this.plNavBar.TabIndex = 0;
             // 
             // addTasBtn
             // 
-            addTasBtn.BackColor = Color.FromArgb(113, 205, 86);
-            addTasBtn.ForeColor = Color.White;
-            addTasBtn.Location = new Point(526, -1);
-            addTasBtn.Name = "addTasBtn";
-            addTasBtn.Size = new Size(132, 57);
-            addTasBtn.TabIndex = 6;
-            addTasBtn.Text = "Add task";
-            addTasBtn.UseVisualStyleBackColor = false;
-            addTasBtn.Click += addTasBtn_Click;
+            this.addTasBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.addTasBtn.ForeColor = System.Drawing.Color.White;
+            this.addTasBtn.Location = new System.Drawing.Point(526, -1);
+            this.addTasBtn.Name = "addTasBtn";
+            this.addTasBtn.Size = new System.Drawing.Size(132, 57);
+            this.addTasBtn.TabIndex = 6;
+            this.addTasBtn.Text = "Add task";
+            this.addTasBtn.UseVisualStyleBackColor = false;
+            this.addTasBtn.Click += new System.EventHandler(this.addTasBtn_Click_1);
             // 
             // adminBT
             // 
-            adminBT.BackColor = Color.FromArgb(113, 205, 86);
-            adminBT.ForeColor = Color.White;
-            adminBT.Location = new Point(738, 0);
-            adminBT.Name = "adminBT";
-            adminBT.Size = new Size(65, 56);
-            adminBT.TabIndex = 5;
-            adminBT.Text = "Admin";
-            adminBT.UseVisualStyleBackColor = false;
-            adminBT.Click += adminBT_Click;
+            this.adminBT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.adminBT.ForeColor = System.Drawing.Color.White;
+            this.adminBT.Location = new System.Drawing.Point(738, 0);
+            this.adminBT.Name = "adminBT";
+            this.adminBT.Size = new System.Drawing.Size(65, 56);
+            this.adminBT.TabIndex = 5;
+            this.adminBT.Text = "Admin";
+            this.adminBT.UseVisualStyleBackColor = false;
+            this.adminBT.Click += new System.EventHandler(this.adminBT_Click_1);
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(plNavBar);
-            Controls.Add(usercontrolPanel);
-            Name = "MainForm";
-            Text = "ZooBazar Desktop";
-            Load += MainForm_Load;
-            usercontrolPanel.ResumeLayout(false);
-            panel.ResumeLayout(false);
-            plNavBar.ResumeLayout(false);
-            ResumeLayout(false);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.plNavBar);
+            this.Controls.Add(this.usercontrolPanel);
+            this.Name = "MainForm";
+            this.Text = "ZooBazar Desktop";
+            this.Load += new System.EventHandler(this.MainForm_Load_1);
+            this.usercontrolPanel.ResumeLayout(false);
+            this.panel.ResumeLayout(false);
+            this.plNavBar.ResumeLayout(false);
+            this.ResumeLayout(false);
+
         }
 
         #endregion

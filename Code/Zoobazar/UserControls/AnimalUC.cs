@@ -15,7 +15,7 @@ namespace ZooBazaar.UserControls
     public partial class AnimalUC : UserControl
     {
         AnimalManager animalManager;
-        bool hasAccess;
+        bool hasAccess = true;
 
         public AnimalUC()
         {
@@ -26,6 +26,12 @@ namespace ZooBazaar.UserControls
             deleteAnimalBT.FlatAppearance.BorderColor = Color.FromArgb(240, 92, 108);
             addAnimalBT.FlatStyle = FlatStyle.Flat;
             btnRefresh.FlatStyle = FlatStyle.Flat;
+
+            if(hasAccess == false)
+            {
+                addAnimalBT.Hide();
+                deleteAnimalBT.Hide();
+            }
         }
 
 
@@ -95,7 +101,6 @@ namespace ZooBazaar.UserControls
 			animalManager.SetSelectedAnimal(lbAnimals.Text);
 			AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
             animalInfo.Show();
-
         }
 
         private void AnimalUC_Load(object sender, EventArgs e)

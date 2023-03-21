@@ -78,8 +78,6 @@ namespace ZooBazaar
 
 		private void btnSubmit_Click(object sender, EventArgs e)
 		{
-
-
 			foreach (Animal animal in animals)
 			{
 				if (animal.name == (string)cbxAnimal.SelectedItem)
@@ -97,10 +95,7 @@ namespace ZooBazaar
                 jobManager.EditJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "ASSIGNED", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
 				MessageBox.Show("Successfully assigned task!");
 				tbxNotes.Text = "";
-
-            }
-			
-			
+            }					
         }
 
 		private void pictureBox1_Click(object sender, EventArgs e)
