@@ -68,7 +68,7 @@ namespace ZooBazaar.UserControls
             {
                 mng.AddEmployee(emailTB.Text, passwordTB.Text, (string)positionCB.SelectedItem, nameTB.Text);
                 MessageBox.Show("Successfully added new employee!");
-                email1TB.Clear();
+                emailTB.Clear();
                 passwordTB.Clear();
                 nameTB.Clear();
                 positionCB.SelectedIndex = 0;
