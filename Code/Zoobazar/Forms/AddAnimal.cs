@@ -26,18 +26,15 @@ namespace ZooBazaar.Forms
 
         private void submit1BT_Click(object sender, EventArgs e)
         {
-            if (default1RB.Checked)
-            {
-                type = "Default";
-            }
-            else if (special1RB.Checked)
+            if (special1RB.Checked)
             {
                 type = "Special";
             }
             else
             {
-                type= "Default";
+                type = "Default";
             }
+
             animalManager.AddAnimal(tbName.Text, int.Parse(tbAge.Text), tbTag.Text, tbSpecies.Text, cbDomain.Text, tbDiet.Text, type);
             this.Close();
         }

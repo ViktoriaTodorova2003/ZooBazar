@@ -9,17 +9,19 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms;
 using ZooBazaar.Model__Business_layer_.Jobs;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ZooBazaar
 {
     public partial class CheckTasks : UserControl
     {
         JobManager jobManager = new JobManager();
+        List<Job> jobs;
 
         public CheckTasks()
         {
             InitializeComponent();
-            List<Job> jobs = jobManager.GetJobs();
+            jobs = jobManager.GetJobs();
             foreach (Job job in jobs)
             {
                 lbTasks.Items.Add($"{job.Name} | Status: {job.Status}");
@@ -64,6 +66,28 @@ namespace ZooBazaar
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+            // Filter tasks results
+            if (comboBox1.SelectedIndex > -1)
+            {
+                foreach (Job job in jobManager.GetJobs())
+                {
+                    if (job.Status == comboBox1.SelectedItem.ToString())
+                    {
+                        lbTasks.Items.Clear();
+                        lbTasks.Items.Add($"{job.Name} | Status: {job.Status}");
+                    }
+                }
+            }
+        }
+
+        private void comboBox1_Click(object sender, EventArgs e)
         {
 
         }

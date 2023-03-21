@@ -77,5 +77,17 @@ namespace ZooBazaar.UserControls
         {
 
         }
+
+        private void MyTasksUC_Load(object sender, EventArgs e)
+        {
+            myTasksLB.Items.Clear();
+            foreach (Job job in jobManager.GetJobs())
+            {
+                if (job.Assignee.Id == employee.Id && job.Status != "Completed")
+                {
+                    myTasksLB.Items.Add(job);
+                }
+            }
+        }
     }
 }

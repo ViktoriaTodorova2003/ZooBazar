@@ -123,6 +123,7 @@
             this.Controls.Add(this.pictureBox1);
             this.Name = "MyTasksUC";
             this.Size = new System.Drawing.Size(803, 401);
+            this.Load += new System.EventHandler(this.MyTasksUC_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

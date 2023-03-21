@@ -88,13 +88,9 @@
             // 
             // textBox1
             // 
-<<<<<<< HEAD
-            this.textBox1.Location = new System.Drawing.Point(213, 299);
-=======
             this.textBox1.Enabled = false;
-            this.textBox1.Location = new System.Drawing.Point(186, 224);
+            this.textBox1.Location = new System.Drawing.Point(184, 277);
             this.textBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
->>>>>>> baef4b53e12a743917d701a7d2adf9c40bd964df
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(151, 27);
             this.textBox1.TabIndex = 24;
@@ -111,7 +107,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(86, 224);
+            this.label3.Location = new System.Drawing.Point(57, 193);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(78, 20);
             this.label3.TabIndex = 22;
@@ -205,6 +201,8 @@
             // panel1
             // 
             this.panel1.Controls.Add(this.cbxAnimal);
+            this.panel1.Controls.Add(this.textBox1);
+            this.panel1.Controls.Add(this.label3);
             this.panel1.Location = new System.Drawing.Point(29, 27);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(741, 347);
@@ -222,16 +220,10 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-<<<<<<< HEAD
-            this.panel2.Location = new System.Drawing.Point(23, 23);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(752, 355);
-=======
             this.panel2.Location = new System.Drawing.Point(20, 17);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(658, 266);
->>>>>>> baef4b53e12a743917d701a7d2adf9c40bd964df
             this.panel2.TabIndex = 35;
             // 
             // AssignTask
@@ -242,9 +234,7 @@
             this.Controls.Add(this.tbxNotes);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
-            this.Controls.Add(this.textBox1);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.label3);
             this.Controls.Add(this.cbEmployee);
             this.Controls.Add(this.radioButton3);
             this.Controls.Add(this.radioButton2);
@@ -260,6 +250,7 @@
             this.Load += new System.EventHandler(this.AssignTask_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 

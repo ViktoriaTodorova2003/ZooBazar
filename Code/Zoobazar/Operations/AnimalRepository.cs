@@ -47,7 +47,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-				string sql = "INSERT INTO Animal(Tag, Species, Age, Name, Domain, Diet) VALUES(@Tag, @Species, @Age, @Name, @Domain, @Diet)";
+				string sql = "INSERT INTO Animal(Tag, Species, Age, Name, Domain, Diet, DietType) VALUES(@Tag, @Species, @Age, @Name, @Domain, @Diet, @DietType)";
 				SqlCommand cmd = new SqlCommand(sql, conn);
 				cmd.Parameters.AddWithValue("Tag", animal.GetTag());
 				cmd.Parameters.AddWithValue("Species", animal.GetSpecies());
@@ -55,6 +55,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
 				cmd.Parameters.AddWithValue("Name", animal.GetName());
 				cmd.Parameters.AddWithValue("Domain", animal.GetDomain());
 				cmd.Parameters.AddWithValue("Diet", animal.GetDiet());
+                cmd.Parameters.AddWithValue("DietType", animal.GetDietType());
 				conn.Open();
 				cmd.ExecuteNonQuery();
 			}

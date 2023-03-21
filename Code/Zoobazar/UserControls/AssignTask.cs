@@ -57,7 +57,7 @@ namespace ZooBazaar
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
-<<<<<<< HEAD
+
 			
 			foreach(Animal animal in animals)
 			{
@@ -67,9 +67,9 @@ namespace ZooBazaar
 				}
 			}
 			jobManager.AddJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "ASSIGNED"); //change to correct inputs
-=======
+
 			jobManager.AddJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem,(Animal)cbxAnimal.SelectedItem, cbTasks.Text, tbxNotes.Text, "UNASSIGNED");
->>>>>>> baef4b53e12a743917d701a7d2adf9c40bd964df
+
         }
 
 		private void pictureBox1_Click(object sender, EventArgs e)

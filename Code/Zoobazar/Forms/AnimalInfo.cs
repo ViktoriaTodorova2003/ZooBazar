@@ -34,11 +34,14 @@ namespace ZooBazaar.Forms
 
             logTB.Text = animalLog;
             logPanel.Controls.Add(logTB);
+            panel7.Controls.Add(logTB);
         }
 
         private void AnimalInfo_Load(object sender, EventArgs e)
         {
             editAnimalPanel.Hide();
+            panel.Show();
+            panel.BringToFront();
 
             List<Animal> animalList = animalManager.GetAllAnimals();
             int totalItems = animalList.Count;
@@ -59,6 +62,7 @@ namespace ZooBazaar.Forms
         private void editAnimalBT_Click(object sender, EventArgs e)
         {
             editAnimalPanel.Show();
+            editAnimalPanel.BringToFront();
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -80,6 +84,21 @@ namespace ZooBazaar.Forms
         {
             animalManager.AddLog(animalManager.GetSelectedAnimal(), textBox1.Text, LoginManager.loggedInEmployee);
             this.Close();
+        }
+
+        private void logTB_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+
+        }
+
+        private void AnimalInfo_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
