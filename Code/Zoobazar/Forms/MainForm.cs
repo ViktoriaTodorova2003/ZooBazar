@@ -146,5 +146,10 @@ namespace ZooBazaar.Forms__Presentation_layer_
             adminSettings1.Show();
             adminSettings1.BringToFront();
         }
+
+        private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Environment.Exit(Environment.ExitCode);
+        }
     }
 }
