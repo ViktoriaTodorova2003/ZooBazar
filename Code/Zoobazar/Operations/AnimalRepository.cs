@@ -73,7 +73,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
 			}
 		}
 
-		public List<AnimalLog> GetAnimalLogs()
+		public List<AnimalLog> GetAnimalLogs(string animalId)
 		{
             EmployeeManager employeeManager = new EmployeeManager();
             List<Employee> employees = employeeManager.GetEmployees();
@@ -82,7 +82,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             List<AnimalLog> logs = new List<AnimalLog>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "SELECT * FROM Logs";
+                string sql = $"SELECT * FROM Logs WHERE AnimalId = '{animalId}'";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 conn.Open();
                 SqlDataReader dr = cmd.ExecuteReader();
@@ -97,18 +97,18 @@ namespace ZooBazaar.Operations__Persistance_layer_
                         }
                     }
 
-					Animal animalId = null;
+					Animal selectedAnimal = null;
                     foreach (Animal animal in animals)
                     {
                         if (animal.tag == dr.GetString("AnimalId"))
                         {
-                            animalId = animal;
+                            selectedAnimal = animal;
                         }
                     }
 
                     AnimalLog log = new AnimalLog(
                         dr.GetInt32("Id"),
-                        animalId,
+                        selectedAnimal,
                         dr.GetString("Notes"),
                         dr.GetDateTime("LastUpdated"),
                         edittedBy);

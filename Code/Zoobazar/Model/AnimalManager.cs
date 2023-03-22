@@ -91,9 +91,9 @@ namespace ZooBazaar.Model__Business_layer_.Animals
             return selectedAnimal;
         }
 
-        public List<AnimalLog> GetLogs()
+        public List<AnimalLog> GetLogs(Animal animal)
         {
-            return animalRepository.GetAnimalLogs();
+            return animalRepository.GetAnimalLogs(animal.GetTag());
         }
 
         public void AddLog(Animal animal, string notes, Employee author)

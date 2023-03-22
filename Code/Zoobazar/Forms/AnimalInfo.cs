@@ -29,9 +29,9 @@ namespace ZooBazaar.Forms
             */
 
             string animalLog = "";
-            foreach (AnimalLog log in animalManager.GetLogs())
+            foreach (AnimalLog log in animalManager.GetLogs(animalManager.GetSelectedAnimal()))
             {
-                animalLog += $"{log.notes}\n-----------------------------------------\n";
+                animalLog += $"{log.notes}\n-----------------------------------\n";
             }
 
             logTB.Text = animalLog;
@@ -48,7 +48,7 @@ namespace ZooBazaar.Forms
 
         private void editAnimalBT_Click(object sender, EventArgs e)
         {
-            
+
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
