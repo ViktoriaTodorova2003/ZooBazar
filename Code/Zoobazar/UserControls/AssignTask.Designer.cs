@@ -120,7 +120,6 @@
             this.cbEmployee.Size = new System.Drawing.Size(151, 28);
             this.cbEmployee.TabIndex = 21;
             this.cbEmployee.Text = "Pick an Employee";
-            this.cbEmployee.SelectedIndexChanged += new System.EventHandler(this.cbEmployee_SelectedIndexChanged);
             // 
             // radioButton3
             // 
@@ -184,7 +183,6 @@
             this.cbTasks.Size = new System.Drawing.Size(151, 28);
             this.cbTasks.TabIndex = 15;
             this.cbTasks.Text = "Pick a Task";
-            this.cbTasks.SelectedIndexChanged += new System.EventHandler(this.cbTasks_SelectedIndexChanged);
             // 
             // pictureBox1
             // 
@@ -195,7 +193,6 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 30;
             this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // panel1
             // 

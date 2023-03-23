@@ -27,13 +27,6 @@ namespace ZooBazaar
 
 		}
 
-
-		private void cbTasks_SelectedIndexChanged(object sender, EventArgs e)
-		{
-
-		}
-
-
 		private void radioButton1_CheckedChanged(object sender, EventArgs e)
 		{
             cbEmployee.Items.Clear();
@@ -70,11 +63,6 @@ namespace ZooBazaar
             }
         }
 
-		private void cbEmployee_SelectedIndexChanged(object sender, EventArgs e)
-		{
-
-		}
-
 
 		private void btnSubmit_Click(object sender, EventArgs e)
 		{
@@ -98,14 +86,9 @@ namespace ZooBazaar
             }					
         }
 
-		private void pictureBox1_Click(object sender, EventArgs e)
-		{
-
-		}
-
 		private void AssignTask_Load(object sender, EventArgs e)
 		{
-            List<Job> jobs = jobManager.GetJobs();
+            List<Job> jobs = jobManager.GetUnclaimedJobs();
             List<Employee> employees = employeeManager.GetEmployees();
             animals = animalManager.GetAllAnimals();
             foreach (Job j in jobs)

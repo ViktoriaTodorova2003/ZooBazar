@@ -33,7 +33,12 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
 
         public List<Job> GetJobs()
         {
-            return jobRepository.GetJobs();
+            return jobRepository.GetAllJobs();
+        }
+
+        public List<Job> GetUnclaimedJobs()
+        {
+            return jobRepository.GetUnclaimedJobs();
         }
         
         public void UpdateStatus(Job job)

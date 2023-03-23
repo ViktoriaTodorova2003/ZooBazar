@@ -12,7 +12,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
     {
         private int effectedRows;
 
-        public List<Job> GetJobs()
+        public List<Job> GetAllJobs()
         {
             EmployeeManager employeeManager = new EmployeeManager();
             List<Employee> employees = employeeManager.GetEmployees();
@@ -21,7 +21,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             List<Job> jobs = new List<Job>();
             using(SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "SELECT * FROM Tasks";
+                string sql = "SELECT * FROM Tasks WHERE Assignee IS NOT NULL AND Animal IS NOT NULL";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 conn.Open();
 
@@ -53,6 +53,42 @@ namespace ZooBazaar.Operations__Persistance_layer_
                             job.Animal = animal;
                         }
                     }
+
+                    jobs.Add(job);
+                }
+            }
+            return jobs;
+        }
+
+        public List<Job> GetUnclaimedJobs()
+        {
+            AnimalManager animalManager = new AnimalManager();
+            List<Animal> animals = animalManager.GetAllAnimals();
+            List<Job> jobs = new List<Job>();
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "SELECT * FROM Tasks WHERE Status = 'UNASSIGNED'";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                conn.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Job job = new Job();
+                    job.Id = dr.GetInt32("Id");
+                    job.StartDate = dr.GetDateTime("StartDate");
+                    job.EndDate = dr.GetDateTime("EndDate");
+                    job.Name = dr.GetString("Name");
+                    job.Description = dr.GetString("Description");
+                    job.Status = dr.GetString("Status");
+
+                    //foreach (Animal animal in animals)
+                    //{
+                    //    if (animal.tag == dr.GetString("Animal"))
+                    //    {
+                    //        job.Animal = animal;
+                    //    }
+                    //}
 
                     jobs.Add(job);
                 }
