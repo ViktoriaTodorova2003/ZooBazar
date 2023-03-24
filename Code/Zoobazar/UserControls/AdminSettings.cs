@@ -147,7 +147,16 @@ namespace ZooBazaar.UserControls
                 {
                     MessageBox.Show("Successfully updated employee data.");
                 }
+                employeeLB.Items.Clear();
                 employeesList = mng.GetEmployees();
+                foreach (Employee emp in employeesList)
+                {
+                    if (!employeeLB.Items.Contains(emp.Name))
+                    {
+                        employeeLB.Items.Add(emp.Name);
+                    }
+                }
+
                 selectedEmployeeName = (string)employeeLB.SelectedItem;
                 foreach (Employee emp in employeesList)
                 {

@@ -162,6 +162,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 string sql = "UPDATE Tasks SET Status=@Status WHERE Id=@ID";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("ID", job.Id);
+                cmd.Parameters.AddWithValue("Status", job.Status);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
