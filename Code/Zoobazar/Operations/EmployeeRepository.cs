@@ -25,32 +25,34 @@ namespace ZooBazaar.Operations__Persistance_layer_
                         dr.GetString("Email"),
                         dr.GetString("Name"),
                         dr.GetString("Password"),
-                        dr.GetString("Position"));
+                        dr.GetString("Position"),
+                        dr.GetString("PhoneNumber"));
                     employees.Add(employee);
                 }
             }
             return employees;
         }
 
-        public void AddEmployee(string email, string password, string position, string name)
+        public void AddEmployee(string email, string password, string position, string name, string phoneNumber)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "INSERT INTO Employee(Email, Password, Position, Name) VALUES(@Email, @Password, @Position, @Name)";
+                string sql = "INSERT INTO Employee(Email, Password, Position, Name, PhoneNumber) VALUES(@Email, @Password, @Position, @Name, @Phone)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("Email", email);
                 cmd.Parameters.AddWithValue("Password", password);
                 cmd.Parameters.AddWithValue("Position", position);
                 cmd.Parameters.AddWithValue("Name", name);
+                cmd.Parameters.AddWithValue("Phone", phoneNumber);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
         }
-        public int EditEmployee(int id, string newEmail, string newPassword, string newPosition, string newName)
+        public int EditEmployee(int id, string newEmail, string newPassword, string newPosition, string newName, string newPhone)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Employee SET Email=@Email, Password=@Password, Position=@Position, Name=@Name WHERE Id=@Id";
+                string sql = "UPDATE Employee SET Email=@Email, Password=@Password, Position=@Position, Name=@Name, PhoneNumber=@Phone WHERE Id=@Id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("Id", id);
@@ -58,6 +60,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.Parameters.AddWithValue("Password", newPassword);
                 cmd.Parameters.AddWithValue("Position", newPosition);
                 cmd.Parameters.AddWithValue("Name", newName);
+                cmd.Parameters.AddWithValue("Phone", newPhone);
                 conn.Open();
                 int result = cmd.ExecuteNonQuery();
                 return result;

@@ -30,6 +30,9 @@
         {
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.phoneLB = new System.Windows.Forms.Label();
+            this.submitBT = new System.Windows.Forms.Button();
             this.passwordTB = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.nameLB = new System.Windows.Forms.Label();
@@ -43,7 +46,6 @@
             this.label12 = new System.Windows.Forms.Label();
             this.passwordLB = new System.Windows.Forms.Label();
             this.emailLB = new System.Windows.Forms.Label();
-            this.submitBT = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -61,6 +63,8 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.panel1.Controls.Add(this.label3);
+            this.panel1.Controls.Add(this.phoneLB);
             this.panel1.Controls.Add(this.submitBT);
             this.panel1.Controls.Add(this.passwordTB);
             this.panel1.Controls.Add(this.label2);
@@ -81,9 +85,39 @@
             this.panel1.TabIndex = 29;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label3.Location = new System.Drawing.Point(39, 128);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(57, 20);
+            this.label3.TabIndex = 15;
+            this.label3.Text = "Phone:";
+            // 
+            // phoneLB
+            // 
+            this.phoneLB.AutoSize = true;
+            this.phoneLB.Location = new System.Drawing.Point(154, 130);
+            this.phoneLB.Name = "phoneLB";
+            this.phoneLB.Size = new System.Drawing.Size(67, 20);
+            this.phoneLB.TabIndex = 14;
+            this.phoneLB.Text = "phoneLB";
+            this.phoneLB.Click += new System.EventHandler(this.phoneLB_Click);
+            // 
+            // submitBT
+            // 
+            this.submitBT.Location = new System.Drawing.Point(314, 201);
+            this.submitBT.Name = "submitBT";
+            this.submitBT.Size = new System.Drawing.Size(149, 29);
+            this.submitBT.TabIndex = 13;
+            this.submitBT.Text = "Submit";
+            this.submitBT.UseVisualStyleBackColor = true;
+            this.submitBT.Click += new System.EventHandler(this.submitBT_Click);
+            // 
             // passwordTB
             // 
-            this.passwordTB.Location = new System.Drawing.Point(154, 126);
+            this.passwordTB.Location = new System.Drawing.Point(154, 154);
             this.passwordTB.Name = "passwordTB";
             this.passwordTB.Size = new System.Drawing.Size(241, 27);
             this.passwordTB.TabIndex = 12;
@@ -140,7 +174,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label8.Location = new System.Drawing.Point(39, 129);
+            this.label8.Location = new System.Drawing.Point(39, 157);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(80, 20);
             this.label8.TabIndex = 4;
@@ -149,7 +183,7 @@
             // positionLB
             // 
             this.positionLB.AutoSize = true;
-            this.positionLB.Location = new System.Drawing.Point(154, 157);
+            this.positionLB.Location = new System.Drawing.Point(154, 185);
             this.positionLB.Name = "positionLB";
             this.positionLB.Size = new System.Drawing.Size(50, 20);
             this.positionLB.TabIndex = 7;
@@ -168,7 +202,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label11.Location = new System.Drawing.Point(39, 157);
+            this.label11.Location = new System.Drawing.Point(39, 185);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(70, 20);
             this.label11.TabIndex = 6;
@@ -187,7 +221,7 @@
             // passwordLB
             // 
             this.passwordLB.AutoSize = true;
-            this.passwordLB.Location = new System.Drawing.Point(154, 129);
+            this.passwordLB.Location = new System.Drawing.Point(154, 157);
             this.passwordLB.Name = "passwordLB";
             this.passwordLB.Size = new System.Drawing.Size(69, 20);
             this.passwordLB.TabIndex = 5;
@@ -201,16 +235,6 @@
             this.emailLB.Size = new System.Drawing.Size(50, 20);
             this.emailLB.TabIndex = 3;
             this.emailLB.Text = "label4";
-            // 
-            // submitBT
-            // 
-            this.submitBT.Location = new System.Drawing.Point(314, 201);
-            this.submitBT.Name = "submitBT";
-            this.submitBT.Size = new System.Drawing.Size(149, 29);
-            this.submitBT.TabIndex = 13;
-            this.submitBT.Text = "Submit";
-            this.submitBT.UseVisualStyleBackColor = true;
-            this.submitBT.Click += new System.EventHandler(this.submitBT_Click);
             // 
             // Account
             // 
@@ -247,5 +271,7 @@
         private Label nameLB;
         private TextBox passwordTB;
         private Button submitBT;
+        private Label label3;
+        private Label phoneLB;
     }
 }

@@ -66,7 +66,7 @@ namespace ZooBazaar.UserControls
             }
             else
             {
-                mng.AddEmployee(emailTB.Text, passwordTB.Text, (string)positionCB.SelectedItem, nameTB.Text);
+                mng.AddEmployee(emailTB.Text, passwordTB.Text, (string)positionCB.SelectedItem, nameTB.Text, PhoneNumberTB.Text);
                 MessageBox.Show("Successfully added new employee!");
                 emailTB.Clear();
                 passwordTB.Clear();
@@ -136,13 +136,13 @@ namespace ZooBazaar.UserControls
         private void submit1BT_Click(object sender, EventArgs e)
         {
             EmployeeManager mng = new EmployeeManager();
-            if (email1TB.Text == "" || password1TB.Text == "" || positions1CB.SelectedItem == null || name1TB.Text == "")
+            if (email1TB.Text == "" || password1TB.Text == "" || positions1CB.SelectedItem == null || name1TB.Text == "" || PhoneNumber1TB.Text == "")
             {
                 MessageBox.Show("Not all mandatory fields are filled in.");
             }
             else
             {
-                bool result = mng.EditEmployee(selectedEmp.Id, email1TB.Text, password1TB.Text, (string)positions1CB.SelectedItem, name1TB.Text);
+                bool result = mng.EditEmployee(selectedEmp.Id, email1TB.Text, password1TB.Text, (string)positions1CB.SelectedItem, name1TB.Text, PhoneNumber1TB.Text);
                 if (result)
                 {
                     MessageBox.Show("Successfully updated employee data.");
@@ -168,6 +168,7 @@ namespace ZooBazaar.UserControls
                         email1LB.Text = emp.Email;
                         email1TB.Text = emp.Email;
                         password1LB.Text = "************";
+                        PhoneNumber1TB.Text = emp.PhoneNumber;
                         position1LB.Text = emp.Position;
                         positions1CB.Text = emp.Position;
                     }

@@ -22,6 +22,7 @@ namespace ZooBazaar.Forms
             nameLB.Text = employee.Name;
             emailLB.Text = employee.Email;
             positionLB.Text = employee.Position;
+            phoneLB.Text = employee.PhoneNumber;
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -50,7 +51,7 @@ namespace ZooBazaar.Forms
             }
             else
             {
-                bool result = mng.EditEmployee(Convert.ToInt32(idLB.Text), emailLB.Text, passwordTB.Text, positionLB.Text, nameLB.Text);
+                bool result = mng.EditEmployee(Convert.ToInt32(idLB.Text), emailLB.Text, passwordTB.Text, positionLB.Text, nameLB.Text, phoneLB.Text);
                 if (result)
                 {
                     MessageBox.Show("Successfully updated password.");
@@ -58,6 +59,11 @@ namespace ZooBazaar.Forms
                 submitBT.Hide();
                 passwordTB.Hide();
             }
+        }
+
+        private void phoneLB_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

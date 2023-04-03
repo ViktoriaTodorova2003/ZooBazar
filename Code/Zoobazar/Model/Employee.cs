@@ -13,14 +13,15 @@ namespace ZooBazaar.Model__Business_layer_.Users
         public string Name { get; private set; }
         public string password { get; private set; }
         public string Position { get; private set; }
-
-        public Employee(int id, string email,string name, string password, string position) 
+        public string PhoneNumber { get; private set; }
+        public Employee(int id, string email,string name, string password, string position, string phoneNumber) 
         { 
             this.Id = id;
             this.Email = email;
             this.Name = name;
             this.password = password;
             this.Position = position;
+            this.PhoneNumber = phoneNumber;
         }
 
         public void ChangeEmail(string newEmail) 

@@ -12,14 +12,14 @@ namespace ZooBazaar.Model__Business_layer_.Users
         EmployeeRepository employeeRepository = new EmployeeRepository();
         LoginManager loginManager = new LoginManager();
 
-        public void AddEmployee(string email, string password, string position, string name)
+        public void AddEmployee(string email, string password, string position, string name, string phoneNumber)
         {
-            employeeRepository.AddEmployee(email, loginManager.HashPassword(password), position, name);
+            employeeRepository.AddEmployee(email, loginManager.HashPassword(password), position, name, phoneNumber);
         }
 
-        public bool EditEmployee(int id, string email, string password, string position, string name)
+        public bool EditEmployee(int id, string email, string password, string position, string name, string phoneNumber)
         {
-            int result = employeeRepository.EditEmployee(id, email, loginManager.HashPassword(password), position, name);
+            int result = employeeRepository.EditEmployee(id, email, loginManager.HashPassword(password), position, name, phoneNumber);
             if(result == 0)
             {
                 return false;
