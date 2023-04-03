@@ -30,6 +30,8 @@
         {
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.addEmployeePN = new System.Windows.Forms.Panel();
+            this.PhoneNumberTB = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
             this.nameTB = new System.Windows.Forms.TextBox();
             this.nameLB = new System.Windows.Forms.Label();
             this.submitBT = new System.Windows.Forms.Button();
@@ -40,8 +42,11 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.phoneLabel = new System.Windows.Forms.Label();
             this.p2 = new System.Windows.Forms.Panel();
             this.editEmployeePN = new System.Windows.Forms.Panel();
+            this.PhoneNumber1TB = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
             this.submit1BT = new System.Windows.Forms.Button();
             this.name1TB = new System.Windows.Forms.TextBox();
             this.positions1CB = new System.Windows.Forms.ComboBox();
@@ -60,15 +65,11 @@
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
+            this.phoneLB = new System.Windows.Forms.Label();
             this.addBT = new System.Windows.Forms.Button();
             this.editBT = new System.Windows.Forms.Button();
             this.employeeLB = new System.Windows.Forms.ListBox();
             this.p3 = new System.Windows.Forms.Panel();
-            this.PhoneNumber1TB = new System.Windows.Forms.TextBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.PhoneNumberTB = new System.Windows.Forms.TextBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.phoneLB = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.addEmployeePN.SuspendLayout();
             this.p2.SuspendLayout();
@@ -106,6 +107,23 @@
             this.addEmployeePN.Size = new System.Drawing.Size(352, 341);
             this.addEmployeePN.TabIndex = 32;
             this.addEmployeePN.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // PhoneNumberTB
+            // 
+            this.PhoneNumberTB.Location = new System.Drawing.Point(94, 176);
+            this.PhoneNumberTB.Name = "PhoneNumberTB";
+            this.PhoneNumberTB.Size = new System.Drawing.Size(235, 27);
+            this.PhoneNumberTB.TabIndex = 21;
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label12.Location = new System.Drawing.Point(31, 180);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(57, 20);
+            this.label12.TabIndex = 20;
+            this.label12.Text = "Phone:";
             // 
             // nameTB
             // 
@@ -202,6 +220,14 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Email:";
             // 
+            // phoneLabel
+            // 
+            this.phoneLabel.AutoSize = true;
+            this.phoneLabel.Location = new System.Drawing.Point(93, 205);
+            this.phoneLabel.Name = "phoneLabel";
+            this.phoneLabel.Size = new System.Drawing.Size(0, 20);
+            this.phoneLabel.TabIndex = 21;
+            // 
             // p2
             // 
             this.p2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
@@ -215,6 +241,7 @@
             // 
             this.editEmployeePN.BackColor = System.Drawing.SystemColors.Control;
             this.editEmployeePN.Controls.Add(this.PhoneNumber1TB);
+            this.editEmployeePN.Controls.Add(this.phoneLabel);
             this.editEmployeePN.Controls.Add(this.label11);
             this.editEmployeePN.Controls.Add(this.submit1BT);
             this.editEmployeePN.Controls.Add(this.name1TB);
@@ -235,11 +262,28 @@
             this.editEmployeePN.Controls.Add(this.label8);
             this.editEmployeePN.Controls.Add(this.label9);
             this.editEmployeePN.Controls.Add(this.phoneLB);
-            this.editEmployeePN.Location = new System.Drawing.Point(392, 37);
+            this.editEmployeePN.Location = new System.Drawing.Point(394, 37);
             this.editEmployeePN.Name = "editEmployeePN";
             this.editEmployeePN.Size = new System.Drawing.Size(352, 341);
             this.editEmployeePN.TabIndex = 33;
             this.editEmployeePN.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint_1);
+            // 
+            // PhoneNumber1TB
+            // 
+            this.PhoneNumber1TB.Location = new System.Drawing.Point(94, 201);
+            this.PhoneNumber1TB.Name = "PhoneNumber1TB";
+            this.PhoneNumber1TB.Size = new System.Drawing.Size(235, 27);
+            this.PhoneNumber1TB.TabIndex = 19;
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label11.Location = new System.Drawing.Point(31, 205);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(57, 20);
+            this.label11.TabIndex = 18;
+            this.label11.Text = "Phone:";
             // 
             // submit1BT
             // 
@@ -267,7 +311,7 @@
             "Dietitian",
             "Secondary caregiver",
             "Administration"});
-            this.positions1CB.Location = new System.Drawing.Point(95, 236);
+            this.positions1CB.Location = new System.Drawing.Point(93, 234);
             this.positions1CB.Name = "positions1CB";
             this.positions1CB.Size = new System.Drawing.Size(235, 28);
             this.positions1CB.TabIndex = 5;
@@ -278,6 +322,7 @@
             this.password1TB.Name = "password1TB";
             this.password1TB.Size = new System.Drawing.Size(235, 27);
             this.password1TB.TabIndex = 4;
+            this.password1TB.TextChanged += new System.EventHandler(this.password1TB_TextChanged);
             // 
             // email1TB
             // 
@@ -302,9 +347,8 @@
             this.position1LB.AutoSize = true;
             this.position1LB.Location = new System.Drawing.Point(94, 239);
             this.position1LB.Name = "position1LB";
-            this.position1LB.Size = new System.Drawing.Size(33, 20);
+            this.position1LB.Size = new System.Drawing.Size(0, 20);
             this.position1LB.TabIndex = 15;
-            this.position1LB.Text = "test";
             // 
             // password1LB
             // 
@@ -408,6 +452,14 @@
             this.label9.TabIndex = 0;
             this.label9.Text = "Email:";
             // 
+            // phoneLB
+            // 
+            this.phoneLB.AutoSize = true;
+            this.phoneLB.Location = new System.Drawing.Point(93, 206);
+            this.phoneLB.Name = "phoneLB";
+            this.phoneLB.Size = new System.Drawing.Size(0, 20);
+            this.phoneLB.TabIndex = 20;
+            // 
             // addBT
             // 
             this.addBT.Location = new System.Drawing.Point(71, 67);
@@ -445,49 +497,6 @@
             this.p3.Name = "p3";
             this.p3.Size = new System.Drawing.Size(217, 116);
             this.p3.TabIndex = 33;
-            // 
-            // PhoneNumber1TB
-            // 
-            this.PhoneNumber1TB.Location = new System.Drawing.Point(95, 201);
-            this.PhoneNumber1TB.Name = "PhoneNumber1TB";
-            this.PhoneNumber1TB.Size = new System.Drawing.Size(235, 27);
-            this.PhoneNumber1TB.TabIndex = 19;
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label11.Location = new System.Drawing.Point(31, 205);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(57, 20);
-            this.label11.TabIndex = 18;
-            this.label11.Text = "Phone:";
-            // 
-            // PhoneNumberTB
-            // 
-            this.PhoneNumberTB.Location = new System.Drawing.Point(94, 176);
-            this.PhoneNumberTB.Name = "PhoneNumberTB";
-            this.PhoneNumberTB.Size = new System.Drawing.Size(235, 27);
-            this.PhoneNumberTB.TabIndex = 21;
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label12.Location = new System.Drawing.Point(31, 180);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(57, 20);
-            this.label12.TabIndex = 20;
-            this.label12.Text = "Phone:";
-            // 
-            // phoneLB
-            // 
-            this.phoneLB.AutoSize = true;
-            this.phoneLB.Location = new System.Drawing.Point(93, 206);
-            this.phoneLB.Name = "phoneLB";
-            this.phoneLB.Size = new System.Drawing.Size(51, 20);
-            this.phoneLB.TabIndex = 20;
-            this.phoneLB.Text = "phone";
             // 
             // AdminSettings
             // 
@@ -555,5 +564,6 @@
         private TextBox PhoneNumberTB;
         private Label label12;
         private Label phoneLB;
+        private Label phoneLabel;
     }
 }

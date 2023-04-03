@@ -71,7 +71,8 @@ namespace ZooBazaar.UserControls
                 emailTB.Clear();
                 passwordTB.Clear();
                 nameTB.Clear();
-                positionCB.SelectedIndex = 0;
+                PhoneNumberTB.Clear();
+                positionCB.SelectedIndex = -1;
             }          
         }
 
@@ -86,7 +87,7 @@ namespace ZooBazaar.UserControls
                     employeeLB.Items.Add(emp.Name);
                 }             
             }
-
+            PhoneNumber1TB.Hide();
             addEmployeePN.Hide();
             editEmployeePN.Show();
             p3.Show();
@@ -96,6 +97,7 @@ namespace ZooBazaar.UserControls
 
         private void employeeLB_DoubleClick(object sender, EventArgs e)
         {
+            PhoneNumber1TB.Hide();
             p2.Show();
             editEmployeePN.Show();
             selectedEmployeeName = (string)employeeLB.SelectedItem;
@@ -112,7 +114,8 @@ namespace ZooBazaar.UserControls
                     password1LB.Text = "************";
                     position1LB.Text = emp.Position;
                     positions1CB.Text = emp.Position;
-                   
+                    phoneLabel.Text = emp.PhoneNumber;
+                    PhoneNumber1TB.Text = emp.PhoneNumber;
                 }
             }
         }
@@ -131,6 +134,7 @@ namespace ZooBazaar.UserControls
             button1.Hide();
             deleteBT.Hide();
             submit1BT.Show();
+            PhoneNumber1TB.Show();
         }
 
         private void submit1BT_Click(object sender, EventArgs e)
@@ -181,6 +185,7 @@ namespace ZooBazaar.UserControls
                 email1TB.Hide();
                 password1TB.Hide();
                 positions1CB.Hide();
+                PhoneNumberTB.Hide();
                 password1TB.Clear();
             }
         }
@@ -193,6 +198,21 @@ namespace ZooBazaar.UserControls
             {
                 mng.DeleteEmployee(selectedEmp);
             }
+        }
+
+        private void employeeLB_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void position1LB_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void password1TB_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
