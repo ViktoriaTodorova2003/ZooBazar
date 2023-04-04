@@ -1,4 +1,5 @@
-﻿using ZooBazaar.Forms;
+﻿using System.Diagnostics;
+using ZooBazaar.Forms;
 using ZooBazaar.Forms__Presentation_layer_;
 using ZooBazaar.Model__Business_layer_.Jobs;
 using ZooBazaar.Model__Business_layer_.Users;
@@ -10,37 +11,23 @@ namespace ZooBazaar.UserControls
         MainForm main;
         Employee employee;
         JobManager jobManager = new JobManager();
+        List<Job> myJobs = new List<Job>();
 
-           
-        public MyTasksUC()
+        public MyTasksUC(Employee employee)
         {
             InitializeComponent();
+            this.employee = employee;
+
             markCompleteBT.FlatStyle = FlatStyle.Flat;
             markCompleteBT.FlatAppearance.BorderColor = Color.FromArgb(113, 205, 86);
             accountSettingsBT.FlatStyle = FlatStyle.Flat;
             button1.FlatStyle = FlatStyle.Flat;
-        }
-
-        private void MyTasksUC_Shown(object sender, EventArgs e)
-        {
-            myTasksLB.Items.Clear();
-            foreach (Job job in jobManager.GetJobs())
-            {
-                if (job.Assignee.Id == employee.Id && job.Status != "Completed")
-                {
-                    myTasksLB.Items.Add(job);
-                }
-            }
+            MyTasksUC_Load(null, null);
         }
 
         public void LogOut(MainForm mainform)
         {
             main = mainform;
-        }
-
-        public void GetEmployee(Employee emp)
-        {
-            employee = emp;
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
@@ -64,12 +51,12 @@ namespace ZooBazaar.UserControls
 
         private void markCompleteBT_Click_1(object sender, EventArgs e)
         {
-            Job job = myTasksLB.SelectedItem as Job;
+            Job job = myTasksList.SelectedItem as Job;
             if (job != null)
             {
                 job.Status = "Completed";
                 jobManager.UpdateStatus(job);
-                MyTasksUC_Shown(sender, e);
+                MyTasksUC_Load(sender, e);
                 MessageBox.Show("Successfully completed task!");
             }
         }
@@ -81,14 +68,18 @@ namespace ZooBazaar.UserControls
 
         private void MyTasksUC_Load(object sender, EventArgs e)
         {
-            myTasksLB.Items.Clear();
+            myJobs.Clear();
             foreach (Job job in jobManager.GetJobs())
             {
                 if (job.Assignee.Id == employee.Id && job.Status != "Completed")
                 {
-                    myTasksLB.Items.Add(job);
+                    myJobs.Add(job);
+                    Debug.WriteLine("Job added to list: " + job.Id);
                 }
             }
+            Debug.WriteLine("Number of tasks: " + myJobs.Count);
+            myTasksList.DisplayMember = "ToString";
+            myTasksList.DataSource = myJobs;
         }
     }
 }
