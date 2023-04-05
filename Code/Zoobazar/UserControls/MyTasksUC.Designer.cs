@@ -43,7 +43,7 @@
             // 
             this.myTasksLB.FormattingEnabled = true;
             this.myTasksLB.ItemHeight = 20;
-            this.myTasksLB.Location = new System.Drawing.Point(140, 60);
+            this.myTasksLB.Location = new System.Drawing.Point(140, 123);
             this.myTasksLB.Name = "myTasksLB";
             this.myTasksLB.Size = new System.Drawing.Size(473, 184);
             this.myTasksLB.TabIndex = 0;
@@ -51,9 +51,9 @@
             // 
             // markCompleteBT
             // 
-            this.markCompleteBT.Location = new System.Drawing.Point(140, 268);
+            this.markCompleteBT.Location = new System.Drawing.Point(136, 318);
             this.markCompleteBT.Name = "markCompleteBT";
-            this.markCompleteBT.Size = new System.Drawing.Size(473, 29);
+            this.markCompleteBT.Size = new System.Drawing.Size(481, 29);
             this.markCompleteBT.TabIndex = 1;
             this.markCompleteBT.Text = "Mark task as complete";
             this.markCompleteBT.UseVisualStyleBackColor = true;
@@ -85,7 +85,7 @@
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(136, 26);
+            this.panel1.Location = new System.Drawing.Point(136, 89);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(481, 223);
             this.panel1.TabIndex = 34;
