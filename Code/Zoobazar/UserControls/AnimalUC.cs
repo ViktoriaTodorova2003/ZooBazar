@@ -21,13 +21,12 @@ namespace ZooBazaar.UserControls
         {
             InitializeComponent();
             animalManager = new AnimalManager();
-            animalSearchBT.FlatStyle = FlatStyle.Flat;
             deleteAnimalBT.FlatStyle = FlatStyle.Flat;
             deleteAnimalBT.FlatAppearance.BorderColor = Color.FromArgb(240, 92, 108);
             addAnimalBT.FlatStyle = FlatStyle.Flat;
             btnRefresh.FlatStyle = FlatStyle.Flat;
 
-            if(hasAccess == false)
+            if (hasAccess == false)
             {
                 addAnimalBT.Hide();
                 deleteAnimalBT.Hide();
@@ -49,15 +48,6 @@ namespace ZooBazaar.UserControls
         {
             AddAnimal addAnimal = new AddAnimal(this.animalManager);
             addAnimal.Show();
-        }
-
-        private void animalSearchBT_Click_1(object sender, EventArgs e)
-        {
-            lbAnimals.Items.Clear();
-            foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text))
-            {
-                lbAnimals.Items.Add(s);
-            }
         }
 
         private void deleteAnimalBT_Click_1(object sender, EventArgs e)
@@ -93,13 +83,13 @@ namespace ZooBazaar.UserControls
 
         private void lbAnimals_DoubleClick(object sender, EventArgs e)
         {
-            
+
         }
 
         private void lbAnimals_MouseDoubleClick_1(object sender, MouseEventArgs e)
         {
-			animalManager.SetSelectedAnimal(lbAnimals.Text);
-			AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
+            animalManager.SetSelectedAnimal(lbAnimals.Text);
+            AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
             animalInfo.Show();
         }
 
@@ -112,6 +102,15 @@ namespace ZooBazaar.UserControls
                 {
                     lbAnimals.Items.Add(a.GetInfo());
                 }
+            }
+        }
+
+        private void tbSearchBar_TextChanged(object sender, EventArgs e)
+        {
+            lbAnimals.Items.Clear();
+            foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text))
+            {
+                lbAnimals.Items.Add(s);
             }
         }
     }

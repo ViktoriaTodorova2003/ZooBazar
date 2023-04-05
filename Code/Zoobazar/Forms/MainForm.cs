@@ -17,10 +17,13 @@ namespace ZooBazaar.Forms__Presentation_layer_
 {
     public partial class MainForm : Form
     {
+        protected Employee employee;
 
         public MainForm(Employee employee)
         {
+            this.employee = employee;
             InitializeComponent();
+
             AnimalUC animalUc;
 
             Employee currentEmployee = employee;
@@ -61,8 +64,6 @@ namespace ZooBazaar.Forms__Presentation_layer_
             MyTasksUC uc = this.Controls.Find("homeuc1", true).FirstOrDefault() as MyTasksUC;
 
             uc.LogOut(this);
-
-            uc.GetEmployee(employee);
 
             btnHome.FlatStyle = FlatStyle.Flat;
             btnHome.FlatAppearance.BorderSize = 0;

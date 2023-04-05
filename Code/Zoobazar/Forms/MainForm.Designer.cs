@@ -35,7 +35,7 @@
             checkTasks2 = new CheckTasks();
             animaluc2 = new UserControls.AnimalUC();
             adminSettings1 = new UserControls.AdminSettings();
-            homeuc1 = new UserControls.MyTasksUC();
+            homeuc1 = new UserControls.MyTasksUC(employee);
             btnAnimals = new Button();
             btnAssignTask = new Button();
             btnHome = new Button();
