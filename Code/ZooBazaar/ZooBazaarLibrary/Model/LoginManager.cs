@@ -4,7 +4,7 @@ using ZooBazaar.Operations__Persistance_layer_;
 
 namespace ZooBazaar.Model__Business_layer_.Users
 {
-    internal class LoginManager
+    public class LoginManager
     {
         UserRepository userRepository;
         private MD5CryptoServiceProvider MD5;

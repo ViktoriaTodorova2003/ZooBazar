@@ -13,6 +13,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ZooBazaar\ZooBazaarLibrary\ZooBazaarLibrary.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="Forms\Login.cs">
       <SubType>Form</SubType>
     </Compile>

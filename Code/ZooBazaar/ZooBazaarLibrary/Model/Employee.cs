@@ -24,6 +24,11 @@ namespace ZooBazaar.Model__Business_layer_.Users
             this.PhoneNumber = phoneNumber;
         }
 
+        public Employee()
+        {
+
+        }
+
         public void ChangeEmail(string newEmail) 
         {
             this.Email = newEmail;

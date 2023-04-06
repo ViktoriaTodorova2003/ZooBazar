@@ -1,0 +1,24 @@
+﻿@page
+@using ZooBazaar.Model__Business_layer_.Jobs;
+@model ZooBazaarWeb.Pages.LandingPageModel
+@{
+}
+
+
+<html>
+<head>
+
+</head>
+<body>
+    <div id="container">
+        <ul>
+            @foreach(Job job in Model.Job)
+            {
+                <li>
+                    @job
+                </li>
+            }
+        </ul>
+    </div>
+</body>
+</html>
