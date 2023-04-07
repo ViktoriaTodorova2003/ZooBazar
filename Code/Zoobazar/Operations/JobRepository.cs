@@ -96,12 +96,12 @@ namespace ZooBazaar.Operations__Persistance_layer_
             return jobs;
         }
 
-        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status)
+        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status, string domain)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
 
-                string sql = "INSERT INTO Tasks(StartDate, EndDate, Name, Description, Status) VALUES(@StartDate, @EndDate, @Name, @Description, @Status)";
+                string sql = "INSERT INTO Tasks(StartDate, EndDate, Name, Description, Status, Domain) VALUES(@StartDate, @EndDate, @Name, @Description, @Status, @Domain)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("StartDate", startDate);
@@ -109,7 +109,8 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
-                conn.Open();
+				cmd.Parameters.AddWithValue("Domain", domain);
+				conn.Open();
                 effectedRows = cmd.ExecuteNonQuery();                      
             }
             if(effectedRows == 0)

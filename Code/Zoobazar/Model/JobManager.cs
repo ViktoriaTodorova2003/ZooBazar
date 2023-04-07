@@ -8,9 +8,9 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
     {
         JobRepository jobRepository = new JobRepository();
 
-        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status)
+        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status, string domain)
         {
-            bool successfull = jobRepository.AddJob(startDate, endDate, name, description, status);
+            bool successfull = jobRepository.AddJob(startDate, endDate, name, description, status, domain);
             if (!successfull)
             {
                 return false;
