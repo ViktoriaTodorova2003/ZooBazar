@@ -41,7 +41,7 @@ namespace ZooBazaar.Forms
             }
             else
             {
-                animalManager.AddAnimal(tbName.Text, int.Parse(tbAge.Text), tbTag.Text, tbSpecies.Text, cbDomain.Text, tbDiet.Text, type);
+                animalManager.AddAnimal(tbName.Text, int.Parse(tbAge.Text), tbTag.Text, tbSpecies.Text, cbDomain.Text, tbDiet.Text, type, "normal");
                 MessageBox.Show("Successfully added a new animal. \nRefresh to view information.");
                 this.Close();
             }

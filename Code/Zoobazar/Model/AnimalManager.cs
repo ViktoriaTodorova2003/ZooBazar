@@ -8,6 +8,7 @@ using System.Xml.Linq;
 using ZooBazaar.Model__Business_layer_.Animals;
 using ZooBazaar.Operations__Persistance_layer_;
 using ZooBazaar.Model__Business_layer_.Users;
+using Microsoft.VisualBasic.Logging;
 
 namespace ZooBazaar.Model__Business_layer_.Animals
 {
@@ -17,9 +18,9 @@ namespace ZooBazaar.Model__Business_layer_.Animals
         private List<Animal>? allAnimals = new List<Animal>();
         Animal selectedAnimal;
 
-        public void AddAnimal(string name, int age, string tag, string species, string domain, string diet, string dietType)
+        public void AddAnimal(string name, int age, string tag, string species, string domain, string diet, string dietType, string status)
         {
-            Animal newAnimal = new Animal(name, age, tag, species, domain, diet, dietType);
+            Animal newAnimal = new Animal(name, age, tag, species, domain, diet, dietType, status);
             allAnimals.Add(newAnimal);
             animalRepository.StoreAnimal(newAnimal);
         }
@@ -101,5 +102,10 @@ namespace ZooBazaar.Model__Business_layer_.Animals
             AnimalLog log = new AnimalLog(animal, notes, DateTime.UtcNow, author);
             animalRepository.StoreLog(log);
         }
+
+        public void ChangeStatus(string newStatus)
+        {
+			animalRepository.ChangeStatus(selectedAnimal, newStatus);
+		}
     }
 }

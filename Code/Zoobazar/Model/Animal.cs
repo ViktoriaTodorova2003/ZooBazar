@@ -12,9 +12,10 @@ namespace ZooBazaar.Model__Business_layer_.Animals
         public string domain;
         public string diet;
 		public string dietType;
+		public string status;
 		private List<AnimalLog> History;
 
-		public Animal (string name, int age, string tag, string species, string domain, string diet, string dietType)
+		public Animal (string name, int age, string tag, string species, string domain, string diet, string dietType, string status)
 		{ 
 			this.name = name;
 			this.age = age;
@@ -23,6 +24,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 			this.domain = domain;
 			this.diet = diet;
 			this.dietType = dietType;
+			this.status = status;
 		}
 
 		/*public void AddLog(string notes, Employee edittedBy)
@@ -81,6 +83,11 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 		public string GetDietType()
 		{
 			return dietType;
+		}
+
+		public string GetStatus()
+		{
+			return status;
 		}
 
 		//public override string ToString()

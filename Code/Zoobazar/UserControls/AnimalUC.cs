@@ -113,5 +113,13 @@ namespace ZooBazaar.UserControls
                 lbAnimals.Items.Add(s);
             }
         }
-    }
+
+		private void btnStatus_Click(object sender, EventArgs e)
+		{
+            animalManager.SetSelectedAnimal(lbAnimals.Text);
+			AnimalStatus animalStatus = new AnimalStatus(this.animalManager);
+			animalStatus.Show();
+
+		}
+	}
 }

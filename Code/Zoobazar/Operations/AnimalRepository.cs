@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.VisualBasic.Logging;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -37,7 +38,8 @@ namespace ZooBazaar.Operations__Persistance_layer_
 						dr.GetString("Species"),
 						dr.GetString("Domain"),
 						dr.GetString("Diet"),
-						dr.GetString("DietType"));
+						dr.GetString("DietType"),
+					    dr.GetString("Status"));
 					animals.Add(animal);
 				}
 			}
@@ -47,7 +49,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-				string sql = "INSERT INTO Animal(Tag, Species, Age, Name, Domain, Diet, DietType) VALUES(@Tag, @Species, @Age, @Name, @Domain, @Diet, @DietType)";
+				string sql = "INSERT INTO Animal(Tag, Species, Age, Name, Domain, Diet, DietType, Status) VALUES(@Tag, @Species, @Age, @Name, @Domain, @Diet, @DietType, @Status)";
 				SqlCommand cmd = new SqlCommand(sql, conn);
 				cmd.Parameters.AddWithValue("Tag", animal.GetTag());
 				cmd.Parameters.AddWithValue("Species", animal.GetSpecies());
@@ -56,6 +58,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
 				cmd.Parameters.AddWithValue("Domain", animal.GetDomain());
 				cmd.Parameters.AddWithValue("Diet", animal.GetDiet());
                 cmd.Parameters.AddWithValue("DietType", animal.GetDietType());
+				cmd.Parameters.AddWithValue("Status", animal.GetStatus());
 				conn.Open();
 				cmd.ExecuteNonQuery();
 			}
@@ -131,5 +134,18 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.ExecuteNonQuery();
             }
         }
+
+        public void ChangeStatus(Animal animal, string status)
+        {
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "UPDATE Animal SET Status = @Status WHERE Tag = @animalTag";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("Status", status);
+				cmd.Parameters.AddWithValue("animalTag", animal.GetTag());
+				conn.Open();
+				cmd.ExecuteNonQuery();
+			}
+		}
     }
 }
