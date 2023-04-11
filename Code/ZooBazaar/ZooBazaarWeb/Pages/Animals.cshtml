@@ -1,0 +1,60 @@
+﻿@page
+@model AnimalsModel
+@{
+    ViewData["Title"] = "Animals";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form method="get">
+    <input type="text" name="searchTerm" placeholder="Search animals" value="@Model.SearchTerm" oninput="debounce(submitForm, 500)" autofocus autocomplete="off"/>
+</form>
+
+<ul>
+    @foreach (var animal in Model.Animals)
+    {
+        <li><a href="#" onclick="showAnimalInfo('@animal.name')"> @animal.tag - @animal.name | @animal.species | @animal.domain </a></li>
+    }
+</ul>
+
+<div id="animalInfoPopup" style="display:none">
+    <h2 id="animalName"></h2>
+    <p id="animalDescription"></p>
+</div>
+
+@section scripts {
+
+    <script>
+        // Search scripts
+        var timeoutId;
+
+        function debounce(callback, delay) {
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(callback, delay);
+        }
+
+        function submitForm() {
+            document.querySelector('form').submit();
+        }
+
+        window.onload = function () {
+            var searchTermInput = document.querySelector('input[name="searchTerm"]');
+            searchTermInput.focus();
+            searchTermInput.setSelectionRange(searchTermInput.value.length, searchTermInput.value.length);
+        };
+    </script>
+
+    <script>
+        // Extra animal info scripts
+        function showAnimalInfo(name, description) {
+            var animalNameElem = document.getElementById("animalName");
+            var animalDescriptionElem = document.getElementById("animalDescription");
+
+            animalNameElem.innerText = name;
+            animalDescriptionElem.innerText = description;
+
+            var popup = document.getElementById("animalInfoPopup");
+            popup.style.display = "block";
+        }
+    </script>
+}
