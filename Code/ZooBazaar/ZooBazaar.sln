@@ -5,9 +5,9 @@ VisualStudioVersion = 17.5.33414.496
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZooBazaar", "..\Zoobazar\ZooBazaar.csproj", "{0F9A7E8D-5E15-4E56-8549-A472F6065A41}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooBazaarWeb", "ZooBazaarWeb\ZooBazaarWeb.csproj", "{84A56538-C7E5-4027-B666-4F7326A443F5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZooBazaarWeb", "ZooBazaarWeb\ZooBazaarWeb.csproj", "{84A56538-C7E5-4027-B666-4F7326A443F5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooBazaarLibrary", "ZooBazaarLibrary\ZooBazaarLibrary.csproj", "{8AC3CF40-026B-4AF2-AFEF-7465A709D502}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ZooBazaarLibrary", "ZooBazaarLibrary\ZooBazaarLibrary.csproj", "{8AC3CF40-026B-4AF2-AFEF-7465A709D502}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
