@@ -80,7 +80,7 @@ namespace ZooBazaar
 			}
 			else
 			{
-                jobManager.EditJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "ASSIGNED", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
+                jobManager.EditJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "Assigned", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
 				MessageBox.Show("Successfully assigned task!");
 				tbxNotes.Text = "";
             }					
@@ -104,5 +104,10 @@ namespace ZooBazaar
                 cbxAnimal.Items.Add(a.name);
             }
         }
-	}
+
+        private void cbTasks_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+    }
 }

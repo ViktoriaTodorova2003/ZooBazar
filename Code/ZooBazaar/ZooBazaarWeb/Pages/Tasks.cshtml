@@ -1,0 +1,114 @@
+﻿@page
+@using ZooBazaar.Model__Business_layer_.Jobs;
+@model ZooBazaarWeb.Pages.LandingPageModel
+@{
+}
+
+<html>
+<head>
+    <title>Tasks</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+            crossorigin="anonymous"></script>
+    <!-- Popper.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+            integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+            crossorigin="anonymous"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+            integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+            crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Tasks</h1>
+        <div class="btn-group mb-3" role="group" aria-label="Basic example">
+            <form method="post">
+                <input type="hidden" name="TaskStatus" value="Today" />
+                <button type="submit" class="btn btn-secondary">Today's tasks</button>
+            </form>
+            <form method="post">
+                <input type="hidden" name="TaskStatus" value="Tomorrow" />
+                <button type="submit" class="btn btn-secondary">Tomorrow's tasks</button>
+            </form>
+            <form method="post">
+                <input type="hidden" name="TaskStatus" value="ThisWeek" />
+                <button type="submit" class="btn btn-secondary">This week's tasks</button>
+            </form>
+            <form method="post">
+                <input type="hidden" name="TaskStatus" value="All" />
+                <button type="submit" class="btn btn-secondary">All tasks</button>
+            </form>
+
+        </div>
+        <div class="card-columns" id="taskList">
+            @if(Model.TaskFilter == "All" || Model.TaskFilter == null)
+            {
+                @foreach (var task in Model.AllJobs)
+                {
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@task.Name</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                            <button type="button" class="btn btn-success" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                            <a href="/animal/@task.Animal.tag" class="stretched-link"></a>
+                        </div>
+                    </div>
+                }
+            }
+            @if(Model.TaskFilter == "Today")
+            {
+                @foreach (Job task in Model.GetTodaysJobs())
+                {
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@task.Name</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                            <button type="button" class="btn btn-success" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                            <a href="/animal/@task.Animal.tag" class="stretched-link"></a>
+                        </div>
+                    </div>
+                }
+            }
+            @if (Model.TaskFilter == "Tomorrow")
+            {
+                @foreach (var task in Model.TomorrowsJobs)
+                {
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@task.Name</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                            <button type="button" class="btn btn-success" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                            <a href="/animal/@task.Animal.tag" class="stretched-link"></a>
+                        </div>
+                    </div>
+                }
+            }
+            @if (Model.TaskFilter == "ThisWeek")
+            {
+                @foreach (var task in Model.ThisWeeksJobs)
+                {
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@task.Name</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                            <button type="button" class="btn btn-success" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                            <a href="/animal/@task.Animal.tag" class="stretched-link"></a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</body>
+</html>
