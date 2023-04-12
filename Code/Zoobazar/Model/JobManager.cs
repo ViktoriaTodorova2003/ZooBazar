@@ -45,5 +45,9 @@ namespace ZooBazaar.Model__Business_layer_.Jobs
         {
             jobRepository.EditStatus(job);
         }
+        public string GetInfo(Job job)
+        {
+            return $"ID {job.Id}: {job.Name} - Animal: {job.Animal.name} - Deadline: {job.EndDate}";
+        }
     }
 }

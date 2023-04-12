@@ -16,7 +16,7 @@ namespace ZooBazaar.UserControls
         {
             if (titleTB.Text != null && descriptionTB.Text != null)
             {
-                bool successfull = jobMng.AddJob(startDate.Value, endDate.Value, titleTB.Text, descriptionTB.Text, "Unassigned");
+                bool successfull = jobMng.AddJob(startDate.Value, endDate.Value, titleTB.Text, descriptionTB.Text, "Unassigned", "");
 
                 if (successfull)
                 {

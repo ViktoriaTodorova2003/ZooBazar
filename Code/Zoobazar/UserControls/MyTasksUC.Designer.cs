@@ -32,14 +32,14 @@
             this.accountSettingsBT = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
-            this.myTasksList = new System.Windows.Forms.ListBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.todayTasksTab = new System.Windows.Forms.TabPage();
             this.tomorrowTasksTab = new System.Windows.Forms.TabPage();
             this.thisWeeksTasksTab = new System.Windows.Forms.TabPage();
             this.allTasksTab = new System.Windows.Forms.TabPage();
+            this.label1 = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
+            this.myTasksList = new System.Windows.Forms.ListBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
             this.tabControl1.SuspendLayout();
@@ -79,20 +79,73 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-            this.panel1.Controls.Add(this.tabControl1);
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(73, 23);
+            this.panel1.Location = new System.Drawing.Point(68, 27);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(614, 253);
+            this.panel1.Size = new System.Drawing.Size(619, 248);
             this.panel1.TabIndex = 34;
+            // 
+            // tabControl1
+            // 
+            this.tabControl1.Controls.Add(this.todayTasksTab);
+            this.tabControl1.Controls.Add(this.tomorrowTasksTab);
+            this.tabControl1.Controls.Add(this.thisWeeksTasksTab);
+            this.tabControl1.Controls.Add(this.allTasksTab);
+            this.tabControl1.ItemSize = new System.Drawing.Size(150, 25);
+            this.tabControl1.Location = new System.Drawing.Point(75, 59);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(605, 36);
+            this.tabControl1.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            this.tabControl1.TabIndex = 1;
+            // 
+            // todayTasksTab
+            // 
+            this.todayTasksTab.Location = new System.Drawing.Point(4, 29);
+            this.todayTasksTab.Name = "todayTasksTab";
+            this.todayTasksTab.Padding = new System.Windows.Forms.Padding(3);
+            this.todayTasksTab.Size = new System.Drawing.Size(597, 3);
+            this.todayTasksTab.TabIndex = 0;
+            this.todayTasksTab.Text = "Today";
+            this.todayTasksTab.UseVisualStyleBackColor = true;
+            // 
+            // tomorrowTasksTab
+            // 
+            this.tomorrowTasksTab.Location = new System.Drawing.Point(4, 29);
+            this.tomorrowTasksTab.Name = "tomorrowTasksTab";
+            this.tomorrowTasksTab.Padding = new System.Windows.Forms.Padding(3);
+            this.tomorrowTasksTab.Size = new System.Drawing.Size(597, 3);
+            this.tomorrowTasksTab.TabIndex = 1;
+            this.tomorrowTasksTab.Text = "Tomorrow";
+            this.tomorrowTasksTab.UseVisualStyleBackColor = true;
+            // 
+            // thisWeeksTasksTab
+            // 
+            this.thisWeeksTasksTab.Location = new System.Drawing.Point(4, 29);
+            this.thisWeeksTasksTab.Name = "thisWeeksTasksTab";
+            this.thisWeeksTasksTab.Padding = new System.Windows.Forms.Padding(3);
+            this.thisWeeksTasksTab.Size = new System.Drawing.Size(597, 3);
+            this.thisWeeksTasksTab.TabIndex = 2;
+            this.thisWeeksTasksTab.Text = "This week";
+            this.thisWeeksTasksTab.UseVisualStyleBackColor = true;
+            // 
+            // allTasksTab
+            // 
+            this.allTasksTab.Location = new System.Drawing.Point(4, 29);
+            this.allTasksTab.Name = "allTasksTab";
+            this.allTasksTab.Padding = new System.Windows.Forms.Padding(3);
+            this.allTasksTab.Size = new System.Drawing.Size(597, 3);
+            this.allTasksTab.TabIndex = 3;
+            this.allTasksTab.Text = "All";
+            this.allTasksTab.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label1.Location = new System.Drawing.Point(4, 2);
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.label1.Location = new System.Drawing.Point(262, 3);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(71, 20);
+            this.label1.Size = new System.Drawing.Size(87, 25);
             this.label1.TabIndex = 0;
             this.label1.Text = "My tasks";
             // 
@@ -111,74 +164,21 @@
             // 
             this.myTasksList.FormattingEnabled = true;
             this.myTasksList.ItemHeight = 20;
-            this.myTasksList.Location = new System.Drawing.Point(77, 87);
+            this.myTasksList.Location = new System.Drawing.Point(72, 87);
             this.myTasksList.Name = "myTasksList";
-            this.myTasksList.Size = new System.Drawing.Size(606, 184);
+            this.myTasksList.Size = new System.Drawing.Size(611, 184);
             this.myTasksList.TabIndex = 0;
             this.myTasksList.SelectedIndexChanged += new System.EventHandler(this.myTasksList_SelectedIndexChanged);
-            // 
-            // tabControl1
-            // 
-            this.tabControl1.Controls.Add(this.todayTasksTab);
-            this.tabControl1.Controls.Add(this.tomorrowTasksTab);
-            this.tabControl1.Controls.Add(this.thisWeeksTasksTab);
-            this.tabControl1.Controls.Add(this.allTasksTab);
-            this.tabControl1.ItemSize = new System.Drawing.Size(150, 25);
-            this.tabControl1.Location = new System.Drawing.Point(7, 32);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(606, 36);
-            this.tabControl1.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
-            this.tabControl1.TabIndex = 1;
-            // 
-            // todayTasksTab
-            // 
-            this.todayTasksTab.Location = new System.Drawing.Point(4, 29);
-            this.todayTasksTab.Name = "todayTasksTab";
-            this.todayTasksTab.Padding = new System.Windows.Forms.Padding(3);
-            this.todayTasksTab.Size = new System.Drawing.Size(598, 35);
-            this.todayTasksTab.TabIndex = 0;
-            this.todayTasksTab.Text = "Today";
-            this.todayTasksTab.UseVisualStyleBackColor = true;
-            // 
-            // tomorrowTasksTab
-            // 
-            this.tomorrowTasksTab.Location = new System.Drawing.Point(4, 29);
-            this.tomorrowTasksTab.Name = "tomorrowTasksTab";
-            this.tomorrowTasksTab.Padding = new System.Windows.Forms.Padding(3);
-            this.tomorrowTasksTab.Size = new System.Drawing.Size(598, 35);
-            this.tomorrowTasksTab.TabIndex = 1;
-            this.tomorrowTasksTab.Text = "Tomorrow";
-            this.tomorrowTasksTab.UseVisualStyleBackColor = true;
-            // 
-            // thisWeeksTasksTab
-            // 
-            this.thisWeeksTasksTab.Location = new System.Drawing.Point(4, 29);
-            this.thisWeeksTasksTab.Name = "thisWeeksTasksTab";
-            this.thisWeeksTasksTab.Padding = new System.Windows.Forms.Padding(3);
-            this.thisWeeksTasksTab.Size = new System.Drawing.Size(598, 3);
-            this.thisWeeksTasksTab.TabIndex = 2;
-            this.thisWeeksTasksTab.Text = "This week";
-            this.thisWeeksTasksTab.UseVisualStyleBackColor = true;
-            // 
-            // allTasksTab
-            // 
-            this.allTasksTab.Location = new System.Drawing.Point(4, 29);
-            this.allTasksTab.Name = "allTasksTab";
-            this.allTasksTab.Padding = new System.Windows.Forms.Padding(3);
-            this.allTasksTab.Size = new System.Drawing.Size(598, 35);
-            this.allTasksTab.TabIndex = 3;
-            this.allTasksTab.Text = "All";
-            this.allTasksTab.UseVisualStyleBackColor = true;
             // 
             // MyTasksUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.myTasksList);
+            this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.accountSettingsBT);
             this.Controls.Add(this.markCompleteBT);
-            this.Controls.Add(this.myTasksList);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pictureBox1);
             this.Name = "MyTasksUC";

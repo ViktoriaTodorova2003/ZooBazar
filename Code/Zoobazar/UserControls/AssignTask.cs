@@ -18,7 +18,6 @@ namespace ZooBazaar
 		JobManager jobManager = new JobManager();
 		EmployeeManager employeeManager = new EmployeeManager();
 		AnimalManager animalManager = new AnimalManager();
-		List<Animal> animals;
 		Animal selectedAnimal;
 
 		public AssignTask()
@@ -66,7 +65,7 @@ namespace ZooBazaar
 
 		private void btnSubmit_Click(object sender, EventArgs e)
 		{
-			foreach (Animal animal in animals)
+			foreach (Animal animal in animalManager.GetAllAnimals())
 			{
 				if (animal.name == (string)cbxAnimal.SelectedItem)
 				{
@@ -90,7 +89,7 @@ namespace ZooBazaar
 		{
             List<Job> jobs = jobManager.GetUnclaimedJobs();
             List<Employee> employees = employeeManager.GetEmployees();
-            animals = animalManager.GetAllAnimals();
+            List<Animal> animals = animalManager.GetAllAnimals();
             foreach (Job j in jobs)
             {
                 cbTasks.Items.Add(j.Name);
