@@ -1,0 +1,282 @@
+﻿@page
+@using ZooBazaar.Model__Business_layer_.Jobs;
+@model ZooBazaarWeb.Pages.LandingPageModel
+@{
+}
+
+<html>
+<head>
+    <title>Tasks</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+            crossorigin="anonymous"></script>
+    <!-- Popper.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+            integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+            crossorigin="anonymous"></script>
+    <!-- Bootstrap JavaScript -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+            integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+            crossorigin="anonymous"></script>
+    <!----Own CSS styling----->
+    <link rel="stylesheet" type="text/css" href="~/site.css" />
+</head>
+<body>
+<br />
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-8 border border-secondary border-3 bg-light">
+            <br />
+        <div class="d-flex justify-content-between mb-3">
+            <div class="btn-group" role="group" aria-label="Basic example">
+                <form method="post">
+                    <input type="hidden" name="TaskStatus" value="Today" />
+                    <button type="submit" class="btn btn-secondary mr-2">Today's tasks</button>
+                </form>
+                <form method="post">
+                    <input type="hidden" name="TaskStatus" value="Tomorrow" />
+                    <button type="submit" class="btn btn-secondary mr-2">Tomorrow's tasks</button>
+                </form>
+                <form method="post">
+                    <input type="hidden" name="TaskStatus" value="ThisWeek" />
+                    <button type="submit" class="btn btn-secondary mr-2">This week's tasks</button>
+                </form>
+                <form method="post">
+                    <input type="hidden" name="TaskStatus" value="All" />
+                    <button type="submit" class="btn btn-secondary mr-2">All tasks</button>
+                </form>
+            </div>
+            <div class="btn-group" role="group" aria-label="View mode">
+                <form method="post">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="view-mode-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Select View Mode
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="view-mode-dropdown">
+                            <button class="dropdown-item" type="submit" name="CardDisplayType" value="panels">List view</button>
+                            <button class="dropdown-item" type="submit" name="CardDisplayType" value="cards">Card view</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <br />
+        
+            @if(Model.TaskFilter == "All" || Model.TaskFilter == null)
+            {
+                
+                @if (Model.CardDisplayType == "cards" || Model.CardDisplayType == null)
+                {
+                        <div class="card-columns" id="taskList">
+                            @foreach (var task in Model.AllJobs)
+                            {
+                                <div class="card my-card-class">
+                                    <div class="card-body" style="height: 120px;">
+                                        <h5 class="card-title">@task.Name</h5>
+                                        <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                        <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                    </div>
+                                    <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: space-between;">
+                                        <form method="post">
+                                            <input type="hidden" name="DoneTaskID" value="@task.Id"/>
+                                            <button type="submit" class="btn btn-success btn-sm">Mark as Done</button>
+                                        </form>                                                                     
+                                        <button type="button" class="btn btn-secondary btn-sm" onclick="viewInfo(@task.Id)">View info</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                }
+              
+                @if (Model.CardDisplayType == "panels")
+                {
+                    <div class="card-deck" id="taskList">
+                        <div class="row">
+                            @foreach (var task in Model.AllJobs)
+                            {
+                                <div class="col-12 mb-3">
+                                    <div class="card card-horizontal">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h5 class="card-title">@task.Name</h5>
+                                                <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                                <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                            </div>
+                                            <div class="ml-auto text-right">
+                                                <button type="button" class="btn btn-success btn-sm" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                                                <button type="button" class="btn btn-secondary btn-sm" onclick="viewInfo(@task.Id)">View info</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                             }
+                        </div>
+                    </div>
+                }            
+            }
+            
+            @if(Model.TaskFilter == "Today")
+            {
+            @if (Model.CardDisplayType == "cards" || Model.CardDisplayType == null)
+            {
+                <div class="card-columns" id="taskList">
+                    @foreach (var task in Model.TodaysJobs)
+                    {
+                        <div class="card my-card-class">
+                            <div class="card-body" style="height: 120px;">
+                                <h5 class="card-title">@task.Name</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                            </div>
+                            <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: space-between;">
+                                <button type="button" class="btn btn-success btn-sm" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="viewInfo(@task.Id)">View info</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (Model.CardDisplayType == "panels")
+            {
+                <div class="card-deck" id="taskList">
+                    <div class="row">
+                        @foreach (var task in Model.TodaysJobs)
+                        {
+                                    <div class="col-12 mb-3">
+                                        <div class="card card-horizontal">
+                                            <div class="card-body d-flex justify-content-between">
+                                                <div>
+                                                    <h5 class="card-title">@task.Name</h5>
+                                                    <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                                    <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                </div>
+                                                <div class="ml-auto text-right">
+                                                    <button type="button" class="btn btn-success btn-sm" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                                                    <button type="button" class="btn btn-secondary btn-sm" onclick="viewInfo(@task.Id)">View info</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        @if (Model.TaskFilter == "Tomorrow")
+        {
+            @if (Model.CardDisplayType == "cards" || Model.CardDisplayType == null)
+            {
+                <div class="card-columns" id="taskList">
+                    @foreach (var task in Model.TomorrowsJobs)
+                    {
+                        <div class="card my-card-class">
+                            <div class="card-body" style="height: 120px;">
+                                <h5 class="card-title">@task.Name</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                            </div>
+                            <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: space-between;">
+                                <button type="button" class="btn btn-success btn-sm" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="viewInfo(@task.Id)">View info</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (Model.CardDisplayType == "panels")
+            {
+                <div class="card-deck" id="taskList">
+                    <div class="row">
+                        @foreach (var task in Model.TomorrowsJobs)
+                        {
+                                    <div class="col-12 mb-3">
+                                        <div class="card card-horizontal">
+                                            <div class="card-body d-flex justify-content-between">
+                                                <div>
+                                                    <h5 class="card-title">@task.Name</h5>
+                                                    <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                                    <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                </div>
+                                                <div class="ml-auto text-right">
+                                                    <button type="button" class="btn btn-success btn-sm" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                                                    <button type="button" class="btn btn-secondary btn-sm" onclick="viewInfo(@task.Id)">View info</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+
+        @if (Model.TaskFilter == "ThisWeek")
+        {
+            @if (Model.CardDisplayType == "cards" || Model.CardDisplayType == null)
+            {
+                <div class="card-columns" id="taskList">
+                    @foreach (var task in Model.ThisWeeksJobs)
+                    {
+                        <div class="card my-card-class">
+                            <div class="card-body" style="height: 120px;">
+                                <h5 class="card-title">@task.Name</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                            </div>
+                            <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: space-between;">
+                                <button type="button" class="btn btn-success btn-sm" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="viewInfo(@task.Id)">View info</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (Model.CardDisplayType == "panels")
+            {
+                <div class="card-deck" id="taskList">
+                    <div class="row">
+                        @foreach (var task in Model.ThisWeeksJobs)
+                        {
+                            <div class="col-12 mb-3">
+                                    <div class="card card-horizontal">
+                                        <div class="card-body d-flex justify-content-between">
+                                            <div>
+                                                <h5 class="card-title">@task.Name</h5>
+                                                <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                                <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                            </div>
+                                            <div class="ml-auto text-right">
+                                                <button type="button" class="btn btn-success btn-sm" onclick="markAsDone(@task.Id)">Mark as Done</button>
+                                                <button type="button" class="btn btn-secondary btn-sm" onclick="viewInfo(@task.Id)">View info</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+  </div>
+
+            <div class="col-3 border border-secondary border-3 bg-light">
+      <h3>This will be info about the task</h3>
+  </div>
+        </div>
+        <br />
+        </div>
+
+        <br />
+        <br />
+</body>
+</html>

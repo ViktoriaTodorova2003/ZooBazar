@@ -67,7 +67,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             List<Job> jobs = new List<Job>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "SELECT * FROM Tasks WHERE Status = 'UNASSIGNED'";
+                string sql = "SELECT * FROM Tasks WHERE Status = 'Unassigned'";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 conn.Open();
 
@@ -125,13 +125,13 @@ namespace ZooBazaar.Operations__Persistance_layer_
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal @TimeIntervalDays=@Interval WHERE Name=@jobName";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, TimeIntervalDays=@Interval WHERE Name=@jobName";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("jobName", jobName);
                 cmd.Parameters.AddWithValue("StartDate", startDate);
                 cmd.Parameters.AddWithValue("EndDate", endDate);
-                cmd.Parameters.AddWithValue("Assignee", assignedTo);
+                cmd.Parameters.AddWithValue("Assignee", assignedTo.Id);
                 cmd.Parameters.AddWithValue("Animal", animal.tag);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);

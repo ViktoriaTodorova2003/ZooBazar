@@ -106,7 +106,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(84, 165);
+            this.label3.Location = new System.Drawing.Point(84, 148);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(78, 20);
             this.label3.TabIndex = 22;
@@ -115,7 +115,7 @@
             // cbEmployee
             // 
             this.cbEmployee.FormattingEnabled = true;
-            this.cbEmployee.Location = new System.Drawing.Point(168, 162);
+            this.cbEmployee.Location = new System.Drawing.Point(168, 145);
             this.cbEmployee.Name = "cbEmployee";
             this.cbEmployee.Size = new System.Drawing.Size(151, 28);
             this.cbEmployee.TabIndex = 21;
@@ -124,7 +124,7 @@
             // radioButton3
             // 
             this.radioButton3.AutoSize = true;
-            this.radioButton3.Location = new System.Drawing.Point(274, 112);
+            this.radioButton3.Location = new System.Drawing.Point(304, 112);
             this.radioButton3.Name = "radioButton3";
             this.radioButton3.Size = new System.Drawing.Size(61, 24);
             this.radioButton3.TabIndex = 20;
@@ -136,7 +136,7 @@
             // radioButton2
             // 
             this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(171, 112);
+            this.radioButton2.Location = new System.Drawing.Point(201, 112);
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(97, 24);
             this.radioButton2.TabIndex = 19;
@@ -183,6 +183,7 @@
             this.cbTasks.Size = new System.Drawing.Size(151, 28);
             this.cbTasks.TabIndex = 15;
             this.cbTasks.Text = "Pick a Task";
+            this.cbTasks.SelectedIndexChanged += new System.EventHandler(this.cbTasks_SelectedIndexChanged);
             // 
             // pictureBox1
             // 

@@ -81,5 +81,10 @@ namespace ZooBazaar.UserControls
             myTasksList.DisplayMember = "ToString";
             myTasksList.DataSource = myJobs;
         }
+
+        private void myTasksList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
