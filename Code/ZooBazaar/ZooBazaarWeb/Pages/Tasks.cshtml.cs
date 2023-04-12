@@ -13,6 +13,8 @@ namespace ZooBazaarWeb.Pages
         [BindProperty]
         public int? DoneTaskID { get; set; }
         [BindProperty]
+        public int? InfoTaskID { get; set; }
+        [BindProperty]
         public string TaskFilter { get; set; }
         [BindProperty]
         public string CardDisplayType { get; set; }
@@ -24,12 +26,11 @@ namespace ZooBazaarWeb.Pages
         public List<Job> TomorrowsJobs { get; set; } = new List<Job>();
         [BindProperty]
         public List<Job> ThisWeeksJobs { get; set; } = new List<Job>();
+        [BindProperty]
+        public Job SelectedJob { get; set; }
 
         public void OnGet()
         {
-            // Remove when login works:
-            CurrentUserID = 36;
-
             SetLists();
         }
 
@@ -40,9 +41,9 @@ namespace ZooBazaarWeb.Pages
             TaskFilter = Request.Form["TaskStatus"];
             CardDisplayType = Request.Form["CardDisplayType"];
             DoneTaskID = Convert.ToInt32(Request.Form["DoneTaskID"]);
+            InfoTaskID = Convert.ToInt32(Request.Form["InfoTaskID"]);
 
-          
-            if(DoneTaskID != null)
+            if (DoneTaskID != null)
             {
                 foreach(Job job in jobManager.GetJobs())
                 {
@@ -56,8 +57,21 @@ namespace ZooBazaarWeb.Pages
                     }
                 }         
             }
+
+            if(InfoTaskID != null)
+            {
+                foreach(Job job in jobManager.GetJobs())
+                {
+                    if(job.Id == InfoTaskID)
+                    {
+                        SelectedJob = job;
+                    }
+                }
+            }
+
             return Page();
         }
+
         public void SetLists()
         {
             // Remove when login works:

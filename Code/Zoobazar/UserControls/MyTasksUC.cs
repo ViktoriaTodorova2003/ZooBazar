@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Windows.Forms;
 using ZooBazaar.Forms;
 using ZooBazaar.Forms__Presentation_layer_;
 using ZooBazaar.Model__Business_layer_.Jobs;
@@ -35,29 +36,20 @@ namespace ZooBazaar.UserControls
 
         }
 
-        private void accountSettingsBT_Click_1(object sender, EventArgs e)
-        {
-            Account account = new Account(employee);
-            account.Show();
-        }
-
-        private void button1_Click_1(object sender, EventArgs e)
-        {
-            // Log out:
-            Login login = new Login();
-            login.Show();
-            main.Close();
-        }
-
         private void markCompleteBT_Click_1(object sender, EventArgs e)
         {
-            Job job = myTasksList.SelectedItem as Job;
-            if (job != null)
+            if (myTasksList.SelectedItem != null)
             {
-                job.Status = "Completed";
-                jobManager.UpdateStatus(job);
-                MyTasksUC_Load(sender, e);
-                MessageBox.Show("Successfully completed task!");
+                foreach (Job job in jobManager.GetJobs())
+                {
+                    if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
+                    {
+                        job.Status = "Completed";
+                        jobManager.UpdateStatus(job);
+                        MyTasksUC_Load(sender, e);
+                        MessageBox.Show("Successfully completed task!");
+                    }
+                }
             }
         }
 
@@ -68,23 +60,70 @@ namespace ZooBazaar.UserControls
 
         private void MyTasksUC_Load(object sender, EventArgs e)
         {
-            myJobs.Clear();
+            tabControl1.SelectedTab = allTasksTab;
             foreach (Job job in jobManager.GetJobs())
             {
                 if (job.Assignee.Id == employee.Id && job.Status != "Completed")
                 {
-                    myJobs.Add(job);
-                    Debug.WriteLine("Job added to list: " + job.Id);
+                    myTasksList.Items.Add(jobManager.GetInfo(job));
                 }
             }
-            Debug.WriteLine("Number of tasks: " + myJobs.Count);
-            myTasksList.DisplayMember = "ToString";
-            myTasksList.DataSource = myJobs;
+        }
+
+        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            myTasksList.Items.Clear();
+            foreach (Job job in jobManager.GetJobs())
+            {
+                if (job.Assignee.Id == employee.Id && job.Status != "Completed")
+                {
+                    if (tabControl1.SelectedTab == todayTasksTab)
+                    {
+                        if (job.EndDate.Date == DateTime.Today)
+                        {
+                            myTasksList.Items.Add(jobManager.GetInfo(job));
+                        }
+                    }
+                    if (tabControl1.SelectedTab == tomorrowTasksTab)
+                    {
+                        DateTime tomorrow = DateTime.Today.AddDays(1);
+                        if (job.EndDate.Date == tomorrow)
+                        {
+                            myTasksList.Items.Add(jobManager.GetInfo(job));
+                        }
+                    }
+                    if (tabControl1.SelectedTab == thisWeeksTasksTab)
+                    {
+                        if (job.EndDate.Date >= DateTime.Today && job.EndDate.Date <= DateTime.Today.AddDays(7))
+                        {
+                           myTasksList.Items.Add(jobManager.GetInfo(job));
+                        }
+                    }
+                    if (tabControl1.SelectedTab == allTasksTab)
+                    {
+                        myTasksList.Items.Add(jobManager.GetInfo(job));
+                    }
+                }
+            }
         }
 
         private void myTasksList_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void accountSettingsBT_Click(object sender, EventArgs e)
+        {
+            Account account = new Account(employee);
+            account.Show();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // Log out:
+            Login login = new Login();
+            login.Show();
+            main.Close();
         }
     }
 }
