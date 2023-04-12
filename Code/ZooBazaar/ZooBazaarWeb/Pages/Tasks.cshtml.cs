@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Reflection;
+using System.Text.Json.Serialization;
 using ZooBazaar.Model__Business_layer_.Jobs;
 
 namespace ZooBazaarWeb.Pages
@@ -9,6 +10,8 @@ namespace ZooBazaarWeb.Pages
     {
         public JobManager jobManager = new JobManager();
         public int CurrentUserID { get; set; } // ToDo: implement when login works
+        [BindProperty]
+        public int? DoneTaskID { get; set; }
         [BindProperty]
         public string TaskFilter { get; set; }
         [BindProperty]
@@ -27,46 +30,72 @@ namespace ZooBazaarWeb.Pages
             // Remove when login works:
             CurrentUserID = 36;
 
-            foreach (Job job in jobManager.GetJobs())
-            {
-                if (job.Assignee.Id == CurrentUserID)
-                {
-                    AllJobs.Add(job);                    
-                }
-            }
+            SetLists();
         }
 
-        public void OnPost()
+        public IActionResult OnPost()
+        {
+            SetLists();
+
+            TaskFilter = Request.Form["TaskStatus"];
+            CardDisplayType = Request.Form["CardDisplayType"];
+            DoneTaskID = Convert.ToInt32(Request.Form["DoneTaskID"]);
+
+          
+            if(DoneTaskID != null)
+            {
+                foreach(Job job in jobManager.GetJobs())
+                {
+                    if(job.Id == DoneTaskID)
+                    {
+                        job.Status = "Done";
+                        jobManager.UpdateStatus(job);
+                        ClearLists();
+                        SetLists();
+                        return Page();
+                    }
+                }         
+            }
+            return Page();
+        }
+        public void SetLists()
         {
             // Remove when login works:
             CurrentUserID = 36;
-
-            TaskFilter = Request.Form["TaskStatus"];
-
-            CardDisplayType = Request.Form["CardDisplayType"];
+            var endOfWeek = DateTime.Today.AddDays((int)DayOfWeek.Sunday - (int)DateTime.Today.DayOfWeek + 7);
 
             foreach (Job job in jobManager.GetJobs())
             {
                 if (job.Assignee.Id == CurrentUserID)
                 {
-                    if (job.EndDate == DateTime.Today)
+                    if(job.Status != "Done")
                     {
-                        TodaysJobs.Add(job);
-                    }
-                    if (job.EndDate == DateTime.Today.AddDays(1))
-                    {
-                        TomorrowsJobs.Add(job);
-                    }
-                    if (job.EndDate == DateTime.Today.AddDays(7))
-                    {
-                        ThisWeeksJobs.Add(job);
-                    }
-                    else
-                    {
+                        if (job.EndDate == DateTime.Today)
+                        {
+                            TodaysJobs.Add(job);
+                        }
+                        if (job.EndDate == DateTime.Today.AddDays(1))
+                        {
+                            TomorrowsJobs.Add(job);
+                        }
+                        if (job.EndDate <= endOfWeek)
+                        {
+                            ThisWeeksJobs.Add(job);
+                        }
+
                         AllJobs.Add(job);
                     }
                 }
             }
         }
+
+        public void ClearLists()
+        {
+            AllJobs.Clear();
+            TodaysJobs.Clear();
+            TomorrowsJobs.Clear();
+            ThisWeeksJobs.Clear();
+        }
     }
+
 }
