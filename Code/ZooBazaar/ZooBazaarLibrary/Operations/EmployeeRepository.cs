@@ -78,5 +78,12 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.ExecuteNonQuery();
             }
         }
-    }
+
+		public Dictionary<string, string>? Get(string email)
+		{
+            /*List<string> columns = new List<string> { "Email", "Password", "Position", "Name", "PhoneNumber",  };
+			return this.GetEmployee("Email", email, columns, "User");*/
+            return null;
+		}
+	}
 }

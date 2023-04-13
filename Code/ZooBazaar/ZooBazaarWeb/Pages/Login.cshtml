@@ -1,0 +1,23 @@
+﻿@page
+@model ZooBazaarWeb.Pages.LoginModel
+@{
+}
+
+<link rel="stylesheet" href="~/css/LogIn.css" asp-append-version="true" />
+
+<p>Please log in, in order to see tasks and information about the animals</p>
+
+<form method="post" class="log-in-form">
+	<label for="email">Email:</label>
+	<input asp-for="Employee.Email" type="email" name="email">
+	<label for="password">password:</label>
+	<input asp-for="Employee.password" type="password" name="password">
+	<input id="button" type="submit" value="Log in">
+
+
+@*	<input asp-for="Employee.Email" type="email" name="email">
+	<label for="password">Password:</label>
+	<input asp-for="Employee.Password" type="password" name="password">
+	<input id="button" type="submit" value="Log in">*@
+</form>
+<br>
