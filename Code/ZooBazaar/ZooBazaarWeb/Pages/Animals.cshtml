@@ -13,13 +13,18 @@
 <ul>
     @foreach (var animal in Model.Animals)
     {
-        <li><a href="#" onclick="showAnimalInfo('@animal.name')"> @animal.tag - @animal.name | @animal.species | @animal.domain </a></li>
+        <li><a href="#" onclick="showAnimalInfo('@animal.name', '@animal.age', '@animal.tag', '@animal.species', '@animal.domain', '@animal.diet', '@animal.dietType')"> @animal.tag - @animal.name | @animal.species | @animal.domain </a></li>
     }
 </ul>
 
 <div id="animalInfoPopup" style="display:none">
     <h2 id="animalName"></h2>
-    <p id="animalDescription"></p>
+    <p id="animalAge"></p>
+    <p id="animalTag"></p>
+    <p id="animalSpecies"></p>
+    <p id="animalDomain"></p>
+    <p id="animalDiet"></p>
+    <p id="animalDietType"></p>
 </div>
 
 @section scripts {
@@ -46,12 +51,22 @@
 
     <script>
         // Extra animal info scripts
-        function showAnimalInfo(name, description) {
+        function showAnimalInfo(name, age, tag, species, domain, diet, dietType, listItem) {
             var animalNameElem = document.getElementById("animalName");
-            var animalDescriptionElem = document.getElementById("animalDescription");
+            var animalAgeElem = document.getElementById("animalAge");
+            var animalTagElem = document.getElementById("animalTag");
+            var animalSpeciesElem = document.getElementById("animalSpecies");
+            var animalDomainElem = document.getElementById("animalDomain");
+            var animalDietElem = document.getElementById("animalDiet");
+            var animalDietTypeElem = document.getElementById("animalDietType");
 
             animalNameElem.innerText = name;
-            animalDescriptionElem.innerText = description;
+            animalAgeElem.innerText = "Age: " + age;
+            animalTagElem.innerText = "Tag: " + tag;
+            animalSpeciesElem.innerText = "Species: " + species;
+            animalDomainElem.innerText = "Domain: " + domain;
+            animalDietElem.innerText = "Diet: " + diet;
+            animalDietTypeElem.innerText = "Diet Type: " + dietType;
 
             var popup = document.getElementById("animalInfoPopup");
             popup.style.display = "block";
