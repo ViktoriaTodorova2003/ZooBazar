@@ -13,7 +13,21 @@
 <ul>
     @foreach (var animal in Model.Animals)
     {
-        <li><a href="#" onclick="showAnimalInfo('@animal.name', '@animal.age', '@animal.tag', '@animal.species', '@animal.domain', '@animal.diet', '@animal.dietType')"> @animal.tag - @animal.name | @animal.species | @animal.domain </a></li>
+        <li>
+            <a href="#" onclick="revealAnimalInfo('@animal.tag')">
+                @animal.tag - @animal.name | @animal.species | @animal.domain 
+            </a>
+            <div id="@animal.tag" style="display:none">
+                <h2>@animal.name</h2>
+                <p>@animal.age</p>
+                <p>@animal.tag</p>
+                <p>@animal.species</p>
+                <p>@animal.domain</p>
+                <p>@animal.diet</p>
+                <p>@animal.dietType</p>
+            </div>
+        </li>
+        @*onclick="showAnimalInfo('@animal.name', '@animal.age', '@animal.tag', '@animal.species', '@animal.domain', '@animal.diet', '@animal.dietType')"*@
     }
 </ul>
 
@@ -50,6 +64,19 @@
     </script>
 
     <script>
+
+        function revealAnimalInfo(tag){
+            var element = document.getElementById(tag);
+            if (element.style.display=='none'){
+                element.style.display = 'block';
+            } else{
+                element.style.display='none';
+            }
+            
+        }
+
+
+
         // Extra animal info scripts
         function showAnimalInfo(name, age, tag, species, domain, diet, dietType, listItem) {
             var animalNameElem = document.getElementById("animalName");
