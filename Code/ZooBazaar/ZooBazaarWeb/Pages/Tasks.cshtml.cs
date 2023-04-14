@@ -19,6 +19,8 @@ namespace ZooBazaarWeb.Pages
         [BindProperty]
         public string CardDisplayType { get; set; }
         [BindProperty]
+        public string TaskStatus { get; set; }
+        [BindProperty]
         public List<Job> AllJobs { get; set; } = new List<Job>();
         [BindProperty]
         public List<Job> TodaysJobs { get; set; } = new List<Job>();
@@ -29,6 +31,7 @@ namespace ZooBazaarWeb.Pages
         [BindProperty]
         public Job SelectedJob { get; set; }
 
+
         public void OnGet()
         {
             SetLists();
@@ -38,12 +41,29 @@ namespace ZooBazaarWeb.Pages
         {
             SetLists();
 
-            TaskFilter = Request.Form["TaskStatus"];
-            CardDisplayType = Request.Form["CardDisplayType"];
-            DoneTaskID = Convert.ToInt32(Request.Form["DoneTaskID"]);
-            InfoTaskID = Convert.ToInt32(Request.Form["InfoTaskID"]);
+            if ((string)Request.Form["TaskStatus"] != null)
+            {
+                HttpContext.Session.SetString("TaskStatus", Request.Form["TaskStatus"]);              
+            }
+            TaskFilter = HttpContext.Session.GetString("TaskStatus");         
 
-            if (DoneTaskID != null)
+            if ((string)Request.Form["CardDisplayType"] != null)
+            {
+                HttpContext.Session.SetString("CardDisplayType", Request.Form["CardDisplayType"]);             
+            }
+            CardDisplayType = HttpContext.Session.GetString("CardDisplayType");
+
+            if((string)Request.Form["DoneTaskID"] != null)
+            {
+                HttpContext.Session.SetInt32("DoneTaskID", Convert.ToInt32(Request.Form["DoneTaskID"]));
+            }
+
+            if((string)Request.Form["InfoTaskID"] != null)
+            {
+                HttpContext.Session.SetInt32("InfoTaskID", Convert.ToInt32(Request.Form["InfoTaskID"]));
+            }
+
+            if (HttpContext.Session.GetInt32("DoneTaskID") != null)
             {
                 foreach(Job job in jobManager.GetJobs())
                 {
@@ -58,7 +78,7 @@ namespace ZooBazaarWeb.Pages
                 }         
             }
 
-            if(InfoTaskID != null)
+            if(HttpContext.Session.GetInt32("InfoTaskID") != null)
             {
                 foreach(Job job in jobManager.GetJobs())
                 {

@@ -27,3 +27,11 @@ body {
     width: 250px; 
 }
 
+#markDonebtn, #viewInfoBtn {
+    width: 100%;
+}
+
+
+#markDonebtn {
+    margin-bottom: 5px;
+}
