@@ -44,7 +44,62 @@ namespace ZooBazaar.Operations__Persistance_layer_
 				}
 			}
 			return animals;
-		}	
+		}
+
+        public List<Animal> GetAssignedAnimals(Employee employee)
+        {
+            List<Animal> animals = new List<Animal>();
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "SELECT DISTINCT animal.* FROM Animal LEFT JOIN Tasks ON Animal.Tag = Tasks.Animal WHERE Tasks.Assignee = @AssigneeId";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("AssigneeId", employee.Id);
+                conn.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Animal animal = new Animal(
+                        dr.GetString("Name"),
+                        dr.GetInt32("Age"),
+                        dr.GetString("Tag"),
+                        dr.GetString("Species"),
+                        dr.GetString("Domain"),
+                        dr.GetString("Diet"),
+                        dr.GetString("DietType"),
+                        dr.GetString("Status"));
+                    animals.Add(animal);
+                }
+            }
+            return animals;
+        }
+        public List<Animal> GetUnassignedAnimals()
+        {
+            List<Animal> animals = new List<Animal>();
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "SELECT DISTINCT animal.* FROM Animal LEFT JOIN Tasks ON Animal.Tag = Tasks.Animal WHERE Tasks.Id is null";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                conn.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Animal animal = new Animal(
+                        dr.GetString("Name"),
+                        dr.GetInt32("Age"),
+                        dr.GetString("Tag"),
+                        dr.GetString("Species"),
+                        dr.GetString("Domain"),
+                        dr.GetString("Diet"),
+                        dr.GetString("DietType"),
+                        dr.GetString("Status"));
+                    animals.Add(animal);
+                }
+            }
+            return animals;
+        }
+
         public void StoreAnimal(Animal animal)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())

@@ -35,6 +35,8 @@
             lbAnimals = new ListBox();
             pictureBox1 = new PictureBox();
             panel2 = new Panel();
+            label1 = new Label();
+            assignedToCB = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -73,7 +75,7 @@
             // addAnimalBT
             // 
             addAnimalBT.BackColor = Color.FromArgb(113, 205, 86);
-            addAnimalBT.Location = new Point(551, 91);
+            addAnimalBT.Location = new Point(653, 91);
             addAnimalBT.Name = "addAnimalBT";
             addAnimalBT.Size = new Size(154, 53);
             addAnimalBT.TabIndex = 39;
@@ -113,10 +115,30 @@
             panel2.Size = new Size(440, 237);
             panel2.TabIndex = 44;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(541, 91);
+            label1.Name = "label1";
+            label1.Size = new Size(90, 20);
+            label1.TabIndex = 45;
+            label1.Text = "Assigned to:";
+            // 
+            // assignedToCB
+            // 
+            assignedToCB.FormattingEnabled = true;
+            assignedToCB.Location = new Point(528, 114);
+            assignedToCB.Name = "assignedToCB";
+            assignedToCB.Size = new Size(119, 28);
+            assignedToCB.TabIndex = 46;
+            assignedToCB.SelectedIndexChanged += assignedToCB_SelectedIndexChanged;
+            // 
             // AnimalUC
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(assignedToCB);
+            Controls.Add(label1);
             Controls.Add(btnRefresh);
             Controls.Add(deleteAnimalBT);
             Controls.Add(tbSearchBar);
@@ -141,5 +163,7 @@
         private ListBox lbAnimals;
         private PictureBox pictureBox1;
         private Panel panel2;
+        private Label label1;
+        private ComboBox assignedToCB;
     }
 }

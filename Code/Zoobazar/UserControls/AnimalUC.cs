@@ -9,27 +9,39 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms;
 using ZooBazaar.Model__Business_layer_.Animals;
+using ZooBazaar.Model__Business_layer_.Users;
 
 namespace ZooBazaar.UserControls
 {
     public partial class AnimalUC : UserControl
     {
         AnimalManager animalManager;
+        EmployeeManager employeeManager;
+        List<Employee> employees = new List<Employee>();
         bool hasAccess = true;
 
         public AnimalUC()
         {
             InitializeComponent();
             animalManager = new AnimalManager();
+            employeeManager = new EmployeeManager();
             deleteAnimalBT.FlatStyle = FlatStyle.Flat;
             deleteAnimalBT.FlatAppearance.BorderColor = Color.FromArgb(240, 92, 108);
             addAnimalBT.FlatStyle = FlatStyle.Flat;
             btnRefresh.FlatStyle = FlatStyle.Flat;
+            assignedToCB.DisplayMember = "Name";
 
             if (hasAccess == false)
             {
                 addAnimalBT.Hide();
                 deleteAnimalBT.Hide();
+            }
+
+            assignedToCB.Items.Add("Everyone");
+            assignedToCB.Items.Add("No one");
+            foreach (Employee employee in employeeManager.GetEmployees())
+            {
+                assignedToCB.Items.Add(employee);
             }
         }
 
@@ -53,14 +65,7 @@ namespace ZooBazaar.UserControls
         private void deleteAnimalBT_Click_1(object sender, EventArgs e)
         {
             animalManager.RemoveAnimal(lbAnimals.Text);
-            lbAnimals.Items.Clear();
-            if (animalManager.GetAllAnimals() != null)
-            {
-                foreach (Animal a in animalManager.GetAllAnimals())
-                {
-                    lbAnimals.Items.Add(a.GetInfo());
-                }
-            }
+            btnRefresh_Click_1(sender, e);
         }
 
         private void btnRefresh_Click_1(object sender, EventArgs e)
@@ -112,6 +117,44 @@ namespace ZooBazaar.UserControls
             {
                 lbAnimals.Items.Add(s);
             }
+        }
+
+        private void assignedToCB_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                Employee employee = (Employee)assignedToCB.SelectedItem;
+                lbAnimals.Items.Clear();
+                tbSearchBar.Text = "";
+                if (animalManager.GetAllAnimals() != null)
+                {
+                    foreach (Animal a in animalManager.GetAssignedAnimals(employee))
+                    {
+                        lbAnimals.Items.Add(a.GetInfo());
+                    }
+                }
+            }
+            catch (InvalidCastException)
+            {
+                if ((string)assignedToCB.SelectedItem == "Everyone")
+                {
+                    lbAnimals.Items.Clear();
+                    btnRefresh_Click_1(sender, e);
+                }
+                else if ((string)assignedToCB.SelectedItem == "No one")
+                {
+                    lbAnimals.Items.Clear();
+                    tbSearchBar.Text = "";
+                    if (animalManager.GetAllAnimals() != null)
+                    {
+                        foreach (Animal a in animalManager.GetUnassignedAnimals())
+                        {
+                            lbAnimals.Items.Add(a.GetInfo());
+                        }
+                    }
+                }
+            }
+
         }
     }
 }
