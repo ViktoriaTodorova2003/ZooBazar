@@ -35,3 +35,17 @@ body {
 #markDonebtn {
     margin-bottom: 5px;
 }
+
+@media only screen and (max-width: 768px) {
+#taskList
+{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.my-card-class {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+}

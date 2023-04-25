@@ -71,7 +71,8 @@
                             </form>
                         </div>
                     </div>
-                    <br />        
+                    <br />    
+
                     @if(Model.TaskFilter == "All" || Model.TaskFilter == null)
                     {             
                         @if (Model.CardDisplayType == "cards" || Model.CardDisplayType == null)
@@ -133,6 +134,7 @@
                             </div>
                         }            
                     }
+
             
                     @if(Model.TaskFilter == "Today")
                     {
@@ -341,5 +343,6 @@
     </div>
 <br />
 <br />
+
 </body>
 </html>
