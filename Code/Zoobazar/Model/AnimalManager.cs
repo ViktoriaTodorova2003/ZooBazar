@@ -1,14 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using System.Xml.Linq;
-using ZooBazaar.Model__Business_layer_.Animals;
+﻿using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.Operations__Persistance_layer_;
-using ZooBazaar.Model__Business_layer_.Users;
-using Microsoft.VisualBasic.Logging;
 
 namespace ZooBazaar.Model__Business_layer_.Animals
 {
@@ -27,8 +18,8 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 
         public void RemoveAnimal(string selectedAnimal)
         {
-            Animal toBeDeleted= null;
-            foreach(Animal a in allAnimals)
+            Animal toBeDeleted = null;
+            foreach (Animal a in allAnimals)
             {
                 if (a.GetInfo() == selectedAnimal)
                 {
@@ -38,7 +29,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
             allAnimals.Remove(toBeDeleted);
             animalRepository.DeleteAnimal(toBeDeleted);
 
-		}
+        }
 
         public void DeleteAnimal(Animal selectedAnimal)
         {
@@ -53,11 +44,11 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 
         public List<string> SearchAnimal(string searchBarText)
         {
-            List<string> Results= new List<string>();
-			foreach (Animal a in allAnimals)
-			{
-				if (a.GetInfo().ToLower().Contains(searchBarText.ToLower()))
-				{                                       
+            List<string> Results = new List<string>();
+            foreach (Animal a in allAnimals)
+            {
+                if (a.GetInfo().ToLower().Contains(searchBarText.ToLower()))
+                {
                     if (a.name.ToLower().Contains(searchBarText.ToLower()))
                     {
                         Results.Add(a.GetInfo());
@@ -66,15 +57,15 @@ namespace ZooBazaar.Model__Business_layer_.Animals
                     {
                         Results.Add(a.GetInfo());
                     }
-				}
-			}
+                }
+            }
             if (Results.Count == 0)
             {
                 Results.Add("No reults were found");
             }
 
             return Results;
-		}
+        }
 
         public void SetSelectedAnimal(string selectedAnimalInfo)
         {
@@ -87,9 +78,19 @@ namespace ZooBazaar.Model__Business_layer_.Animals
             }
         }
 
-        public Animal GetSelectedAnimal() 
+        public Animal GetSelectedAnimal()
         {
             return selectedAnimal;
+        }
+
+        public List<Animal> GetAssignedAnimals(Employee employee)
+        {
+            return animalRepository.GetAssignedAnimals(employee);
+        }
+
+        public List<Animal> GetUnassignedAnimals()
+        {
+            return animalRepository.GetUnassignedAnimals();
         }
 
         public List<AnimalLog> GetLogs(Animal animal)
@@ -105,7 +106,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 
         public void ChangeStatus(string newStatus)
         {
-			animalRepository.ChangeStatus(selectedAnimal, newStatus);
-		}
+            animalRepository.ChangeStatus(selectedAnimal, newStatus);
+        }
     }
 }

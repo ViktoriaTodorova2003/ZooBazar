@@ -23,6 +23,8 @@ namespace ZooBazaar
 		public AssignTask()
 		{
 			InitializeComponent();
+            cbxPriority.Hide();
+            label7.Hide();
 
 		}
 
@@ -73,7 +75,7 @@ namespace ZooBazaar
 				}
 			}
 
-			if (cbEmployee.SelectedIndex == -1 || selectedAnimal == null || cbTasks.SelectedIndex == -1 || tbxNotes.Text == "" || cbTasks.SelectedIndex == -1)
+			if (cbEmployee.SelectedIndex == -1 || selectedAnimal == null || cbTasks.SelectedIndex == -1 || tbxNotes.Text == "" || cbTasks.SelectedIndex == -1 /*|| cbxPriority.Text == null*/)
 			{
 				MessageBox.Show("Not all mandatory fields are filled!");
 			}

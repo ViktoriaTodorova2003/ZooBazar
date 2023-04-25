@@ -12,6 +12,7 @@ namespace ZooBazaar.UserControls
         MainForm main;
         Employee employee;
         JobManager jobManager = new JobManager();
+        Task selectedTask;
         List<Job> myJobs = new List<Job>();
 
         public MyTasksUC(Employee employee)
@@ -124,6 +125,26 @@ namespace ZooBazaar.UserControls
             Login login = new Login();
             login.Show();
             main.Close();
+        }
+
+        private void btnMoveTask_Click(object sender, EventArgs e)
+        {
+            if (myTasksList.SelectedItem != null)
+            {
+                foreach (Job job in jobManager.GetJobs())
+                {
+                    if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
+                    {
+                        if(job.Priority != "HIGH")
+                        { 
+                            job.StartDate.AddDays(1);
+                            jobManager.UpdateStatus(job);
+                            MyTasksUC_Load(sender, e);
+                            MessageBox.Show($"Task has been moved to {job.StartDate}");
+                        } 
+                    }
+                }
+            }
         }
     }
 }

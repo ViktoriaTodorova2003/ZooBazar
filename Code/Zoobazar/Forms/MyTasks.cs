@@ -25,16 +25,7 @@ namespace ZooBazaar.Forms
             end1LB.Text = DateOnly.FromDateTime(job.EndDate).ToString();
             status1LB.Text = job.Status.ToString();
             description1LB.Text = job.Description.ToString();
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void MyTasks_Load(object sender, EventArgs e)
-        {
-
+            lblAssignee.Text = job.Assignee.Name.ToString();
         }
     }
 }
