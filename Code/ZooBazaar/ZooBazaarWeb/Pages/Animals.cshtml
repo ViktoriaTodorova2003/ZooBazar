@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Animals";
 }
+<link rel="stylesheet" href="~/css/Animals.css" asp-append-version="true" />
 
 <h1>@ViewData["Title"]</h1>
 
@@ -10,26 +11,36 @@
     <input type="text" name="searchTerm" placeholder="Search animals" value="@Model.SearchTerm" oninput="debounce(submitForm, 500)" autofocus autocomplete="off"/>
 </form>
 
-<ul>
-    @foreach (var animal in Model.Animals)
-    {
-        <li>
-            <a href="#" onclick="revealAnimalInfo('@animal.tag')">
-                @animal.tag - @animal.name | @animal.species | @animal.domain 
-            </a>
-            <div id="@animal.tag" style="display:none">
-                <h2>@animal.name</h2>
-                <p>@animal.age</p>
-                <p>@animal.tag</p>
-                <p>@animal.species</p>
-                <p>@animal.domain</p>
-                <p>@animal.diet</p>
-                <p>@animal.dietType</p>
-            </div>
-        </li>
-        @*onclick="showAnimalInfo('@animal.name', '@animal.age', '@animal.tag', '@animal.species', '@animal.domain', '@animal.diet', '@animal.dietType')"*@
-    }
-</ul>
+
+<div class="all-animals-panel">
+    @*<ul>*@
+        @foreach (var animal in Model.Animals)
+        {
+            
+            @*<li>*@
+                <div class="single-animal">
+                    @*<a href="#" onclick="revealAnimalInfo('@animal.tag')">
+                        @animal.tag - @animal.name | @animal.species | @animal.domain 
+                    </a>*@
+                    <h5>@animal.tag - @animal.name | @animal.species | @animal.domain</h5>
+                    <a href="#" onclick="revealAnimalInfo('@animal.tag')">More Info</a>
+
+                    <div id="@animal.tag" style="display:none">
+                        <h2 class="extra-info">@animal.name</h2>
+                        <p class="extra-info">@animal.age</p>
+                        <p class="extra-info">@animal.tag</p>
+                        <p class="extra-info">@animal.species</p>
+                        <p class="extra-info">@animal.domain</p>
+                        <p class="extra-info">@animal.diet</p>
+                        <p class="extra-info">@animal.dietType</p>
+                    </div>
+                </div>
+            @*</li>*@
+            
+            @*onclick="showAnimalInfo('@animal.name', '@animal.age', '@animal.tag', '@animal.species', '@animal.domain', '@animal.diet', '@animal.dietType')"*@
+        }
+    @*</ul>*@
+</div>
 
 <div id="animalInfoPopup" style="display:none">
     <h2 id="animalName"></h2>
@@ -67,9 +78,12 @@
 
         function revealAnimalInfo(tag){
             var element = document.getElementById(tag);
+            if (!element){
+                return;
+            }
             if (element.style.display=='none'){
                 element.style.display = 'block';
-            } else{
+            } else {
                 element.style.display='none';
             }
             
