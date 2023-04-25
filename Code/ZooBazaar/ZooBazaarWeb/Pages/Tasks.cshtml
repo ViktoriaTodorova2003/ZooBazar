@@ -25,35 +25,40 @@
             integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
             crossorigin="anonymous"></script>
     <!----Own CSS styling----->
-    <link rel="stylesheet" type="text/css" href="~/site.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
 <br />
     <div class="container">
-        <div class="row justify-content-between">
-            <div class="row"
-            <button class="btn btn-secondary" type="button" data-toggle="collapse" data-target="#left-column-content" aria-expanded="false" aria-controls="left-column-content">
-                <span class="collapse-icon">&#9660;</span>
-                <span class="expand-icon d-none">&#9660;</span>
-            </button>
-
+        <div class="card-body">
+            <div class="row justify-content-start">
+                <div class="col-2 p-0">
+                    <button class="btn btn-light btn-block rounded-0" type="button" data-toggle="collapse" data-target="#left-column-content" aria-expanded="false" aria-controls="left-column-content">
+                        <span class="collapse-icon">&#9660;</span>
+                    </button>
+                </div>
+                <div class="col-3 p-0">
+                    <button class="btn btn-light btn-block rounded-0" type="button">Completed tasks</button>
+                </div>
+                <div class="col-3 p-0">
+                    <button class="btn btn-light btn-block rounded-0" type="button">Colleagues</button>
+                </div>
             </div>
+        </div>
+
+
+        <div class="row justify-content-between">
             <div class="col-md-8 border border-secondary border-3 bg-light mb-3 mb-md-0" id="left-column">
                 <br />       
                     <div id="left-column-content" class="show">
                     <div class="d-flex justify-content-between mb-3">
                         <div class="btn-group" role="group" aria-label="Task per date">
                             <form method="post">
-                                <div class="dropdown">                                             
-                                    <button class="btn btn-secondary dropdown-toggle" type="button" id="view-mode-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        Filter tasks
-                                    </button>
-                                    <div class="dropdown-menu" aria-labelledby="view-mode-dropdown">
-                                        <button class="dropdown-item" type="submit" name="TaskStatus" value="Today">Today</button>
-                                        <button class="dropdown-item" type="submit" name="TaskStatus" value="Tomorrow">Tomorrow</button>
-                                        <button class="dropdown-item" type="submit" name="TaskStatus" value="ThisWeek">This week</button>
-                                        <button class="dropdown-item" type="submit" name="TaskStatus" value="All">All</button>          
-                                    </div>
+                                <div class="btn-group mr-2" role="group" aria-label="Filter tasks">
+                                    <button type="submit" class="btn btn-secondary taskBtn" name="TaskStatus" value="Today">Today</button>
+                                    <button type="submit" class="btn btn-secondary ml-2 taskBtn" name="TaskStatus" value="Tomorrow">Tomorrow</button>
+                                    <button type="submit" class="btn btn-secondary ml-2 taskBtn" name="TaskStatus" value="ThisWeek">This week</button>
+                                    <button type="submit" class="btn btn-secondary ml-2 taskBtn" name="TaskStatus" value="All">All</button>
                                 </div>
                             </form>
                         </div>                    
@@ -77,24 +82,23 @@
                     {             
                         @if (Model.CardDisplayType == "cards" || Model.CardDisplayType == null)
                         {
-                            <div class="card-columns" id="taskList">
+                            <div class="card-columns my-card-columns" id="taskList">
                                 @foreach (var task in Model.AllJobs)
                                 {
-                                    <div class="card my-card-class">
+                                    <div class="card my-card-class" onclick="$(this).find('form:first').submit();">
                                         <div class="card-body" style="height: 120px;">
                                             <h5 class="card-title">@task.Name</h5>
                                             <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
                                             <p class="card-text">@task.EndDate.ToShortDateString()</p>
                                         </div>
-                                        <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: space-between;">
+                                        <form method="post">
+                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
+                                        </form>
+                                        <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: flex-end;">
                                             <form method="post">
-                                                <input type="hidden" name="DoneTaskID" value="@task.Id"/>
-                                                <button type="submit" class="btn btn-success btn-sm">Mark as Done</button> 
-                                            </form>      
-                                            <form method="post">
-                                                <input type="hidden" name="InfoTaskID" value="@task.Id"/>
-                                                <button type="submit" class="btn btn-secondary btn-sm">View info</button>
-                                            </form>                              
+                                                <input type="hidden" name="DoneTaskID" value="@task.Id" />
+                                                <button id="markDonebtn" type="submit" class="btn btn-success btn-sm">Mark as Done</button>
+                                            </form>
                                         </div>
                                     </div>
                                 }
@@ -107,35 +111,32 @@
                                 <div class="row">
                                     @foreach (var task in Model.AllJobs)
                                     {
-                                        <div class="col-12 mb-3">
+                                        <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
                                             <div class="card card-horizontal">
                                                 <div class="card-body d-flex justify-content-between">
                                                     <div>
                                                         <h5 class="card-title">@task.Name</h5>
                                                         <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
                                                         <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                        <form method="post">
+                                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
+                                                        </form>
                                                     </div>
                                                     <div class="ml-auto text-right">
                                                         <form method="post">
                                                             <input type="hidden" name="DoneTaskID" value="@task.Id" />
                                                             <button type="submit" class="btn btn-success btn-sm" id="markDonebtn">Mark as Done</button>
-                                                        </form>                                                      
-                                                        <form method="post">
-                                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
-                                                            <button type="submit" class="btn btn-secondary btn-sm" id="viewInfoBtn">View info</button>
                                                         </form>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-
-                                        }
+                                    }
                                 </div>
                             </div>
                         }            
                     }
-
-            
+                    
                     @if(Model.TaskFilter == "Today")
                     {
                     @if (Model.CardDisplayType == "cards" || Model.CardDisplayType == null)
@@ -143,23 +144,22 @@
                         <div class="card-columns" id="taskList">
                             @foreach (var task in Model.TodaysJobs)
                             {
-                                <div class="card my-card-class">
-                                    <div class="card-body" style="height: 120px;">
-                                        <h5 class="card-title">@task.Name</h5>
-                                        <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                        <p class="card-text">@task.EndDate.ToShortDateString()</p>
-                                    </div>
-                                    <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: space-between;">
-                                        <form method="post">
-                                            <input type="hidden" name="DoneTaskID" value="@task.Id" />
-                                            <button type="submit" class="btn btn-success btn-sm">Mark as Done</button>
-                                        </form>
+                                    <div class="card my-card-class" onclick="$(this).find('form:first').submit();">
+                                        <div class="card-body" style="height: 120px;">
+                                            <h5 class="card-title">@task.Name</h5>
+                                            <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                        </div>
                                         <form method="post">
                                             <input type="hidden" name="InfoTaskID" value="@task.Id" />
-                                            <button type="submit" class="btn btn-secondary btn-sm">View info</button>
                                         </form>
+                                        <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: flex-end;">
+                                            <form method="post">
+                                                <input type="hidden" name="DoneTaskID" value="@task.Id" />
+                                                <button type="submit" class="btn btn-success btn-sm">Mark as Done</button>
+                                            </form>
+                                        </div>
                                     </div>
-                                </div>
                             }
                         </div>
                     }
@@ -170,22 +170,21 @@
                             <div class="row">
                                 @foreach (var task in Model.TodaysJobs)
                                 {
-                                    <div class="col-12 mb-3">
+                                    <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
                                         <div class="card card-horizontal">
                                             <div class="card-body d-flex justify-content-between">
                                                 <div>
                                                     <h5 class="card-title">@task.Name</h5>
                                                     <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
                                                     <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                    <form method="post">
+                                                        <input type="hidden" name="InfoTaskID" value="@task.Id" />
+                                                    </form>
                                                 </div>
                                                 <div class="ml-auto text-right">
                                                     <form method="post">
                                                         <input type="hidden" name="DoneTaskID" value="@task.Id" />
                                                         <button type="submit" class="btn btn-success btn-sm" id="markDonebtn">Mark as Done</button>
-                                                    </form>
-                                                    <form method="post">
-                                                        <input type="hidden" name="InfoTaskID" value="@task.Id" />
-                                                        <button type="submit" class="btn btn-secondary btn-sm" id="viewInfoBtn">View info</button>
                                                     </form>
                                                 </div>
                                             </div>
@@ -203,20 +202,19 @@
                             <div class="card-columns" id="taskList">
                                 @foreach (var task in Model.TomorrowsJobs)
                                 {
-                                    <div class="card my-card-class">
+                                    <div class="card my-card-class" onclick="$(this).find('form:first').submit();">
                                         <div class="card-body" style="height: 120px;">
                                             <h5 class="card-title">@task.Name</h5>
                                             <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
                                             <p class="card-text">@task.EndDate.ToShortDateString()</p>
                                         </div>
-                                        <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: space-between;">
+                                        <form method="post">
+                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
+                                        </form>
+                                        <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: flex-end;">
                                             <form method="post">
                                                 <input type="hidden" name="DoneTaskID" value="@task.Id" />
                                                 <button type="submit" class="btn btn-success btn-sm">Mark as Done</button>
-                                            </form>
-                                            <form method="post">
-                                                <input type="hidden" name="InfoTaskID" value="@task.Id" />
-                                                <button type="submit" class="btn btn-secondary btn-sm">View info</button>
                                             </form>
                                         </div>
                                     </div>
@@ -230,22 +228,21 @@
                                 <div class="row">
                                     @foreach (var task in Model.TomorrowsJobs)
                                     {
-                                        <div class="col-12 mb-3">
+                                        <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
                                             <div class="card card-horizontal">
                                                 <div class="card-body d-flex justify-content-between">
                                                     <div>
                                                         <h5 class="card-title">@task.Name</h5>
                                                         <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
                                                         <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                        <form method="post">
+                                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
+                                                        </form>
                                                     </div>
                                                     <div class="ml-auto text-right">
                                                         <form method="post">
                                                             <input type="hidden" name="DoneTaskID" value="@task.Id" />
                                                             <button type="submit" class="btn btn-success btn-sm" id="markDonebtn">Mark as Done</button>
-                                                        </form>
-                                                        <form method="post">
-                                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
-                                                            <button type="submit" class="btn btn-secondary btn-sm" id="viewInfoBtn">View info</button>
                                                         </form>
                                                     </div>
                                                 </div>
@@ -264,20 +261,19 @@
                             <div class="card-columns" id="taskList">
                                 @foreach (var task in Model.ThisWeeksJobs)
                                 {
-                                    <div class="card my-card-class">
+                                    <div class="card my-card-class" onclick="$(this).find('form:first').submit();">
                                         <div class="card-body" style="height: 120px;">
                                             <h5 class="card-title">@task.Name</h5>
                                             <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
                                             <p class="card-text">@task.EndDate.ToShortDateString()</p>
                                         </div>
-                                        <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: space-between;">
+                                        <form method="post">
+                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
+                                        </form>
+                                        <div class="card-footer mt-auto" style="border: none; background-color: white; display: flex; justify-content: flex-end;">
                                             <form method="post">
                                                 <input type="hidden" name="DoneTaskID" value="@task.Id" />
                                                 <button type="submit" class="btn btn-success btn-sm">Mark as Done</button>
-                                            </form>
-                                            <form method="post">
-                                                <input type="hidden" name="InfoTaskID" value="@task.Id" />
-                                                <button type="submit" class="btn btn-secondary btn-sm">View info</button>
                                             </form>
                                         </div>
                                     </div>
@@ -291,22 +287,21 @@
                                 <div class="row">
                                     @foreach (var task in Model.ThisWeeksJobs)
                                     {
-                                        <div class="col-12 mb-3">
+                                        <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
                                             <div class="card card-horizontal">
                                                 <div class="card-body d-flex justify-content-between">
                                                     <div>
                                                         <h5 class="card-title">@task.Name</h5>
                                                         <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
                                                         <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                        <form method="post">
+                                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
+                                                        </form>
                                                     </div>
                                                     <div class="ml-auto text-right">
                                                         <form method="post">
                                                             <input type="hidden" name="DoneTaskID" value="@task.Id" />
                                                             <button type="submit" class="btn btn-success btn-sm" id="markDonebtn">Mark as Done</button>
-                                                        </form>
-                                                        <form method="post">
-                                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
-                                                            <button type="submit" class="btn btn-secondary btn-sm" id="viewInfoBtn">View info</button>
                                                         </form>
                                                     </div>
                                                 </div>
@@ -320,11 +315,11 @@
                 </div>
             </div>
 
-            <div class="col-md-3 border border-secondary border-3 bg-light">
+            <div class="col-md-3 border border-secondary border-3 bg-light my-custom-class">
                 <br />
                 @if (Model.InfoTaskID != null && Model.InfoTaskID != 0)
                 {
-                    <div class="card">
+                    <div class="card my-custom-card">
                         <div class="card-body">
                             <h5 class="card-title">@Model.SelectedJob.Name</h5>
                             <p class="card-text"><strong>Start Date:</strong> @Model.SelectedJob.StartDate.ToShortDateString()</p>
@@ -337,6 +332,7 @@
                     <br />
                 }
             </div>
+
 
     </div>
     <br />

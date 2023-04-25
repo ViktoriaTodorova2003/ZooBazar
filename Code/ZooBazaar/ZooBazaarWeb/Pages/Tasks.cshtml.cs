@@ -96,29 +96,27 @@ namespace ZooBazaarWeb.Pages
         {
             // Remove when login works:
             CurrentUserID = 36;
-            var endOfWeek = DateTime.Today.AddDays((int)DayOfWeek.Sunday - (int)DateTime.Today.DayOfWeek + 7);
+
+            var endOfWeek = DateTime.Today.AddDays(7);
 
             foreach (Job job in jobManager.GetJobs())
             {
                 if (job.Assignee.Id == CurrentUserID)
                 {
-                   // if(job.Status != "Done")
-                    //{
-                        if (job.EndDate == DateTime.Today)
-                        {
-                            TodaysJobs.Add(job);
-                        }
-                        if (job.EndDate == DateTime.Today.AddDays(1))
-                        {
-                            TomorrowsJobs.Add(job);
-                        }
-                        if (job.EndDate <= endOfWeek)
-                        {
-                            ThisWeeksJobs.Add(job);
-                        }
+                    if (job.EndDate == DateTime.Today)
+                    {
+                        TodaysJobs.Add(job);
+                    }
+                    if (job.EndDate == DateTime.Today.AddDays(1))
+                    {
+                        TomorrowsJobs.Add(job);
+                    }
+                    if (job.EndDate >= DateTime.Today && job.EndDate <= endOfWeek)
+                    {
+                        ThisWeeksJobs.Add(job);
+                    }
 
-                        AllJobs.Add(job);
-                   // }
+                    AllJobs.Add(job);
                 }
             }
         }
@@ -131,5 +129,4 @@ namespace ZooBazaarWeb.Pages
             ThisWeeksJobs.Clear();
         }
     }
-
 }
