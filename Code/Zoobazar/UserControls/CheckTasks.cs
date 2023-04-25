@@ -14,7 +14,7 @@ namespace ZooBazaar
             jobs = jobManager.GetJobs();
             foreach (Job job in jobs)
             {
-                lbTasks.Items.Add($"{job.Name} | Status: {job.Status}");
+                lbTasks.Items.Add($"{job.Name} | Status: {job.Status} | Assigned To: {job.Assignee.Name}");
             }
         }
 
@@ -29,7 +29,7 @@ namespace ZooBazaar
                     if (job.Status == comboBox1.SelectedItem.ToString())
                     {
                         lbTasks.Items.Clear();
-                        lbTasks.Items.Add($"{job.Name} | Status: {job.Status}");
+                        lbTasks.Items.Add($"{job.Name} | Status: {job.Status} | Assigned To: {job.Assignee.Name}");
                     }
                 }
             }

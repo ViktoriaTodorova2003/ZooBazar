@@ -21,7 +21,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             List<Job> jobs = new List<Job>();
             using(SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "SELECT * FROM Tasks WHERE Assignee IS NOT NULL AND Animal IS NOT NULL";
+                string sql = "SELECT * FROM Tasks WHERE Assignee IS NOT NULL AND Animal IS NOT NULL ORDER BY 'Status', 'Priority'";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 conn.Open();
 
@@ -35,6 +35,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
                     job.Name = dr.GetString("Name");
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
+                    job.Status = dr.GetString("Priority");
 
                     foreach (Employee employee in employees)
                     {
@@ -81,6 +82,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
                     job.Name = dr.GetString("Name");
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
+                    job.Status = dr.GetString("Priority");
 
                     //foreach (Animal animal in animals)
                     //{
@@ -96,12 +98,12 @@ namespace ZooBazaar.Operations__Persistance_layer_
             return jobs;
         }
 
-        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status)
+        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status, string priority)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
 
-                string sql = "INSERT INTO Tasks(StartDate, EndDate, Name, Description, Status) VALUES(@StartDate, @EndDate, @Name, @Description, @Status)";
+                string sql = "INSERT INTO Tasks(StartDate, EndDate, Name, Description, Status, Priority) VALUES(@StartDate, @EndDate, @Name, @Description, @Status, @Priority)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("StartDate", startDate);
@@ -109,6 +111,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
+                cmd.Parameters.AddWithValue("Priority", priority);
                 conn.Open();
                 effectedRows = cmd.ExecuteNonQuery();                      
             }
@@ -121,11 +124,11 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 return true;
             }
         }
-        public void EditJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval)
+        public void EditJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval, string priority)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, TimeIntervalDays=@Interval WHERE Name=@jobName";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, TimeIntervalDays=@Interval, Priority=@Priority WHERE Name=@jobName";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("jobName", jobName);
@@ -137,6 +140,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
                 cmd.Parameters.AddWithValue("Interval", interval);
+                cmd.Parameters.AddWithValue("Priority", priority);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }

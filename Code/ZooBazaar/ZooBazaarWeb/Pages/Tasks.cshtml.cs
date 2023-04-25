@@ -102,8 +102,8 @@ namespace ZooBazaarWeb.Pages
             {
                 if (job.Assignee.Id == CurrentUserID)
                 {
-                    if(job.Status != "Done")
-                    {
+                   // if(job.Status != "Done")
+                    //{
                         if (job.EndDate == DateTime.Today)
                         {
                             TodaysJobs.Add(job);
@@ -118,7 +118,7 @@ namespace ZooBazaarWeb.Pages
                         }
 
                         AllJobs.Add(job);
-                    }
+                   // }
                 }
             }
         }

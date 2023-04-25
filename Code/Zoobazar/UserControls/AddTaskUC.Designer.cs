@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.panel2 = new System.Windows.Forms.Panel();
+            this.cbxPriority = new System.Windows.Forms.ComboBox();
+            this.Priority = new System.Windows.Forms.Label();
             this.submitBtn = new System.Windows.Forms.Button();
             this.endDate = new System.Windows.Forms.DateTimePicker();
             this.startDate = new System.Windows.Forms.DateTimePicker();
@@ -47,6 +49,8 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
+            this.panel2.Controls.Add(this.cbxPriority);
+            this.panel2.Controls.Add(this.Priority);
             this.panel2.Controls.Add(this.submitBtn);
             this.panel2.Controls.Add(this.endDate);
             this.panel2.Controls.Add(this.startDate);
@@ -57,16 +61,40 @@
             this.panel2.Controls.Add(this.label6);
             this.panel2.Controls.Add(this.label3);
             this.panel2.Controls.Add(this.label2);
-            this.panel2.Location = new System.Drawing.Point(28, 27);
+            this.panel2.Location = new System.Drawing.Point(24, 20);
+            this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(752, 355);
+            this.panel2.Size = new System.Drawing.Size(658, 266);
             this.panel2.TabIndex = 37;
+            // 
+            // cbxPriority
+            // 
+            this.cbxPriority.FormattingEnabled = true;
+            this.cbxPriority.Items.AddRange(new object[] {
+            "HIGH",
+            "MEDIUM",
+            "LOW"});
+            this.cbxPriority.Location = new System.Drawing.Point(92, 111);
+            this.cbxPriority.Name = "cbxPriority";
+            this.cbxPriority.Size = new System.Drawing.Size(219, 23);
+            this.cbxPriority.TabIndex = 18;
+            // 
+            // Priority
+            // 
+            this.Priority.AutoSize = true;
+            this.Priority.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+            this.Priority.Location = new System.Drawing.Point(32, 114);
+            this.Priority.Name = "Priority";
+            this.Priority.Size = new System.Drawing.Size(51, 15);
+            this.Priority.TabIndex = 17;
+            this.Priority.Text = "Priority:";
             // 
             // submitBtn
             // 
-            this.submitBtn.Location = new System.Drawing.Point(590, 319);
+            this.submitBtn.Location = new System.Drawing.Point(516, 239);
+            this.submitBtn.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.submitBtn.Name = "submitBtn";
-            this.submitBtn.Size = new System.Drawing.Size(141, 29);
+            this.submitBtn.Size = new System.Drawing.Size(123, 22);
             this.submitBtn.TabIndex = 16;
             this.submitBtn.Text = "Submit";
             this.submitBtn.UseVisualStyleBackColor = true;
@@ -74,40 +102,44 @@
             // 
             // endDate
             // 
-            this.endDate.Location = new System.Drawing.Point(105, 145);
+            this.endDate.Location = new System.Drawing.Point(92, 85);
+            this.endDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.endDate.Name = "endDate";
-            this.endDate.Size = new System.Drawing.Size(250, 27);
+            this.endDate.Size = new System.Drawing.Size(219, 23);
             this.endDate.TabIndex = 12;
             // 
             // startDate
             // 
-            this.startDate.Location = new System.Drawing.Point(105, 112);
+            this.startDate.Location = new System.Drawing.Point(92, 60);
+            this.startDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.startDate.Name = "startDate";
-            this.startDate.Size = new System.Drawing.Size(250, 27);
+            this.startDate.Size = new System.Drawing.Size(219, 23);
             this.startDate.TabIndex = 11;
             // 
             // descriptionTB
             // 
-            this.descriptionTB.Location = new System.Drawing.Point(105, 217);
+            this.descriptionTB.Location = new System.Drawing.Point(92, 163);
+            this.descriptionTB.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.descriptionTB.Multiline = true;
             this.descriptionTB.Name = "descriptionTB";
-            this.descriptionTB.Size = new System.Drawing.Size(626, 85);
+            this.descriptionTB.Size = new System.Drawing.Size(548, 65);
             this.descriptionTB.TabIndex = 10;
             // 
             // titleTB
             // 
-            this.titleTB.Location = new System.Drawing.Point(105, 79);
+            this.titleTB.Location = new System.Drawing.Point(92, 35);
+            this.titleTB.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.titleTB.Name = "titleTB";
-            this.titleTB.Size = new System.Drawing.Size(250, 27);
+            this.titleTB.Size = new System.Drawing.Size(219, 23);
             this.titleTB.TabIndex = 9;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label9.Location = new System.Drawing.Point(6, 220);
+            this.label9.Location = new System.Drawing.Point(5, 165);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(93, 20);
+            this.label9.Size = new System.Drawing.Size(74, 15);
             this.label9.TabIndex = 8;
             this.label9.Text = "Description:";
             // 
@@ -117,7 +149,7 @@
             this.label7.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.label7.Location = new System.Drawing.Point(2, 2);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(163, 28);
+            this.label7.Size = new System.Drawing.Size(132, 21);
             this.label7.TabIndex = 6;
             this.label7.Text = "Create a new task";
             // 
@@ -125,9 +157,9 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label6.Location = new System.Drawing.Point(55, 82);
+            this.label6.Location = new System.Drawing.Point(48, 38);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(44, 20);
+            this.label6.Size = new System.Drawing.Size(35, 15);
             this.label6.TabIndex = 5;
             this.label6.Text = "Title:";
             // 
@@ -135,9 +167,9 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label3.Location = new System.Drawing.Point(60, 148);
+            this.label3.Location = new System.Drawing.Point(52, 87);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(39, 20);
+            this.label3.Size = new System.Drawing.Size(30, 15);
             this.label3.TabIndex = 2;
             this.label3.Text = "End:";
             // 
@@ -145,9 +177,9 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.label2.Location = new System.Drawing.Point(52, 116);
+            this.label2.Location = new System.Drawing.Point(46, 63);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(47, 20);
+            this.label2.Size = new System.Drawing.Size(38, 15);
             this.label2.TabIndex = 1;
             this.label2.Text = "Start:";
             // 
@@ -155,20 +187,22 @@
             // 
             this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.wood;
             this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(808, 403);
+            this.pictureBox1.Size = new System.Drawing.Size(707, 302);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 36;
             this.pictureBox1.TabStop = false;
             // 
             // AddTaskUC
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.pictureBox1);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "AddTaskUC";
-            this.Size = new System.Drawing.Size(808, 402);
+            this.Size = new System.Drawing.Size(707, 302);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -190,5 +224,7 @@
         private TextBox descriptionTB;
         private TextBox titleTB;
         private Button submitBtn;
+        private ComboBox cbxPriority;
+        private Label Priority;
     }
 }
