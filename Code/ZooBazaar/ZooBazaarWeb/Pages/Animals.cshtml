@@ -15,8 +15,7 @@
 <div class="all-animals-panel">
     @*<ul>*@
         @foreach (var animal in Model.Animals)
-        {
-            
+        {           
             @*<li>*@
                 <div class="single-animal">
                     @*<a href="#" onclick="revealAnimalInfo('@animal.tag')">
@@ -39,6 +38,7 @@
             
             @*onclick="showAnimalInfo('@animal.name', '@animal.age', '@animal.tag', '@animal.species', '@animal.domain', '@animal.diet', '@animal.dietType')"*@
         }
+        <br />
     @*</ul>*@
 </div>
 
