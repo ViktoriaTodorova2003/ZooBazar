@@ -94,6 +94,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
         private void btnHome_Click(object sender, EventArgs e)
         {
+            SetMenuColors(btnHome);
             animaluc2.Hide();
             checkTasks2.Hide();
             assignTask2.Hide();
@@ -103,6 +104,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
         private void btnAnimals_Click(object sender, EventArgs e)
         {
+            SetMenuColors(btnAnimals);
             checkTasks2.Hide();
             assignTask2.Hide();
             homeuc1.Hide();
@@ -112,6 +114,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
         private void btnCheckTasks_Click_1(object sender, EventArgs e)
         {
+            SetMenuColors(btnCheckTasks);
             animaluc2.Hide();
             assignTask2.Hide();
             homeuc1.Hide();
@@ -121,6 +124,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
         private void btnAssignTask_Click(object sender, EventArgs e)
         {
+            SetMenuColors(btnAssignTask);
             animaluc2.Hide();
             checkTasks2.Hide();
             homeuc1.Hide();
@@ -130,6 +134,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
         private void addTasBtn_Click_1(object sender, EventArgs e)
         {
+            SetMenuColors(addTasBtn);
             animaluc2.Hide();
             assignTask2.Hide();
             checkTasks2.Hide();
@@ -140,6 +145,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
         private void adminBT_Click_1(object sender, EventArgs e)
         {
+            SetMenuColors(adminBT);
             animaluc2.Hide();
             checkTasks2.Hide();
             assignTask2.Hide();
@@ -151,6 +157,18 @@ namespace ZooBazaar.Forms__Presentation_layer_
         private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
         {
             Environment.Exit(Environment.ExitCode);
+        }
+
+        public void SetMenuColors(Button selectedButton)
+        {
+            selectedButton.BackColor = Color.FromArgb(0, 192, 0);
+            foreach (Button button in plNavBar.Controls)
+            {
+                if (button != selectedButton)
+                {
+                    button.BackColor = Color.FromArgb(113, 205, 86);
+                }
+            }
         }
     }
 }
