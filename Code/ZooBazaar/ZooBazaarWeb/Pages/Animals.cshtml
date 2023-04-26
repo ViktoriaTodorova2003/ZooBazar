@@ -5,8 +5,6 @@
 }
 <link rel="stylesheet" href="~/css/Animals.css" asp-append-version="true" />
 
-<h1>@ViewData["Title"]</h1>
-
 <form method="get">
     <input type="text" name="searchTerm" placeholder="Search animals" value="@Model.SearchTerm" oninput="debounce(submitForm, 500)" autofocus autocomplete="off"/>
 </form>
