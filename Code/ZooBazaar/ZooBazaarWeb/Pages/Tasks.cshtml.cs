@@ -30,6 +30,7 @@ namespace ZooBazaarWeb.Pages
         public List<Job> ThisWeeksJobs { get; set; } = new List<Job>();
         [BindProperty]
         public Job SelectedJob { get; set; }
+        public string TaskSettings { get; set; }
 
 
         public void OnGet()
@@ -39,7 +40,7 @@ namespace ZooBazaarWeb.Pages
 
         public IActionResult OnPost()
         {
-            SetLists();
+           
 
             if ((string)Request.Form["TaskStatus"] != null)
             {
@@ -62,6 +63,15 @@ namespace ZooBazaarWeb.Pages
             {
                 HttpContext.Session.SetInt32("InfoTaskID", Convert.ToInt32(Request.Form["InfoTaskID"]));
             }
+
+            if ((string)Request.Form["TaskSettings"] != null)
+            {
+                HttpContext.Session.SetString("TaskSettings", Convert.ToString(Request.Form["TaskSettings"]));
+            }
+            TaskSettings = (string)Request.Form["TaskSettings"];
+
+            SetLists();
+
 
             if (HttpContext.Session.GetInt32("DoneTaskID") != null)
             {
@@ -99,24 +109,44 @@ namespace ZooBazaarWeb.Pages
 
             var endOfWeek = DateTime.Today.AddDays(7);
 
+            List<Job> jobs = jobManager.GetJobs();
             foreach (Job job in jobManager.GetJobs())
             {
-                if (job.Assignee.Id == CurrentUserID)
+                if((HttpContext.Session.GetString("TaskSettings") == "ClosedTasks"))
                 {
-                    if (job.EndDate == DateTime.Today)
+                    TaskSettings = "ClosedTasks";
+                    if(job.Status == "Done")
                     {
-                        TodaysJobs.Add(job);
+                        AllJobs.Add(job);
                     }
-                    if (job.EndDate == DateTime.Today.AddDays(1))
-                    {
-                        TomorrowsJobs.Add(job);
-                    }
-                    if (job.EndDate >= DateTime.Today && job.EndDate <= endOfWeek)
-                    {
-                        ThisWeeksJobs.Add(job);
-                    }
-
+                }
+                if ((HttpContext.Session.GetString("TaskSettings") == "AllTasks"))
+                {
+                    TaskSettings = "AllTasks";
                     AllJobs.Add(job);
+                }
+                else
+                {
+                    if((HttpContext.Session.GetString("TaskSettings") != "ClosedTasks") && HttpContext.Session.GetString("TaskSettings") != "AllTasks")
+                    {
+                        TaskSettings = "MyTasks";
+                        if (job.Assignee.Id == CurrentUserID && job.Status != "Done")
+                        {
+                            if (job.EndDate == DateTime.Today)
+                            {
+                                TodaysJobs.Add(job);
+                            }
+                            if (job.EndDate == DateTime.Today.AddDays(1))
+                            {
+                                TomorrowsJobs.Add(job);
+                            }
+                            if (job.EndDate >= DateTime.Today && job.EndDate <= endOfWeek)
+                            {
+                                ThisWeeksJobs.Add(job);
+                            }
+                            AllJobs.Add(job);
+                        }
+                    }
                 }
             }
         }

@@ -23,7 +23,7 @@
     <!-- Bootstrap JavaScript -->
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
             integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-            crossorigin="anonymous"></script>
+            crossorigin="anonymous"></script> 
     <!----Own CSS styling----->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
@@ -32,19 +32,69 @@
     <div class="container">
             <div class="row justify-content-start">
                 <div class="col col-1">
-                <button class="btn btn-light btn-block rounded-0 " type="button" data-toggle="collapse" data-target="#left-column-content" aria-expanded="false" aria-controls="left-column-content">
+                <button class="btn btn-light btn-block rounded-2 " type="button" data-toggle="collapse" data-target="#left-column-content" aria-expanded="false" aria-controls="left-column-content">
                     <span class="collapse-icon">&#9660;</span>
                 </button>
                 </div>
             <div class="col-7 d-flex justify-content-between" id="tasksMenu">
-                <button class="btn btn-light rounded-0 w-100" type="button">My tasks</button>
-                <button class="btn btn-light rounded-0 w-100" type="button">Closed</button>
-                <button class="btn btn-light rounded-0 w-100" type="button">All</button>
+                <form method="post">
+                    <div class="btn-group" role="group" aria-label="Task view">
+                        @if(Model.TaskSettings == "MyTasks")
+                        {
+                            <style>
+                                #myTasks{
+                                    background-color: #e9ecef;
+                                }
+                                #closedTasks{
+                                    background-color: #f8f9fa;
+                                }
+                                #allTasks{
+                                    background-color: #f8f9fa;
+                                }
+                            </style>
+                        }
+                        @if(Model.TaskSettings == "ClosedTasks")
+                        {
+                            <style>
+                                #myTasks {
+                                    background-color: #f8f9fa;
+                                }
+
+                                #closedTasks {
+                                    background-color: #e9ecef;
+                                }
+
+                                #allTasks {
+                                    background-color: #f8f9fa;
+                                }
+                            </style>
+                        }
+                        @if(Model.TaskSettings == "AllTasks")
+                        {
+                            <style>
+                                #myTasks {
+                                    background-color: #f8f9fa;
+                                }
+
+                                #closedTasks {
+                                    background-color: #f8f9fa;
+                                }
+
+                                #allTasks {
+                                    background-color: #e9ecef;
+                                }
+                            </style>
+                        }
+                        <button type="submit" class="btn btn-light" name="TaskSettings" value="MyTasks" id="myTasks">My tasks</button>
+                        <button type="submit" class="btn btn-light" name="TaskSettings" value="ClosedTasks" id="closedTasks">Closed</button>
+                        <button type="submit" class="btn btn-light" name="TaskSettings" value="AllTasks" id="allTasks">All</button>
+                    </div>
+                </form>
             </div>
             </div>
             </div>
             <br />
-
+ 
 
         <div class="row justify-content-between">
             <div class="col-md-8 border border-secondary border-3 bg-light mb-3 mb-md-0" id="left-column">

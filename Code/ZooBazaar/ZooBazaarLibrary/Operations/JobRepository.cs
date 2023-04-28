@@ -35,16 +35,14 @@ namespace ZooBazaar.Operations__Persistance_layer_
                     job.Name = dr.GetString("Name");
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
-                    job.Status = dr.GetString("Priority");
+                    job.Priority = dr.GetString("Priority");
 
                     foreach (Employee employee in employees)
                     {
-
                         if (employee.Id == dr.GetInt32("Assignee"))
                         {
                             job.Assignee = employee;
-                        }
-                        
+                        }                      
                     }
 
                     foreach (Animal animal in animals)

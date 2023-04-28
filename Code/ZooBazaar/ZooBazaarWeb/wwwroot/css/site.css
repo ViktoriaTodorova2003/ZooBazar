@@ -64,16 +64,8 @@ body {
     height: 500px;
 }
 
-
 .taskBtn {
     width: 100px;
     border-radius: 0;
 }
 
-#tasksMenu{
-    border: 1px solid gray;
-}
-
-#collapseButton{
-    border: 1px solid gray;
-}
