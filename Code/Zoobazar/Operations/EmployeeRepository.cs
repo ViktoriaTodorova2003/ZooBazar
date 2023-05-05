@@ -39,7 +39,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
                 Employee employee = null;
-                string sql = "SELECT * FROM Employee WHERE Id=@Id";
+                string sql = "SELECT Employee.*, [Availability].UnavailableDay FROM Employee LEFT JOIN [Availability] ON Employee.Id = [Availability].EmployeeId WHERE Employee.Id=@Id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("Id", id);
                 conn.Open();
@@ -47,13 +47,21 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 SqlDataReader dr = cmd.ExecuteReader();
                 while (dr.Read())
                 {
-                    employee = new Employee(
+                    if(employee is null)
+                    {
+                        employee = new Employee(
                         dr.GetInt32("Id"),
                         dr.GetString("Email"),
                         dr.GetString("Name"),
                         dr.GetString("Password"),
                         dr.GetString("Position"),
                         dr.GetString("PhoneNumber"));
+                        employee.AddUnavailableDay(DateOnly.FromDateTime(dr.GetDateTime("UnavailableDay")));
+                    }
+                    else
+                    {
+                        employee.AddUnavailableDay(DateOnly.FromDateTime(dr.GetDateTime("UnavailableDay")));
+                    }
                 }
                 
                 if (employee != null)
