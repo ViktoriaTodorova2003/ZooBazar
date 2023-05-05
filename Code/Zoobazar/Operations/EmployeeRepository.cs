@@ -1,6 +1,7 @@
 ﻿using System.Data;
 using System.Data.SqlClient;
 using System.Text;
+using ZooBazaar.Exceptions;
 using ZooBazaar.Model__Business_layer_.Users;
 using ZooBazaar.Operations;
 
@@ -31,6 +32,39 @@ namespace ZooBazaar.Operations__Persistance_layer_
                 }
             }
             return employees;
+        }
+
+        public Employee GetEmployee(int id)
+        {
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                Employee employee = null;
+                string sql = "SELECT * FROM Employee WHERE Id=@Id";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("Id", id);
+                conn.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    employee = new Employee(
+                        dr.GetInt32("Id"),
+                        dr.GetString("Email"),
+                        dr.GetString("Name"),
+                        dr.GetString("Password"),
+                        dr.GetString("Position"),
+                        dr.GetString("PhoneNumber"));
+                }
+                
+                if (employee != null)
+                {
+                    return employee;
+                }
+                else
+                {
+                    throw new EmployeesNotFoundException();
+                }
+            }
         }
 
         public void AddEmployee(string email, string password, string position, string name, string phoneNumber)
