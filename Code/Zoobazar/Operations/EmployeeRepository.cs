@@ -14,21 +14,43 @@ namespace ZooBazaar.Operations__Persistance_layer_
             List<Employee> employees = new List<Employee>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "SELECT * FROM Employee";
+                string sql = "SELECT Employee.*, [Availability].UnavailableDay FROM Employee LEFT JOIN [Availability] ON Employee.Id = [Availability].EmployeeId";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 conn.Open();
 
                 SqlDataReader dr = cmd.ExecuteReader();
                 while (dr.Read())
                 {
-                    Employee employee = new Employee(
-                        dr.GetInt32("Id"),
-                        dr.GetString("Email"),
-                        dr.GetString("Name"),
-                        dr.GetString("Password"),
-                        dr.GetString("Position"),
-                        dr.GetString("PhoneNumber"));
-                    employees.Add(employee);
+                    // If the employee has already been added, add the UnavailableDay to that employee.
+                    if (employees.Any(x => x.Id == dr.GetInt32("Id")))
+                    {
+                        foreach (Employee employee in employees)
+                        {
+                            if (employee.Id == dr.GetInt32("Id"))
+                            {
+                                employee.AddUnavailableDay(DateOnly.FromDateTime(dr.GetDateTime("UnavailableDay")));
+                            }
+                        }
+                    }
+
+                    // If employee hadn't yet been added, add the employee to employees.
+                    else
+                    {
+                        Employee employee = new Employee(
+                            dr.GetInt32("Id"),
+                            dr.GetString("Email"),
+                            dr.GetString("Name"),
+                            dr.GetString("Password"),
+                            dr.GetString("Position"),
+                            dr.GetString("PhoneNumber"));
+                        
+                        if (!dr.IsDBNull("UnavailableDay"))
+                        {
+                            employee.AddUnavailableDay(DateOnly.FromDateTime(dr.GetDateTime("UnavailableDay")));
+                        }
+
+                        employees.Add(employee);
+                    }
                 }
             }
             return employees;
