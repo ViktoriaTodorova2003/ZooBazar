@@ -14,6 +14,8 @@ namespace ZooBazaar.Model__Business_layer_.Users
         public string password { get; private set; }
         public string Position { get; private set; }
         public string PhoneNumber { get; private set; }
+        public List<DateOnly> DaysUnavailable { get; private set; } = new List<DateOnly>();
+
         public Employee(int id, string email,string name, string password, string position, string phoneNumber) 
         { 
             this.Id = id;
@@ -37,6 +39,11 @@ namespace ZooBazaar.Model__Business_layer_.Users
         public void ChangePosition(string newPosition)
         {
             this.Position = newPosition;
+        }
+
+        public void AddUnavailableDay(DateOnly unavailableDay)
+        {
+            this.DaysUnavailable.Add(unavailableDay);
         }
 
         public override string ToString()

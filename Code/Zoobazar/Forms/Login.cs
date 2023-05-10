@@ -18,6 +18,8 @@ namespace ZooBazaar
 {
     public partial class Login : Form
     {
+        public Employee employee { get; private set; }
+
         public Login()
         {
             InitializeComponent();
@@ -57,6 +59,7 @@ namespace ZooBazaar
             }
             else
             {
+                this.employee = emp;
                 MainForm mainForm = new MainForm(emp);
                 mainForm.Show();
                 this.Hide();

@@ -29,19 +29,11 @@ namespace ZooBazaar.UserControls
             deleteAnimalBT.FlatAppearance.BorderColor = Color.FromArgb(240, 92, 108);
             addAnimalBT.FlatStyle = FlatStyle.Flat;
             btnRefresh.FlatStyle = FlatStyle.Flat;
-            assignedToCB.DisplayMember = "Name";
 
             if (hasAccess == false)
             {
                 addAnimalBT.Hide();
                 deleteAnimalBT.Hide();
-            }
-
-            assignedToCB.Items.Add("Everyone");
-            assignedToCB.Items.Add("No one");
-            foreach (Employee employee in employeeManager.GetEmployees())
-            {
-                assignedToCB.Items.Add(employee);
             }
         }
 
@@ -100,61 +92,53 @@ namespace ZooBazaar.UserControls
 
         private void AnimalUC_Load(object sender, EventArgs e)
         {
-            lbAnimals.Items.Clear();
-            if (animalManager.GetAllAnimals() != null)
-            {
-                foreach (Animal a in animalManager.GetAllAnimals())
-                {
-                    lbAnimals.Items.Add(a.GetInfo());
-                }
-            }
+            btnRefresh_Click_1(sender, e);
         }
 
         private void tbSearchBar_TextChanged(object sender, EventArgs e)
         {
             lbAnimals.Items.Clear();
-            foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text))
+            if (!checkBox1.Checked)
             {
-                lbAnimals.Items.Add(s);
+                foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text))
+                {
+                    lbAnimals.Items.Add(s);
+                }
+            }
+            else
+            {
+                // ToDo: Change animalManager.SearchAnimal() to search the database instead of a local list
+                foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text/*, LoginManager.loggedInEmployee*/))
+                {
+                    lbAnimals.Items.Add(s);
+                }
             }
         }
 
-        private void assignedToCB_SelectedIndexChanged(object sender, EventArgs e)
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
-            try
+            if (!checkBox1.Checked)
             {
-                Employee employee = (Employee)assignedToCB.SelectedItem;
+                checkBox1.Text = "View all";
+                checkBox1.BackColor = Color.White;
+
                 lbAnimals.Items.Clear();
-                tbSearchBar.Text = "";
+                btnRefresh_Click_1(sender, e);
+            }
+            else
+            {
+                checkBox1.Text = "View assigned";
+                checkBox1.BackColor = Color.Gainsboro;
+
+                lbAnimals.Items.Clear();
                 if (animalManager.GetAllAnimals() != null)
                 {
-                    foreach (Animal a in animalManager.GetAssignedAnimals(employee))
+                    foreach (Animal a in animalManager.GetAssignedAnimals(LoginManager.loggedInEmployee))
                     {
                         lbAnimals.Items.Add(a.GetInfo());
                     }
                 }
             }
-            catch (InvalidCastException)
-            {
-                if ((string)assignedToCB.SelectedItem == "Everyone")
-                {
-                    lbAnimals.Items.Clear();
-                    btnRefresh_Click_1(sender, e);
-                }
-                else if ((string)assignedToCB.SelectedItem == "No one")
-                {
-                    lbAnimals.Items.Clear();
-                    tbSearchBar.Text = "";
-                    if (animalManager.GetAllAnimals() != null)
-                    {
-                        foreach (Animal a in animalManager.GetUnassignedAnimals())
-                        {
-                            lbAnimals.Items.Add(a.GetInfo());
-                        }
-                    }
-                }
-            }
-
         }
     }
 }
