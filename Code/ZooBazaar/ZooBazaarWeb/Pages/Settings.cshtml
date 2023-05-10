@@ -1,0 +1,41 @@
+﻿@page
+@model ZooBazaarWeb.Pages.SettingsModel
+@{
+}
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<div class="container">
+    <div class="row">
+        <div class="card">
+            <div class="card-header">
+                <h5>Settings</h5>
+            </div>
+            <div class="card-body">
+                <form method="get" id="theme-form">
+                    <label for="theme" class="theme">
+                        <span class="theme__toggle-wrap">
+                            <input id="theme" class="theme__toggle" type="checkbox" role="switch" name="theme" value="dark" @(Model.DarkMode ? "checked" : "")>
+                            <span class="theme__fill"></span>
+                            <span class="theme__icon">
+                                <span class="theme__icon-part"></span>
+                                <span class="theme__icon-part"></span>
+                                <span class="theme__icon-part"></span>
+                                <span class="theme__icon-part"></span>
+                                <span class="theme__icon-part"></span>
+                                <span class="theme__icon-part"></span>
+                                <span class="theme__icon-part"></span>
+                                <span class="theme__icon-part"></span>
+                                <span class="theme__icon-part"></span>
+                            </span>
+                        </span>
+                    </label>
+                </form>
+                @if (Model.DarkMode)
+                {
+                    <P>darkmode on</P>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/js/site.js"></script>
