@@ -61,7 +61,7 @@ namespace ZooBazaar.Model__Business_layer_.Animals
             }
             if (Results.Count == 0)
             {
-                Results.Add("No reults were found");
+                Results.Add("No results were found");
             }
 
             return Results;

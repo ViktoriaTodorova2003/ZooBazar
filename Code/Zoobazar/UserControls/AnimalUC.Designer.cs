@@ -35,16 +35,15 @@
             lbAnimals = new ListBox();
             pictureBox1 = new PictureBox();
             panel2 = new Panel();
-            label1 = new Label();
-            assignedToCB = new ComboBox();
+            checkBox1 = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // btnRefresh
             // 
-            btnRefresh.Location = new Point(427, 331);
+            btnRefresh.Location = new Point(525, 326);
             btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(94, 29);
+            btnRefresh.Size = new Size(118, 29);
             btnRefresh.TabIndex = 43;
             btnRefresh.Text = "Refresh";
             btnRefresh.UseVisualStyleBackColor = true;
@@ -53,9 +52,9 @@
             // deleteAnimalBT
             // 
             deleteAnimalBT.BackColor = Color.FromArgb(255, 192, 192);
-            deleteAnimalBT.Location = new Point(87, 331);
+            deleteAnimalBT.Location = new Point(185, 326);
             deleteAnimalBT.Name = "deleteAnimalBT";
-            deleteAnimalBT.Size = new Size(136, 29);
+            deleteAnimalBT.Size = new Size(118, 29);
             deleteAnimalBT.TabIndex = 41;
             deleteAnimalBT.Text = "Delete animal";
             deleteAnimalBT.UseVisualStyleBackColor = false;
@@ -65,9 +64,9 @@
             // 
             tbSearchBar.BackColor = Color.White;
             tbSearchBar.BorderStyle = BorderStyle.FixedSingle;
-            tbSearchBar.Location = new Point(82, 47);
+            tbSearchBar.Location = new Point(87, 51);
             tbSearchBar.Name = "tbSearchBar";
-            tbSearchBar.Size = new Size(440, 27);
+            tbSearchBar.Size = new Size(476, 27);
             tbSearchBar.TabIndex = 40;
             tbSearchBar.Text = " Search";
             tbSearchBar.TextChanged += tbSearchBar_TextChanged;
@@ -75,9 +74,9 @@
             // addAnimalBT
             // 
             addAnimalBT.BackColor = Color.FromArgb(113, 205, 86);
-            addAnimalBT.Location = new Point(653, 91);
+            addAnimalBT.Location = new Point(318, 326);
             addAnimalBT.Name = "addAnimalBT";
-            addAnimalBT.Size = new Size(154, 53);
+            addAnimalBT.Size = new Size(192, 29);
             addAnimalBT.TabIndex = 39;
             addAnimalBT.Text = "Add a new animal";
             addAnimalBT.UseVisualStyleBackColor = false;
@@ -90,7 +89,7 @@
             lbAnimals.ItemHeight = 20;
             lbAnimals.Location = new Point(87, 91);
             lbAnimals.Name = "lbAnimals";
-            lbAnimals.Size = new Size(429, 224);
+            lbAnimals.Size = new Size(647, 224);
             lbAnimals.TabIndex = 37;
             lbAnimals.SelectedIndexChanged += lbAnimals_SelectedIndexChanged;
             lbAnimals.DoubleClick += lbAnimals_DoubleClick;
@@ -112,33 +111,28 @@
             panel2.BackColor = Color.FromArgb(113, 205, 86);
             panel2.Location = new Point(82, 83);
             panel2.Name = "panel2";
-            panel2.Size = new Size(440, 237);
+            panel2.Size = new Size(658, 237);
             panel2.TabIndex = 44;
             // 
-            // label1
+            // checkBox1
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(541, 91);
-            label1.Name = "label1";
-            label1.Size = new Size(90, 20);
-            label1.TabIndex = 45;
-            label1.Text = "Assigned to:";
-            // 
-            // assignedToCB
-            // 
-            assignedToCB.FormattingEnabled = true;
-            assignedToCB.Location = new Point(528, 114);
-            assignedToCB.Name = "assignedToCB";
-            assignedToCB.Size = new Size(119, 28);
-            assignedToCB.TabIndex = 46;
-            assignedToCB.SelectedIndexChanged += assignedToCB_SelectedIndexChanged;
+            checkBox1.Appearance = Appearance.Button;
+            checkBox1.BackColor = Color.Gainsboro;
+            checkBox1.FlatStyle = FlatStyle.Popup;
+            checkBox1.Location = new Point(569, 50);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(165, 27);
+            checkBox1.TabIndex = 45;
+            checkBox1.Text = "View assigned";
+            checkBox1.TextAlign = ContentAlignment.MiddleCenter;
+            checkBox1.UseVisualStyleBackColor = false;
+            checkBox1.CheckedChanged += checkBox1_CheckedChanged;
             // 
             // AnimalUC
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(assignedToCB);
-            Controls.Add(label1);
+            Controls.Add(checkBox1);
             Controls.Add(btnRefresh);
             Controls.Add(deleteAnimalBT);
             Controls.Add(tbSearchBar);
@@ -163,7 +157,6 @@
         private ListBox lbAnimals;
         private PictureBox pictureBox1;
         private Panel panel2;
-        private Label label1;
-        private ComboBox assignedToCB;
+        private CheckBox checkBox1;
     }
 }
