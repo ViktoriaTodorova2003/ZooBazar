@@ -83,6 +83,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             assignTask2.Hide();
             checkTasks2.Hide();
             addTaskuc2.Hide();
+            //  employeesuc1.Hide();
             homeuc1.Show();
             homeuc1.BringToFront();
         }
@@ -98,6 +99,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             animaluc2.Hide();
             checkTasks2.Hide();
             assignTask2.Hide();
+            //  employeesuc1.Hide();
             homeuc1.Show();
             homeuc1.BringToFront();
         }
@@ -109,6 +111,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             assignTask2.Hide();
             homeuc1.Hide();
             animaluc2.Show();
+            //  employeesuc1.Hide();
             animaluc2.BringToFront();
         }
 
@@ -119,6 +122,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             assignTask2.Hide();
             homeuc1.Hide();
             checkTasks2.Show();
+            // employeesuc1.Hide();
             checkTasks2.BringToFront();
         }
 
@@ -128,6 +132,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             animaluc2.Hide();
             checkTasks2.Hide();
             homeuc1.Hide();
+            //   employeesuc1.Hide();
             assignTask2.Show();
             assignTask2.BringToFront();
         }
@@ -139,6 +144,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             assignTask2.Hide();
             checkTasks2.Hide();
             homeuc1.Hide();
+            //  employeesuc1.Hide();
             addTaskuc2.Show();
             addTaskuc2.BringToFront();
         }
@@ -150,6 +156,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             checkTasks2.Hide();
             assignTask2.Hide();
             homeuc1.Hide();
+            //   employeesuc1.Hide();
             adminSettings1.Show();
             adminSettings1.BringToFront();
         }
@@ -169,6 +176,17 @@ namespace ZooBazaar.Forms__Presentation_layer_
                     button.BackColor = Color.FromArgb(113, 205, 86);
                 }
             }
+        }
+
+        private void employeeBtn_Click(object sender, EventArgs e)
+        {
+            /* SetMenuColors(employeeBtn);
+            animaluc2.Hide();
+            checkTasks2.Hide();
+            assignTask2.Hide();
+            homeuc1.Hide();
+            employeesuc1.Show();
+            employeesuc1.BringToFront();*/
         }
     }
 }
