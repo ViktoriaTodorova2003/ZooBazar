@@ -84,7 +84,7 @@ namespace ZooBazaar.Forms
 
         private void AnimalInfo_Load_1(object sender, EventArgs e)
         {
-            List<Animal> animalList = animalManager.GetAllAnimals();
+            List<Animal> animalList = animalManager.GetAnimals();
             int totalItems = animalList.Count;
 
             lb1Name.Text = animalManager.GetSelectedAnimal().GetName();

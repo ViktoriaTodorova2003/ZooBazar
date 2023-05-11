@@ -167,7 +167,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             EmployeeManager employeeManager = new EmployeeManager();
             List<Employee> employees = employeeManager.GetEmployees();
             AnimalManager animalManager = new AnimalManager();
-            List<Animal> animals = animalManager.GetAllAnimals();
+            List<Animal> animals = animalManager.GetAnimals();
             List<AnimalLog> logs = new List<AnimalLog>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {

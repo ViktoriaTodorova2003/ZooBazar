@@ -28,17 +28,22 @@ namespace ZooBazaar.Model__Business_layer_.Animals
             }
         }
 
-        public List<Animal> GetAllAnimals()
+        public List<Animal> GetAnimals()
         {
             return this.animalRepository.GetAnimals();
         }
 
-        public List<Animal> SearchAnimal(string searchBarText)
+        public List<Animal> GetAnimals(string searchBarText)
         {
             return animalRepository.GetAnimals(searchBarText);
         }
 
-        public List<Animal> SearchAnimal(string searchBarText, Employee employee)
+        public List<Animal> GetAnimals(Employee employee)
+        {
+            return animalRepository.GetAnimals(employee);
+        }
+
+        public List<Animal> GetAnimals(string searchBarText, Employee employee)
         {
             return animalRepository.GetAnimals(searchBarText, employee);
         }
@@ -63,11 +68,6 @@ namespace ZooBazaar.Model__Business_layer_.Animals
         public Animal GetSelectedAnimal()
         {
             return selectedAnimal;
-        }
-
-        public List<Animal> GetAssignedAnimals(Employee employee)
-        {
-            return animalRepository.GetAnimals(employee);
         }
 
         public List<AnimalLog> GetLogs(Animal animal)

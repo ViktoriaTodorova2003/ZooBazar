@@ -67,7 +67,7 @@ namespace ZooBazaar
 
 		private void btnSubmit_Click(object sender, EventArgs e)
 		{
-			foreach (Animal animal in animalManager.GetAllAnimals())
+			foreach (Animal animal in animalManager.GetAnimals())
 			{
 				if (animal.name == (string)cbxAnimal.SelectedItem)
 				{
@@ -91,7 +91,7 @@ namespace ZooBazaar
 		{
             List<Job> jobs = jobManager.GetUnclaimedJobs();
             List<Employee> employees = employeeManager.GetEmployees();
-            List<Animal> animals = animalManager.GetAllAnimals();
+            List<Animal> animals = animalManager.GetAnimals();
             foreach (Job j in jobs)
             {
                 cbTasks.Items.Add(j.Name);

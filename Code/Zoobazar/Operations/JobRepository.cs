@@ -17,7 +17,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             EmployeeManager employeeManager = new EmployeeManager();
             List<Employee> employees = employeeManager.GetEmployees();
             AnimalManager animalManager = new AnimalManager();
-            List<Animal> animals = animalManager.GetAllAnimals();
+            List<Animal> animals = animalManager.GetAnimals();
             List<Job> jobs = new List<Job>();
             using(SqlConnection conn = DatabaseConnection.CreateConnection())
             {
@@ -64,7 +64,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
         public List<Job> GetUnclaimedJobs()
         {
             AnimalManager animalManager = new AnimalManager();
-            List<Animal> animals = animalManager.GetAllAnimals();
+            List<Animal> animals = animalManager.GetAnimals();
             List<Job> jobs = new List<Job>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {

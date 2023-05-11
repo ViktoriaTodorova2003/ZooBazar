@@ -63,10 +63,10 @@ namespace ZooBazaar.UserControls
         private void btnRefresh_Click_1(object sender, EventArgs e)
         {
             tbSearchBar.Text = "";
-            if (animalManager.GetAllAnimals() != null)
+            if (animalManager.GetAnimals() != null)
             {
                 lbAnimals.Items.Clear();
-                foreach (Animal a in animalManager.GetAllAnimals())
+                foreach (Animal a in animalManager.GetAnimals())
                 {
                     lbAnimals.Items.Add(a.ToString());
                 }
@@ -100,14 +100,14 @@ namespace ZooBazaar.UserControls
             lbAnimals.Items.Clear();
             if (!checkBox1.Checked)
             {
-                foreach (Animal animal in animalManager.SearchAnimal(tbSearchBar.Text))
+                foreach (Animal animal in animalManager.GetAnimals(tbSearchBar.Text))
                 {
                     lbAnimals.Items.Add(animal.ToString());
                 }
             }
             else
             {
-                foreach (Animal animal in animalManager.SearchAnimal(tbSearchBar.Text, LoginManager.loggedInEmployee))
+                foreach (Animal animal in animalManager.GetAnimals(tbSearchBar.Text, LoginManager.loggedInEmployee))
                 {
                     lbAnimals.Items.Add(animal.ToString());
                 }
@@ -131,9 +131,9 @@ namespace ZooBazaar.UserControls
                 checkBox1.BackColor = Color.White;
 
                 lbAnimals.Items.Clear();
-                if (animalManager.GetAllAnimals() != null)
+                if (animalManager.GetAnimals() != null)
                 {
-                    foreach (Animal a in animalManager.GetAssignedAnimals(LoginManager.loggedInEmployee))
+                    foreach (Animal a in animalManager.GetAnimals(LoginManager.loggedInEmployee))
                     {
                         lbAnimals.Items.Add(a.ToString());
                     }
