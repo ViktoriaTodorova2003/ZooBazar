@@ -46,7 +46,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
 			return animals;
 		}
 
-        public List<Animal> GetAssignedAnimals(Employee employee)
+        public List<Animal> GetAnimals(Employee employee)
         {
             List<Animal> animals = new List<Animal>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
@@ -73,13 +73,44 @@ namespace ZooBazaar.Operations__Persistance_layer_
             }
             return animals;
         }
-        public List<Animal> GetUnassignedAnimals()
+
+        public List<Animal> GetAnimals(string searchText)
         {
             List<Animal> animals = new List<Animal>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "SELECT DISTINCT animal.* FROM Animal LEFT JOIN Tasks ON Animal.Tag = Tasks.Animal WHERE Tasks.Id is null";
+                string sql = "SELECT DISTINCT animal.* FROM Animal WHERE Animal.Tag LIKE CONCAT('%', @SearchText, '%') OR Animal.Name LIKE CONCAT('%', @SearchText, '%') OR Animal.Species LIKE CONCAT('%', @SearchText, '%');";
                 SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("SearchText", searchText);
+                conn.Open();
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Animal animal = new Animal(
+                        dr.GetString("Name"),
+                        dr.GetInt32("Age"),
+                        dr.GetString("Tag"),
+                        dr.GetString("Species"),
+                        dr.GetString("Domain"),
+                        dr.GetString("Diet"),
+                        dr.GetString("DietType"),
+                        dr.GetString("Status"));
+                    animals.Add(animal);
+                }
+            }
+            return animals;
+        }
+
+        public List<Animal> GetAnimals(string searchText, Employee employee)
+        {
+            List<Animal> animals = new List<Animal>();
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "SELECT DISTINCT animal.* FROM Animal LEFT JOIN Tasks ON Animal.Tag = Tasks.Animal WHERE Tasks.Assignee = @AssigneeId AND Animal.Tag LIKE CONCAT('%', @SearchText, '%') OR Animal.Name LIKE CONCAT('%', @SearchText, '%') OR Animal.Species LIKE CONCAT('%', @SearchText, '%')";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("SearchText", searchText);
+                cmd.Parameters.AddWithValue("AssigneeId", employee.Id);
                 conn.Open();
 
                 SqlDataReader dr = cmd.ExecuteReader();

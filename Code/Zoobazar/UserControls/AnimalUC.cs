@@ -62,13 +62,13 @@ namespace ZooBazaar.UserControls
 
         private void btnRefresh_Click_1(object sender, EventArgs e)
         {
-            lbAnimals.Items.Clear();
             tbSearchBar.Text = "";
             if (animalManager.GetAllAnimals() != null)
             {
+                lbAnimals.Items.Clear();
                 foreach (Animal a in animalManager.GetAllAnimals())
                 {
-                    lbAnimals.Items.Add(a.GetInfo());
+                    lbAnimals.Items.Add(a.ToString());
                 }
             }
         }
@@ -100,17 +100,16 @@ namespace ZooBazaar.UserControls
             lbAnimals.Items.Clear();
             if (!checkBox1.Checked)
             {
-                foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text))
+                foreach (Animal animal in animalManager.SearchAnimal(tbSearchBar.Text))
                 {
-                    lbAnimals.Items.Add(s);
+                    lbAnimals.Items.Add(animal.ToString());
                 }
             }
             else
             {
-                // ToDo: Change animalManager.SearchAnimal() to search the database instead of a local list
-                foreach (string s in animalManager.SearchAnimal(tbSearchBar.Text/*, LoginManager.loggedInEmployee*/))
+                foreach (Animal animal in animalManager.SearchAnimal(tbSearchBar.Text, LoginManager.loggedInEmployee))
                 {
-                    lbAnimals.Items.Add(s);
+                    lbAnimals.Items.Add(animal.ToString());
                 }
             }
         }
@@ -119,23 +118,24 @@ namespace ZooBazaar.UserControls
         {
             if (!checkBox1.Checked)
             {
-                checkBox1.Text = "View all";
-                checkBox1.BackColor = Color.White;
+                // Now showing all animals
+                checkBox1.Text = "View assigned";
+                checkBox1.BackColor = Color.Gainsboro;
 
-                lbAnimals.Items.Clear();
                 btnRefresh_Click_1(sender, e);
             }
             else
             {
-                checkBox1.Text = "View assigned";
-                checkBox1.BackColor = Color.Gainsboro;
+                // Now showing assigned animals
+                checkBox1.Text = "View all";
+                checkBox1.BackColor = Color.White;
 
                 lbAnimals.Items.Clear();
                 if (animalManager.GetAllAnimals() != null)
                 {
                     foreach (Animal a in animalManager.GetAssignedAnimals(LoginManager.loggedInEmployee))
                     {
-                        lbAnimals.Items.Add(a.GetInfo());
+                        lbAnimals.Items.Add(a.ToString());
                     }
                 }
             }

@@ -45,11 +45,6 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 			History.Remove(selectedLog);
 		}*/
 
-		public string GetInfo()
-		{
-			return $"{name}: {age} years old, {species} ({tag})";
-		}
-
 		public string GetName()
 		{
 			return name;
@@ -90,9 +85,9 @@ namespace ZooBazaar.Model__Business_layer_.Animals
 			return status;
 		}
 
-		//public override string ToString()
-		//{
-		//	return $"{name}";
-		//}
+		public override string ToString()
+		{
+			return $"{name}: {age} years old, {species} ({tag})";
+		}
 	}
 }
