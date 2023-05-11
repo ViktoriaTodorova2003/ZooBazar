@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
 using ZooBazaar;
 using ZooBazaar.Forms__Presentation_layer_;
-using ZooBazaar.Model__Business_layer_.Animals;
-using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.ModelBusinesslayer.Animals;
+using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace Zoobazar
 {

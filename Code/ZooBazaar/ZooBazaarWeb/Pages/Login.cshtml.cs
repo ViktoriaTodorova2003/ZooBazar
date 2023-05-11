@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
-using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace ZooBazaarWeb.Pages
 {

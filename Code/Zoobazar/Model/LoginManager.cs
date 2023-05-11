@@ -1,8 +1,8 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
-using ZooBazaar.Operations__Persistance_layer_;
+using ZooBazaar.OperationsPersistancelayer;
 
-namespace ZooBazaar.Model__Business_layer_.Users
+namespace ZooBazaar.ModelBusinesslayer.Users
 {
     internal class LoginManager
     {

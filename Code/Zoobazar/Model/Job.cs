@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using ZooBazaar.Model__Business_layer_.Users;
-using ZooBazaar.Model__Business_layer_.Animals;
+using ZooBazaar.ModelBusinesslayer.Users;
+using ZooBazaar.ModelBusinesslayer.Animals;
 
-namespace ZooBazaar.Model__Business_layer_.Jobs
+namespace ZooBazaar.ModelBusinesslayer.Jobs
 {
     public class Job
     {

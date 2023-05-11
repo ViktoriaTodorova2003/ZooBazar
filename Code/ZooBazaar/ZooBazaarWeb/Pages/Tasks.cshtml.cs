@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Reflection;
 using System.Text.Json.Serialization;
-using ZooBazaar.Model__Business_layer_.Jobs;
+using ZooBazaar.ModelBusinesslayer.Jobs;
 
 namespace ZooBazaarWeb.Pages
 {

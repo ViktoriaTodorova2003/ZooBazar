@@ -4,9 +4,9 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
-using ZooBazaar.Operations__Persistance_layer_;
+using ZooBazaar.OperationsPersistancelayer;
 
-namespace ZooBazaar.Model__Business_layer_.Users
+namespace ZooBazaar.ModelBusinesslayer.Users
 {
     public class EmployeeManager
     {

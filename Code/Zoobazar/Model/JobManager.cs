@@ -1,8 +1,8 @@
-﻿using ZooBazaar.Model__Business_layer_.Animals;
-using ZooBazaar.Model__Business_layer_.Users;
-using ZooBazaar.Operations__Persistance_layer_;
+﻿using ZooBazaar.ModelBusinesslayer.Animals;
+using ZooBazaar.ModelBusinesslayer.Users;
+using ZooBazaar.OperationsPersistancelayer;
 
-namespace ZooBazaar.Model__Business_layer_.Jobs
+namespace ZooBazaar.ModelBusinesslayer.Jobs
 {
     public class JobManager
     {

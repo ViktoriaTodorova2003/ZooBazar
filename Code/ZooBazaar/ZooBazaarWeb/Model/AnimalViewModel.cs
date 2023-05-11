@@ -1,4 +1,4 @@
-﻿using ZooBazaar.Model__Business_layer_.Animals;
+﻿using ZooBazaar.ModelBusinesslayer.Animals;
 
 namespace ZooBazaarWeb.Model
 {

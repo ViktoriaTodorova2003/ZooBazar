@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.ModelBusinesslayer.Users;
 
-namespace ZooBazaar.Model__Business_layer_.Animals
+namespace ZooBazaar.ModelBusinesslayer.Animals
 {
     public class AnimalLog
     {

@@ -7,14 +7,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using ZooBazaar.Model__Business_layer_.Animals;
-using ZooBazaar.Model__Business_layer_.Jobs;
-using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.ModelBusinesslayer.Animals;
+using ZooBazaar.ModelBusinesslayer.Jobs;
+using ZooBazaar.ModelBusinesslayer.Users;
 using ZooBazaar.Operations;
 using ZooBazaar.UserControls;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
-namespace ZooBazaar.Operations__Persistance_layer_
+namespace ZooBazaar.OperationsPersistancelayer
 {
     internal class AnimalRepository
     {

@@ -8,8 +8,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms;
-using ZooBazaar.Model__Business_layer_.Animals;
-using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.ModelBusinesslayer.Animals;
+using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace ZooBazaar.UserControls
 {

@@ -1,12 +1,12 @@
 ﻿using System.Data;
 using System.Data.SqlClient;
 using System.Text;
-using ZooBazaar.Model__Business_layer_.Animals;
-using ZooBazaar.Model__Business_layer_.Jobs;
-using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.ModelBusinesslayer.Animals;
+using ZooBazaar.ModelBusinesslayer.Jobs;
+using ZooBazaar.ModelBusinesslayer.Users;
 using ZooBazaar.Operations;
 
-namespace ZooBazaar.Operations__Persistance_layer_
+namespace ZooBazaar.OperationsPersistancelayer
 {
     public class JobRepository
     {
@@ -17,7 +17,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
             EmployeeManager employeeManager = new EmployeeManager();
             List<Employee> employees = employeeManager.GetEmployees();
             AnimalManager animalManager = new AnimalManager();
-            List<Animal> animals = animalManager.GetAllAnimals();
+            List<Animal> animals = animalManager.GetAnimals();
             List<Job> jobs = new List<Job>();
             using(SqlConnection conn = DatabaseConnection.CreateConnection())
             {
@@ -62,7 +62,7 @@ namespace ZooBazaar.Operations__Persistance_layer_
         public List<Job> GetUnclaimedJobs()
         {
             AnimalManager animalManager = new AnimalManager();
-            List<Animal> animals = animalManager.GetAllAnimals();
+            List<Animal> animals = animalManager.GetAnimals();
             List<Job> jobs = new List<Job>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {

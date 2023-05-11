@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using ZooBazaar.Model__Business_layer_;
-using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.ModelBusinesslayer;
+using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace ZooBazaarWeb.Pages
 {

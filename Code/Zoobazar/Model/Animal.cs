@@ -1,6 +1,6 @@
-﻿using ZooBazaar.Model__Business_layer_.Users;
+﻿using ZooBazaar.ModelBusinesslayer.Users;
 
-namespace ZooBazaar.Model__Business_layer_.Animals
+namespace ZooBazaar.ModelBusinesslayer.Animals
 {
 
 	public class Animal

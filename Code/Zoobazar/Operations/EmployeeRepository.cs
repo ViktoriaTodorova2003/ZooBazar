@@ -2,10 +2,10 @@
 using System.Data.SqlClient;
 using System.Text;
 using ZooBazaar.Exceptions;
-using ZooBazaar.Model__Business_layer_.Users;
+using ZooBazaar.ModelBusinesslayer.Users;
 using ZooBazaar.Operations;
 
-namespace ZooBazaar.Operations__Persistance_layer_
+namespace ZooBazaar.OperationsPersistancelayer
 {
     internal class EmployeeRepository
     {
