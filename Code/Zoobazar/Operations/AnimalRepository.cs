@@ -107,7 +107,7 @@ namespace ZooBazaar.OperationsPersistancelayer
             List<Animal> animals = new List<Animal>();
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "SELECT DISTINCT animal.* FROM Animal LEFT JOIN Tasks ON Animal.Tag = Tasks.Animal WHERE Tasks.Assignee = @AssigneeId AND Animal.Tag LIKE CONCAT('%', @SearchText, '%') OR Animal.Name LIKE CONCAT('%', @SearchText, '%') OR Animal.Species LIKE CONCAT('%', @SearchText, '%')";
+                string sql = "SELECT DISTINCT animal.* FROM Animal LEFT JOIN Tasks ON Animal.Tag = Tasks.Animal WHERE Tasks.Assignee = @AssigneeId AND (Animal.Tag LIKE CONCAT('%', @SearchText, '%') OR Animal.Name LIKE CONCAT('%', @SearchText, '%') OR Animal.Species LIKE CONCAT('%', @SearchText, '%'))";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("SearchText", searchText);
                 cmd.Parameters.AddWithValue("AssigneeId", employee.Id);
