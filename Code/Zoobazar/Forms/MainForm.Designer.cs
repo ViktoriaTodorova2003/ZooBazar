@@ -29,95 +29,32 @@
         private void InitializeComponent()
         {
             usercontrolPanel = new Panel();
-            panel = new Panel();
-            addTaskuc2 = new UserControls.AddTaskUC();
-            assignTask2 = new AssignTask();
-            checkTasks2 = new CheckTasks();
-            animaluc2 = new UserControls.AnimalUC();
-            adminSettings1 = new UserControls.AdminSettings();
-            homeuc1 = new UserControls.MyTasksUC(employee);
             btnAnimals = new Button();
             btnAssignTask = new Button();
             btnHome = new Button();
             btnCheckTasks = new Button();
             plNavBar = new Panel();
+            employeesBtn = new Button();
             addTasBtn = new Button();
             adminBT = new Button();
-            usercontrolPanel.SuspendLayout();
-            panel.SuspendLayout();
             plNavBar.SuspendLayout();
             SuspendLayout();
             // 
             // usercontrolPanel
             // 
-            usercontrolPanel.Controls.Add(panel);
             usercontrolPanel.Location = new Point(-1, 48);
             usercontrolPanel.Name = "usercontrolPanel";
             usercontrolPanel.Size = new Size(802, 404);
             usercontrolPanel.TabIndex = 1;
-            // 
-            // panel
-            // 
-            panel.Controls.Add(addTaskuc2);
-            panel.Controls.Add(assignTask2);
-            panel.Controls.Add(checkTasks2);
-            panel.Controls.Add(animaluc2);
-            panel.Controls.Add(adminSettings1);
-            panel.Controls.Add(homeuc1);
-            panel.Location = new Point(1, 6);
-            panel.Name = "panel";
-            panel.Size = new Size(801, 398);
-            panel.TabIndex = 0;
-            // 
-            // addTaskuc2
-            // 
-            addTaskuc2.Location = new Point(-5, -3);
-            addTaskuc2.Name = "addTaskuc2";
-            addTaskuc2.Size = new Size(1010, 502);
-            addTaskuc2.TabIndex = 8;
-            // 
-            // assignTask2
-            // 
-            assignTask2.Location = new Point(-2, 0);
-            assignTask2.Name = "assignTask2";
-            assignTask2.Size = new Size(1001, 496);
-            assignTask2.TabIndex = 7;
-            // 
-            // checkTasks2
-            // 
-            checkTasks2.Location = new Point(-2, 0);
-            checkTasks2.Name = "checkTasks2";
-            checkTasks2.Size = new Size(803, 398);
-            checkTasks2.TabIndex = 6;
-            // 
-            // animaluc2
-            // 
-            animaluc2.Location = new Point(3, 0);
-            animaluc2.Name = "animaluc2";
-            animaluc2.Size = new Size(798, 398);
-            animaluc2.TabIndex = 2;
-            // 
-            // adminSettings1
-            // 
-            adminSettings1.Location = new Point(-3, -2);
-            adminSettings1.Name = "adminSettings1";
-            adminSettings1.Size = new Size(804, 400);
-            adminSettings1.TabIndex = 4;
-            // 
-            // homeuc1
-            // 
-            homeuc1.Location = new Point(0, 0);
-            homeuc1.Name = "homeuc1";
-            homeuc1.Size = new Size(801, 398);
-            homeuc1.TabIndex = 3;
+            usercontrolPanel.Paint += usercontrolPanel_Paint;
             // 
             // btnAnimals
             // 
             btnAnimals.BackColor = Color.FromArgb(113, 205, 86);
             btnAnimals.ForeColor = Color.White;
-            btnAnimals.Location = new Point(132, -1);
+            btnAnimals.Location = new Point(101, -1);
             btnAnimals.Name = "btnAnimals";
-            btnAnimals.Size = new Size(132, 56);
+            btnAnimals.Size = new Size(99, 56);
             btnAnimals.TabIndex = 1;
             btnAnimals.Text = "Animals";
             btnAnimals.UseVisualStyleBackColor = false;
@@ -127,9 +64,9 @@
             // 
             btnAssignTask.BackColor = Color.FromArgb(113, 205, 86);
             btnAssignTask.ForeColor = Color.White;
-            btnAssignTask.Location = new Point(395, -1);
+            btnAssignTask.Location = new Point(299, -2);
             btnAssignTask.Name = "btnAssignTask";
-            btnAssignTask.Size = new Size(132, 57);
+            btnAssignTask.Size = new Size(99, 57);
             btnAssignTask.TabIndex = 4;
             btnAssignTask.Text = "Assign Task";
             btnAssignTask.UseVisualStyleBackColor = false;
@@ -141,7 +78,7 @@
             btnHome.ForeColor = Color.White;
             btnHome.Location = new Point(2, -1);
             btnHome.Name = "btnHome";
-            btnHome.Size = new Size(132, 56);
+            btnHome.Size = new Size(99, 56);
             btnHome.TabIndex = 0;
             btnHome.Text = "My tasks";
             btnHome.UseVisualStyleBackColor = false;
@@ -151,9 +88,9 @@
             // 
             btnCheckTasks.BackColor = Color.FromArgb(113, 205, 86);
             btnCheckTasks.ForeColor = Color.White;
-            btnCheckTasks.Location = new Point(263, -1);
+            btnCheckTasks.Location = new Point(200, -1);
             btnCheckTasks.Name = "btnCheckTasks";
-            btnCheckTasks.Size = new Size(132, 56);
+            btnCheckTasks.Size = new Size(99, 56);
             btnCheckTasks.TabIndex = 2;
             btnCheckTasks.Text = "Check Tasks";
             btnCheckTasks.UseVisualStyleBackColor = false;
@@ -162,6 +99,7 @@
             // plNavBar
             // 
             plNavBar.BackColor = Color.FromArgb(113, 205, 86);
+            plNavBar.Controls.Add(employeesBtn);
             plNavBar.Controls.Add(addTasBtn);
             plNavBar.Controls.Add(adminBT);
             plNavBar.Controls.Add(btnCheckTasks);
@@ -173,13 +111,27 @@
             plNavBar.Size = new Size(803, 56);
             plNavBar.TabIndex = 0;
             // 
+            // employeesBtn
+            // 
+            employeesBtn.BackColor = Color.FromArgb(113, 205, 86);
+            employeesBtn.FlatAppearance.BorderSize = 0;
+            employeesBtn.FlatStyle = FlatStyle.Flat;
+            employeesBtn.ForeColor = Color.White;
+            employeesBtn.Location = new Point(496, -2);
+            employeesBtn.Name = "employeesBtn";
+            employeesBtn.Size = new Size(99, 57);
+            employeesBtn.TabIndex = 7;
+            employeesBtn.Text = "Planning";
+            employeesBtn.UseVisualStyleBackColor = false;
+            employeesBtn.Click += employeesBtn_Click;
+            // 
             // addTasBtn
             // 
             addTasBtn.BackColor = Color.FromArgb(113, 205, 86);
             addTasBtn.ForeColor = Color.White;
-            addTasBtn.Location = new Point(526, -1);
+            addTasBtn.Location = new Point(397, -2);
             addTasBtn.Name = "addTasBtn";
-            addTasBtn.Size = new Size(132, 57);
+            addTasBtn.Size = new Size(99, 57);
             addTasBtn.TabIndex = 6;
             addTasBtn.Text = "Add task";
             addTasBtn.UseVisualStyleBackColor = false;
@@ -208,15 +160,12 @@
             Text = "ZooBazar Desktop";
             FormClosed += MainForm_FormClosed;
             Load += MainForm_Load_1;
-            usercontrolPanel.ResumeLayout(false);
-            panel.ResumeLayout(false);
             plNavBar.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
         private Panel usercontrolPanel;
-        private Panel panel;
         private CheckTasks checkTasks1;
         private AssignTask assignTask1;
         private UserControls.AnimalUC animaluc1;
@@ -226,13 +175,9 @@
         private Button btnCheckTasks;
         private Panel plNavBar;
         private Button adminBT;
-        private UserControls.AdminSettings adminSettings1;
         private UserControls.MyTasksUC homeuc1;
-        private UserControls.AnimalUC animaluc2;
-        private CheckTasks checkTasks2;
         private Button addTasBtn;
         private UserControls.AddTaskUC addTaskuc1;
-        private AssignTask assignTask2;
-        private UserControls.AddTaskUC addTaskuc2;
+        private Button employeesBtn;
     }
 }

@@ -15,11 +15,6 @@ namespace ZooBazaar.UserControls
         Task selectedTask;
         List<Job> myJobs = new List<Job>();
 
-        public MyTasksUC()
-        {
-
-        }
-
         public MyTasksUC(Employee employee)
         {
             InitializeComponent();

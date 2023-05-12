@@ -18,10 +18,23 @@ namespace ZooBazaar.Forms__Presentation_layer_
     public partial class MainForm : Form
     {
         protected Employee employee;
-
+        AnimalUC animaluc2;
+        AssignTask assignTask2;
+        CheckTasks checkTasks2;
+        AddTaskUC addTaskuc2;
+        EmployeesUC employeesuc1;
+        AdminSettings adminSettings1;
+        MyTasksUC myTasksuc1;
         public MainForm(Employee employee)
         {
             this.employee = employee;
+            myTasksuc1 = new MyTasksUC(employee);
+            animaluc2 = new AnimalUC();
+            assignTask2 = new AssignTask();
+            checkTasks2 = new CheckTasks();
+            addTaskuc2 = new AddTaskUC();
+            employeesuc1 = new EmployeesUC();
+            adminSettings1 = new AdminSettings();
             InitializeComponent();
 
             AnimalUC animalUc;
@@ -61,9 +74,9 @@ namespace ZooBazaar.Forms__Presentation_layer_
                     break;
             }
 
-            MyTasksUC uc = this.Controls.Find("homeuc1", true).FirstOrDefault() as MyTasksUC;
+            //  MyTasksUC uc = this.Controls.Find("myTasksuc1", true).FirstOrDefault() as MyTasksUC;
 
-            uc.LogOut(this);
+            //      uc.LogOut(this);
 
             btnHome.FlatStyle = FlatStyle.Flat;
             btnHome.FlatAppearance.BorderSize = 0;
@@ -78,14 +91,21 @@ namespace ZooBazaar.Forms__Presentation_layer_
             adminBT.FlatStyle = FlatStyle.Flat;
             adminBT.FlatAppearance.BorderSize = 0;
 
+            usercontrolPanel.Controls.Add(animaluc2);
+            usercontrolPanel.Controls.Add(assignTask2);
+            usercontrolPanel.Controls.Add(checkTasks2);
+            usercontrolPanel.Controls.Add(addTaskuc2);
+            usercontrolPanel.Controls.Add(employeesuc1);
+            usercontrolPanel.Controls.Add(myTasksuc1);
+            usercontrolPanel.Controls.Add(adminSettings1);
 
             animaluc2.Hide();
             assignTask2.Hide();
             checkTasks2.Hide();
             addTaskuc2.Hide();
-            //  employeesuc1.Hide();
-            homeuc1.Show();
-            homeuc1.BringToFront();
+            employeesuc1.Hide();
+            myTasksuc1.Show();
+            myTasksuc1.BringToFront();
         }
 
         private void MainForm_Load_1(object sender, EventArgs e)
@@ -100,8 +120,8 @@ namespace ZooBazaar.Forms__Presentation_layer_
             checkTasks2.Hide();
             assignTask2.Hide();
             //  employeesuc1.Hide();
-            homeuc1.Show();
-            homeuc1.BringToFront();
+            myTasksuc1.Show();
+            myTasksuc1.BringToFront();
         }
 
         private void btnAnimals_Click(object sender, EventArgs e)
@@ -109,7 +129,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             SetMenuColors(btnAnimals);
             checkTasks2.Hide();
             assignTask2.Hide();
-            homeuc1.Hide();
+            myTasksuc1.Hide();
             animaluc2.Show();
             //  employeesuc1.Hide();
             animaluc2.BringToFront();
@@ -120,7 +140,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             SetMenuColors(btnCheckTasks);
             animaluc2.Hide();
             assignTask2.Hide();
-            homeuc1.Hide();
+            myTasksuc1.Hide();
             checkTasks2.Show();
             // employeesuc1.Hide();
             checkTasks2.BringToFront();
@@ -131,7 +151,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             SetMenuColors(btnAssignTask);
             animaluc2.Hide();
             checkTasks2.Hide();
-            homeuc1.Hide();
+            myTasksuc1.Hide();
             //   employeesuc1.Hide();
             assignTask2.Show();
             assignTask2.BringToFront();
@@ -143,7 +163,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             animaluc2.Hide();
             assignTask2.Hide();
             checkTasks2.Hide();
-            homeuc1.Hide();
+            myTasksuc1.Hide();
             //  employeesuc1.Hide();
             addTaskuc2.Show();
             addTaskuc2.BringToFront();
@@ -155,7 +175,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             animaluc2.Hide();
             checkTasks2.Hide();
             assignTask2.Hide();
-            homeuc1.Hide();
+            myTasksuc1.Hide();
             //   employeesuc1.Hide();
             adminSettings1.Show();
             adminSettings1.BringToFront();
@@ -178,15 +198,21 @@ namespace ZooBazaar.Forms__Presentation_layer_
             }
         }
 
-        private void employeeBtn_Click(object sender, EventArgs e)
+
+        private void usercontrolPanel_Paint(object sender, PaintEventArgs e)
         {
-            /* SetMenuColors(employeeBtn);
+
+        }
+
+        private void employeesBtn_Click(object sender, EventArgs e)
+        {
+            SetMenuColors(employeesBtn);
             animaluc2.Hide();
             checkTasks2.Hide();
             assignTask2.Hide();
-            homeuc1.Hide();
+            myTasksuc1.Hide();
             employeesuc1.Show();
-            employeesuc1.BringToFront();*/
+            employeesuc1.BringToFront();
         }
     }
 }
