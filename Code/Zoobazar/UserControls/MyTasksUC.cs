@@ -15,6 +15,11 @@ namespace ZooBazaar.UserControls
         Task selectedTask;
         List<Job> myJobs = new List<Job>();
 
+        public MyTasksUC()
+        {
+
+        }
+
         public MyTasksUC(Employee employee)
         {
             InitializeComponent();
@@ -97,7 +102,7 @@ namespace ZooBazaar.UserControls
                     {
                         if (job.EndDate.Date >= DateTime.Today && job.EndDate.Date <= DateTime.Today.AddDays(7))
                         {
-                           myTasksList.Items.Add(jobManager.GetInfo(job));
+                            myTasksList.Items.Add(jobManager.GetInfo(job));
                         }
                     }
                     if (tabControl1.SelectedTab == allTasksTab)
@@ -135,16 +140,21 @@ namespace ZooBazaar.UserControls
                 {
                     if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
                     {
-                        if(job.Priority != "HIGH")
-                        { 
+                        if (job.Priority != "HIGH")
+                        {
                             job.StartDate.AddDays(1);
                             jobManager.UpdateStatus(job);
                             MyTasksUC_Load(sender, e);
                             MessageBox.Show($"Task has been moved to {job.StartDate}");
-                        } 
+                        }
                     }
                 }
             }
+        }
+
+        private void pictureBox1_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
