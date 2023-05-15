@@ -41,9 +41,12 @@
             this.button1 = new System.Windows.Forms.Button();
             this.myTasksList = new System.Windows.Forms.ListBox();
             this.btnMoveTask = new System.Windows.Forms.Button();
+            this.nudDays = new System.Windows.Forms.NumericUpDown();
+            this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel1.SuspendLayout();
             this.tabControl1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudDays)).BeginInit();
             this.SuspendLayout();
             // 
             // markCompleteBT
@@ -180,23 +183,56 @@
             this.myTasksList.Name = "myTasksList";
             this.myTasksList.Size = new System.Drawing.Size(535, 139);
             this.myTasksList.TabIndex = 0;
-            this.myTasksList.SelectedIndexChanged += new System.EventHandler(this.myTasksList_SelectedIndexChanged);
             // 
             // btnMoveTask
             // 
-            this.btnMoveTask.Location = new System.Drawing.Point(122, 261);
+            this.btnMoveTask.Location = new System.Drawing.Point(302, 261);
             this.btnMoveTask.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnMoveTask.Name = "btnMoveTask";
-            this.btnMoveTask.Size = new System.Drawing.Size(414, 22);
+            this.btnMoveTask.Size = new System.Drawing.Size(234, 22);
             this.btnMoveTask.TabIndex = 36;
-            this.btnMoveTask.Text = "Move task to next day";
+            this.btnMoveTask.Text = "Move task to different day";
             this.btnMoveTask.UseVisualStyleBackColor = true;
             this.btnMoveTask.Click += new System.EventHandler(this.btnMoveTask_Click);
+            // 
+            // nudDays
+            // 
+            this.nudDays.Location = new System.Drawing.Point(176, 261);
+            this.nudDays.Maximum = new decimal(new int[] {
+            7,
+            0,
+            0,
+            0});
+            this.nudDays.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.nudDays.Name = "nudDays";
+            this.nudDays.Size = new System.Drawing.Size(120, 23);
+            this.nudDays.TabIndex = 37;
+            this.nudDays.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.label2.Location = new System.Drawing.Point(122, 263);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(47, 21);
+            this.label2.TabIndex = 38;
+            this.label2.Text = "Days:";
             // 
             // MyTasksUC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.nudDays);
             this.Controls.Add(this.btnMoveTask);
             this.Controls.Add(this.myTasksList);
             this.Controls.Add(this.tabControl1);
@@ -212,7 +248,9 @@
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.tabControl1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.nudDays)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -230,5 +268,7 @@
         private TabPage thisWeeksTasksTab;
         private TabPage allTasksTab;
         private Button btnMoveTask;
+        private NumericUpDown nudDays;
+        private Label label2;
     }
 }
