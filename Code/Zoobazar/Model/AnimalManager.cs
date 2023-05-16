@@ -24,7 +24,7 @@ namespace ZooBazaar.ModelBusinesslayer.Animals
             }
             else
             {
-                throw new Exception("Selected animal is null");
+                MessageBox.Show("No animal selected");
             }
         }
 
