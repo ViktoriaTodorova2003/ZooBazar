@@ -36,13 +36,14 @@ namespace ZooBazaar.UserControls
             if (myTasksList.SelectedItem != null)
             {
                 foreach (Job job in jobManager.GetJobs())
-                {
+                {                  
                     if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
                     {
-                        job.Status = "Completed";
+                        job.Status = "Done";
                         jobManager.UpdateStatus(job);
                         MyTasksUC_Load(sender, e);
                         MessageBox.Show("Successfully completed task!");
+                        break;
                     }
                 }
             }
@@ -54,7 +55,7 @@ namespace ZooBazaar.UserControls
             myTasksList.Items.Clear();
             foreach (Job job in jobManager.GetJobs())
             {
-                if (job.Assignee.Id == employee.Id && job.Status != "Completed")
+                if (job.Assignee.Id == employee.Id && job.Status != "Done")
                 {
                     myTasksList.Items.Add(jobManager.GetInfo(job));
                 }
@@ -124,7 +125,7 @@ namespace ZooBazaar.UserControls
             myTasksList.Items.Clear();
             foreach (Job job in jobManager.GetJobs())
             {
-                if (job.Assignee.Id == employee.Id && job.Status != "Completed")
+                if (job.Assignee.Id == employee.Id && job.Status != "Done")
                 {
                     if (tabControl1.SelectedTab == todayTasksTab)
                     {
