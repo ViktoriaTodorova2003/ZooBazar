@@ -105,13 +105,16 @@ namespace ZooBazaar.UserControls
                                 {
                                     job.StartDate = job.StartDate.AddDays(Convert.ToDouble(nudDays.Value));
 
-                                    //if (job.StartDate > job.EndDate)
-                                    //{
-                                    //     job.EndDate = job.EndDate.AddDays(Convert.ToDouble(nudDays.Value));
-                                    //}
-                                    jobManager.UpdateDate(job);
-                                    MyTasksUC_Load(sender, e);
-                                    MessageBox.Show($"Task has been moved to {job.StartDate}");
+                                    if (job.StartDate >= job.EndDate)
+                                    {
+                                        MessageBox.Show("You can't move a task past its deadline", "Move error");
+                                    }
+                                    else
+                                    {
+                                        jobManager.UpdateDate(job);
+                                        MyTasksUC_Load(sender, e);
+                                        MessageBox.Show($"Task has been moved to {job.StartDate}");
+                                    }
                                 }
                             }
                         }
