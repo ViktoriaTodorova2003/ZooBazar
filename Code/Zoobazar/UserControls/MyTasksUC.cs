@@ -155,5 +155,21 @@ namespace ZooBazaar.UserControls
                 }
             }
         }
+
+        private void todayTasksTab_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tomorrowTasksTab_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tabControl1_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }
+
