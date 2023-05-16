@@ -159,8 +159,8 @@
                         <div class="row justify-content-center" id="taskList">
                                 @foreach (var task in Model.AllJobs)
                                 {
-                                    <div class="col-12" onclick="$(this).find('form:first').submit();">
-                                    <div class="card card-horizontal w-100">
+                                    <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
+                                        <div class="card card-horizontal w-100">
                                             <div class="card-body d-flex justify-content-between">
                                                 <div>
                                                     <h5 class="card-title">@task.Name</h5>
@@ -214,12 +214,11 @@
 
                     @if (Model.CardDisplayType == "panels")
                     {
-                        <div class="card-deck" id="taskList">
-                            <div class="row">
+                        <div class="row justify-content-center" id="taskList">
                                 @foreach (var task in Model.TodaysJobs)
                                 {
                                     <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
-                                        <div class="card card-horizontal">
+                                        <div class="card card-horizontal w-100">
                                             <div class="card-body d-flex justify-content-between">
                                                 <div>
                                                     <h5 class="card-title">@task.Name</h5>
@@ -240,7 +239,7 @@
                                     </div>
                                 }
                             </div>
-                        </div>
+                      
                     }
                 }
                     @if (Model.TaskFilter == "Tomorrow")
@@ -272,33 +271,32 @@
 
                         @if (Model.CardDisplayType == "panels")
                         {
-                            <div class="card-deck" id="taskList">
-                                <div class="row">
-                                    @foreach (var task in Model.TomorrowsJobs)
-                                    {
-                                        <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
-                                            <div class="card card-horizontal">
-                                                <div class="card-body d-flex justify-content-between">
-                                                    <div>
-                                                        <h5 class="card-title">@task.Name</h5>
-                                                        <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                                        <p class="card-text">@task.EndDate.ToShortDateString()</p>
-                                                        <form method="post">
-                                                            <input type="hidden" name="InfoTaskID" value="@task.Id" />
-                                                        </form>
-                                                    </div>
-                                                    <div class="ml-auto text-right">
-                                                        <form method="post">
-                                                            <input type="hidden" name="DoneTaskID" value="@task.Id" />
-                                                            <button type="submit" class="btn btn-success btn-sm" id="markDonebtn">Mark as Done</button>
-                                                        </form>
-                                                    </div>
+                            <div class="row justify-content-center" id="taskList">
+                                @foreach (var task in Model.TomorrowsJobs)
+                                {
+                                    <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
+                                        <div class="card card-horizontal w-100">
+                                            <div class="card-body d-flex justify-content-between">
+                                                <div>
+                                                    <h5 class="card-title">@task.Name</h5>
+                                                    <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
+                                                    <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                    <form method="post">
+                                                        <input type="hidden" name="InfoTaskID" value="@task.Id" />
+                                                    </form>
+                                                </div>
+                                                <div class="ml-auto text-right">
+                                                    <form method="post">
+                                                        <input type="hidden" name="DoneTaskID" value="@task.Id" />
+                                                        <button type="submit" class="btn btn-success btn-sm" id="markDonebtn">Mark as Done</button>
+                                                    </form>
                                                 </div>
                                             </div>
                                         </div>
-                                    }
-                                </div>
+                                    </div>
+                                }
                             </div>
+                          
                         }
                     }
 
@@ -331,12 +329,11 @@
 
                         @if (Model.CardDisplayType == "panels")
                         {
-                            <div class="card-deck" id="taskList">
-                                <div class="row">
+                        <div class="row justify-content-center" id="taskList">
                                     @foreach (var task in Model.ThisWeeksJobs)
                                     {
                                         <div class="col-12 mb-3" onclick="$(this).find('form:first').submit();">
-                                            <div class="card card-horizontal">
+                                            <div class="card card-horizontal w-100">
                                                 <div class="card-body d-flex justify-content-between">
                                                     <div>
                                                         <h5 class="card-title">@task.Name</h5>
@@ -355,8 +352,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    }
-                                </div>
+                                    }                            
                             </div>
                         }
                     }

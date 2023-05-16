@@ -39,6 +39,24 @@ namespace ZooBazaar.Forms__Presentation_layer_
 
             AnimalUC animalUc;
 
+            usercontrolPanel.Controls.Add(animaluc2);
+            usercontrolPanel.Controls.Add(assignTask2);
+            usercontrolPanel.Controls.Add(checkTasks2);
+            usercontrolPanel.Controls.Add(addTaskuc2);
+            usercontrolPanel.Controls.Add(employeesuc1);
+            usercontrolPanel.Controls.Add(myTasksuc1);
+            usercontrolPanel.Controls.Add(adminSettings1);
+
+            myTasksuc1.GetMain(this);
+
+            animaluc2.Hide();
+            assignTask2.Hide();
+            checkTasks2.Hide();
+            addTaskuc2.Hide();
+            employeesuc1.Hide();
+            myTasksuc1.Show();
+            myTasksuc1.BringToFront();
+
             Employee currentEmployee = employee;
             switch (currentEmployee.Position)
             {
@@ -65,8 +83,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
                     break;
                 case "Secondary caregiver":
                     adminBT.Visible = false;
-                    animalUc = this.Controls.Find("animaluc2", true).FirstOrDefault() as AnimalUC;
-                    animalUc.SetAccess(false);
+                    animaluc2.SetAccess(false);
                     animaluc2.addAnimalBT.Visible = false;
                     animaluc2.deleteAnimalBT.Visible = false;
                     btnAssignTask.Visible = false;
@@ -90,26 +107,6 @@ namespace ZooBazaar.Forms__Presentation_layer_
             addTasBtn.FlatAppearance.BorderSize = 0;
             adminBT.FlatStyle = FlatStyle.Flat;
             adminBT.FlatAppearance.BorderSize = 0;
-
-            usercontrolPanel.Controls.Add(animaluc2);
-            usercontrolPanel.Controls.Add(assignTask2);
-            usercontrolPanel.Controls.Add(checkTasks2);
-            usercontrolPanel.Controls.Add(addTaskuc2);
-            usercontrolPanel.Controls.Add(employeesuc1);
-            usercontrolPanel.Controls.Add(myTasksuc1);
-            usercontrolPanel.Controls.Add(adminSettings1);
-
-            /*  MyTasksUC uc = this.Controls.Find("myTasksuc1", true).FirstOrDefault() as MyTasksUC;
-              uc.GetMain(this);*/
-            myTasksuc1.GetMain(this);
-
-            animaluc2.Hide();
-            assignTask2.Hide();
-            checkTasks2.Hide();
-            addTaskuc2.Hide();
-            employeesuc1.Hide();
-            myTasksuc1.Show();
-            myTasksuc1.BringToFront();
         }
 
         private void MainForm_Load_1(object sender, EventArgs e)
@@ -157,6 +154,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
             checkTasks2.Hide();
             myTasksuc1.Hide();
             //   employeesuc1.Hide();
+            assignTask2.SetInfo();
             assignTask2.Show();
             assignTask2.BringToFront();
         }

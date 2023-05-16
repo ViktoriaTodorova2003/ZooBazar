@@ -8,9 +8,9 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
     {
         JobRepository jobRepository = new JobRepository();
 
-        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status, string domain, string priority)
+        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status, string priority)
         {
-            bool successfull = jobRepository.AddJob(startDate, endDate, name, description, status, domain, priority);
+            bool successfull = jobRepository.AddJob(startDate, endDate, name, description, status, priority);
             if (!successfull)
             {
                 return false;
@@ -53,7 +53,7 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
 
         public string GetInfo(Job job)
         {
-            return $"ID {job.Id}: {job.Name} - Animal: {job.Animal.name}. Start date: {job.StartDate} - Deadline: {job.EndDate}";
+            return $"ID {job.Id}: {job.Name} - Animal: {job.Animal.name}. Start date: {job.StartDate.ToShortDateString()} - Deadline: {job.EndDate.ToShortDateString()}";
         }
     }
 }

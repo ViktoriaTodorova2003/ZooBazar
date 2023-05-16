@@ -98,20 +98,19 @@ namespace ZooBazaar.OperationsPersistancelayer
             return jobs;
         }
 
-        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status, string domain, string priority)
+        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status, string priority)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
 
-                string sql = "INSERT INTO Tasks(StartDate, EndDate, Name, Description, Status, Domain, Priority) VALUES(@StartDate, @EndDate, @Name, @Description, @Status, @Domain, @Priority)";
+                string sql = "INSERT INTO Tasks(StartDate, EndDate, Name, Description, Status, Priority) VALUES(@StartDate, @EndDate, @Name, @Description, @Status, @Priority)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("StartDate", startDate);
                 cmd.Parameters.AddWithValue("EndDate", endDate);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);
-                cmd.Parameters.AddWithValue("Status", status);
-				cmd.Parameters.AddWithValue("Domain", domain);
+                cmd.Parameters.AddWithValue("Status", status);	
 				cmd.Parameters.AddWithValue("Priority", priority);
 				conn.Open();
                 effectedRows = cmd.ExecuteNonQuery();                      
@@ -129,13 +128,13 @@ namespace ZooBazaar.OperationsPersistancelayer
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, @TimeIntervalDays=@Interval WHERE Name=@jobName";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, TimeIntervalDays=@Interval WHERE Name=@jobName";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("jobName", jobName);
                 cmd.Parameters.AddWithValue("StartDate", startDate);
                 cmd.Parameters.AddWithValue("EndDate", endDate);
-                cmd.Parameters.AddWithValue("Assignee", assignedTo);
+                cmd.Parameters.AddWithValue("Assignee", assignedTo.Id);
                 cmd.Parameters.AddWithValue("Animal", animal.tag);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);

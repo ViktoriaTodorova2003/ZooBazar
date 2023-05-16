@@ -113,7 +113,7 @@ namespace ZooBazaar.UserControls
                                     {
                                         jobManager.UpdateDate(job);
                                         MyTasksUC_Load(sender, e);
-                                        MessageBox.Show($"Task has been moved to {job.StartDate}");
+                                        MessageBox.Show($"Task has been moved to {job.StartDate.ToShortDateString()}");
                                     }
                                 }
                             }
