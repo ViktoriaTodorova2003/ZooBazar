@@ -171,6 +171,20 @@ namespace ZooBazaar.OperationsPersistancelayer
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
+        }   
+        
+        public void EditDate(Job job)
+        {
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate WHERE Id=@ID";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("ID", job.Id);
+                cmd.Parameters.AddWithValue("StartDate", job.StartDate);
+                cmd.Parameters.AddWithValue("EndDate", job.EndDate);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
         }
     }
 }

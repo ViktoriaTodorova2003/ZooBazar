@@ -12,7 +12,6 @@ namespace ZooBazaar.UserControls
         MainForm main;
         Employee employee;
         JobManager jobManager = new JobManager();
-        Task selectedTask;
         List<Job> myJobs = new List<Job>();
 
         public MyTasksUC(Employee employee)
@@ -32,11 +31,6 @@ namespace ZooBazaar.UserControls
             main = mainform;
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void markCompleteBT_Click_1(object sender, EventArgs e)
         {
             if (myTasksList.SelectedItem != null)
@@ -54,14 +48,10 @@ namespace ZooBazaar.UserControls
             }
         }
 
-        private void myTasksLB_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void MyTasksUC_Load(object sender, EventArgs e)
         {
             tabControl1.SelectedTab = allTasksTab;
+            myTasksList.Items.Clear();
             foreach (Job job in jobManager.GetJobs())
             {
                 if (job.Assignee.Id == employee.Id && job.Status != "Completed")
@@ -108,11 +98,6 @@ namespace ZooBazaar.UserControls
             }
         }
 
-        private void myTasksList_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void accountSettingsBT_Click(object sender, EventArgs e)
         {
             Account account = new Account(employee);
@@ -133,23 +118,42 @@ namespace ZooBazaar.UserControls
             {
                 foreach (Job job in jobManager.GetJobs())
                 {
-                    if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
+                    if (myTasksList.SelectedItem != null)
                     {
-                        if (job.Priority != "HIGH")
+                        if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
                         {
-                            job.StartDate.AddDays(1);
-                            jobManager.UpdateStatus(job);
-                            MyTasksUC_Load(sender, e);
-                            MessageBox.Show($"Task has been moved to {job.StartDate}");
+                            if (job.Priority != "HIGH")
+                            {
+                                job.StartDate = job.StartDate.AddDays(Convert.ToDouble(nudDays.Value));
+                                jobManager.UpdateDate(job);
+                                MyTasksUC_Load(sender, e);
+                                MessageBox.Show($"Task has been moved to {job.StartDate}");
+                            }
+                            else
+                            {
+                                string message = "This is a High Priority task, Are you sure you want to move it to a different date?";
+                                string title = "Move Task";
+                                MessageBoxButtons buttons = MessageBoxButtons.YesNo;
+                                MessageBoxIcon icon = MessageBoxIcon.Warning;
+                                DialogResult result = MessageBox.Show(message, title, buttons, icon);
+
+                                if (result == DialogResult.Yes)
+                                {
+                                    job.StartDate = job.StartDate.AddDays(Convert.ToDouble(nudDays.Value));
+
+                                    //if (job.StartDate > job.EndDate)
+                                    //{
+                                    //     job.EndDate = job.EndDate.AddDays(Convert.ToDouble(nudDays.Value));
+                                    //}
+                                    jobManager.UpdateDate(job);
+                                    MyTasksUC_Load(sender, e);
+                                    MessageBox.Show($"Task has been moved to {job.StartDate}");
+                                }
+                            }
                         }
                     }
                 }
             }
-        }
-
-        private void pictureBox1_Click_1(object sender, EventArgs e)
-        {
-
         }
     }
 }
