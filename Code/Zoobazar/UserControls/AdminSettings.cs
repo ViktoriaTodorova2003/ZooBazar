@@ -185,7 +185,7 @@ namespace ZooBazaar.UserControls
                 email1TB.Hide();
                 password1TB.Hide();
                 positions1CB.Hide();
-                PhoneNumberTB.Hide();
+                PhoneNumber1TB.Hide();
                 password1TB.Clear();
             }
         }

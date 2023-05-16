@@ -133,7 +133,7 @@
             tomorrowTasksTab.Location = new Point(4, 29);
             tomorrowTasksTab.Name = "tomorrowTasksTab";
             tomorrowTasksTab.Padding = new Padding(3);
-            tomorrowTasksTab.Size = new Size(597, 15);
+            tomorrowTasksTab.Size = new Size(597, 0);
             tomorrowTasksTab.TabIndex = 1;
             tomorrowTasksTab.Text = "Tomorrow";
             tomorrowTasksTab.UseVisualStyleBackColor = true;
@@ -143,7 +143,7 @@
             thisWeeksTasksTab.Location = new Point(4, 29);
             thisWeeksTasksTab.Name = "thisWeeksTasksTab";
             thisWeeksTasksTab.Padding = new Padding(3);
-            thisWeeksTasksTab.Size = new Size(597, 15);
+            thisWeeksTasksTab.Size = new Size(597, 0);
             thisWeeksTasksTab.TabIndex = 2;
             thisWeeksTasksTab.Text = "This week";
             thisWeeksTasksTab.UseVisualStyleBackColor = true;
@@ -153,7 +153,7 @@
             allTasksTab.Location = new Point(4, 29);
             allTasksTab.Name = "allTasksTab";
             allTasksTab.Padding = new Padding(3);
-            allTasksTab.Size = new Size(597, 15);
+            allTasksTab.Size = new Size(597, 0);
             allTasksTab.TabIndex = 3;
             allTasksTab.Text = "All";
             allTasksTab.UseVisualStyleBackColor = true;
@@ -180,7 +180,7 @@
             // 
             // btnMoveTask
             // 
-            btnMoveTask.Location = new Point(212, 40);
+            btnMoveTask.Location = new Point(212, 41);
             btnMoveTask.Name = "btnMoveTask";
             btnMoveTask.Size = new Size(267, 29);
             btnMoveTask.TabIndex = 36;

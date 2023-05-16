@@ -40,8 +40,6 @@ namespace ZooBazaarWeb.Pages
 
         public IActionResult OnPost()
         {
-           
-
             if ((string)Request.Form["TaskStatus"] != null)
             {
                 HttpContext.Session.SetString("TaskStatus", Request.Form["TaskStatus"]);              
@@ -71,7 +69,6 @@ namespace ZooBazaarWeb.Pages
             TaskSettings = (string)Request.Form["TaskSettings"];
 
             SetLists();
-
 
             if (HttpContext.Session.GetInt32("DoneTaskID") != null)
             {

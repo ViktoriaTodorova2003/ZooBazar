@@ -36,7 +36,7 @@ namespace ZooBazaar.UserControls
             if (myTasksList.SelectedItem != null)
             {
                 foreach (Job job in jobManager.GetJobs())
-                {                  
+                {
                     if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
                     {
                         job.Status = "Done";
