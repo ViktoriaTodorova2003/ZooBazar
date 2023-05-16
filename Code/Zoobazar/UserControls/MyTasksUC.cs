@@ -107,7 +107,7 @@ namespace ZooBazaar.UserControls
 
                                     if (job.StartDate >= job.EndDate)
                                     {
-                                        MessageBox.Show("You can't move a task past its deadline", "You fucking moron");
+                                        MessageBox.Show("You can't move a task past its deadline", "Move error");
                                     }
                                     else
                                     {
