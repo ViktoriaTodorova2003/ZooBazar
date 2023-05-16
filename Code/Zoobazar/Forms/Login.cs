@@ -13,6 +13,7 @@ using ZooBazaar.Forms__Presentation_layer_;
 using ZooBazaar.ModelBusinesslayer.Users;
 using ZooBazaar.UserControls;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
+using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace ZooBazaar
 {
@@ -28,6 +29,7 @@ namespace ZooBazaar
         private void loginBT_Click(object sender, EventArgs e)
         {
             LoginManager loginManager = new LoginManager();
+            EmployeeManager employeeManager = new EmployeeManager();
             Employee emp = null;
 
             try
@@ -37,7 +39,10 @@ namespace ZooBazaar
                     loading.Show();
                     loading.Refresh();
                     emp = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
-                }
+                    employeeManager.SetLoggedInEmployee(emp);
+                    
+
+				}
             }
             catch (SqlException)
             {
@@ -69,5 +74,10 @@ namespace ZooBazaar
         private void Login_Load(object sender, EventArgs e)
         {
         }
-    }
+
+		private void loginBT_Click_1(object sender, EventArgs e)
+		{
+
+		}
+	}
 }

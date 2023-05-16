@@ -12,8 +12,11 @@ namespace ZooBazaar.ModelBusinesslayer.Users
     {
         EmployeeRepository employeeRepository = new EmployeeRepository();
         LoginManager loginManager = new LoginManager();
+       
 
-        public void AddEmployee(string email, string password, string position, string name, string phoneNumber)
+		
+
+		public void AddEmployee(string email, string password, string position, string name, string phoneNumber)
         {
             employeeRepository.AddEmployee(email, loginManager.HashPassword(password), position, name, phoneNumber);
         }
@@ -53,5 +56,7 @@ namespace ZooBazaar.ModelBusinesslayer.Users
 		    return new Employee(int.Parse(employeeString["Id"]), employeeString["Email"], employeeString["Password"], employeeString["Position"], employeeString["Name"], employeeString["PhoneNumber"]);*/
 		    return null;
 		}
+
+        
 	}
 }

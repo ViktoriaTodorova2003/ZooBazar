@@ -14,6 +14,7 @@ namespace ZooBazaar.Forms
     public partial class Account : Form
     {
         EmployeeManager mng = new EmployeeManager();
+        LoginManager loginManager = new LoginManager();
         public Account(Employee employee)
         {
             InitializeComponent();
@@ -38,9 +39,12 @@ namespace ZooBazaar.Forms
 
         private void editBT_Click(object sender, EventArgs e)
         {
-            passwordTB.Show();
-            submitBT.Show();
-        }
+            /*passwordTB.Show();
+            submitBT.Show();*/
+            
+
+
+		}
 
         private void submitBT_Click(object sender, EventArgs e)
         {

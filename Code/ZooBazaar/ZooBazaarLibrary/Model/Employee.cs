@@ -8,12 +8,12 @@ namespace ZooBazaar.ModelBusinesslayer.Users
 {
     public class Employee
     {
-        public int Id { get; private set; }
-        public string Email { get; private set; }
-        public string Name { get; private set; }
-        public string password { get; private set; }
-        public string Position { get; private set; }
-        public string PhoneNumber { get; private set; }
+        public int Id { get;  set; }
+        public string Email { get;  set; }
+        public string Name { get;  set; }
+        public string password { get;  set; }
+        public string Position { get;  set; }
+        public string PhoneNumber { get;  set; }
         public Employee(int id, string email,string name, string password, string position, string phoneNumber) 
         { 
             this.Id = id;

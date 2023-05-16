@@ -24,7 +24,8 @@ namespace ZooBazaar.ModelBusinesslayer.Users
             }
         }
 
-        public string HashPassword(string password)
+
+		public string HashPassword(string password)
         {
             using (MD5 = new MD5CryptoServiceProvider())
             {
