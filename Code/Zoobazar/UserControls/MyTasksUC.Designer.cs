@@ -110,10 +110,10 @@
             tabControl1.Controls.Add(thisWeeksTasksTab);
             tabControl1.Controls.Add(allTasksTab);
             tabControl1.ItemSize = new Size(150, 25);
-            tabControl1.Location = new Point(3, 28);
+            tabControl1.Location = new Point(7, 30);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(605, 36);
+            tabControl1.Size = new Size(605, 31);
             tabControl1.SizeMode = TabSizeMode.Fixed;
             tabControl1.TabIndex = 1;
             tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged_1;
@@ -123,11 +123,10 @@
             todayTasksTab.Location = new Point(4, 29);
             todayTasksTab.Name = "todayTasksTab";
             todayTasksTab.Padding = new Padding(3);
-            todayTasksTab.Size = new Size(597, 15);
+            todayTasksTab.Size = new Size(597, 0);
             todayTasksTab.TabIndex = 0;
             todayTasksTab.Text = "Today";
             todayTasksTab.UseVisualStyleBackColor = true;
-            todayTasksTab.Click += todayTasksTab_Click;
             // 
             // tomorrowTasksTab
             // 
@@ -138,7 +137,6 @@
             tomorrowTasksTab.TabIndex = 1;
             tomorrowTasksTab.Text = "Tomorrow";
             tomorrowTasksTab.UseVisualStyleBackColor = true;
-            tomorrowTasksTab.Click += tomorrowTasksTab_Click;
             // 
             // thisWeeksTasksTab
             // 
@@ -155,7 +153,7 @@
             allTasksTab.Location = new Point(4, 29);
             allTasksTab.Name = "allTasksTab";
             allTasksTab.Padding = new Padding(3);
-            allTasksTab.Size = new Size(597, 3);
+            allTasksTab.Size = new Size(597, 15);
             allTasksTab.TabIndex = 3;
             allTasksTab.Text = "All";
             allTasksTab.UseVisualStyleBackColor = true;

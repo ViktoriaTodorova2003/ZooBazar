@@ -47,18 +47,21 @@ namespace ZooBazaar.Forms__Presentation_layer_
                     btnAssignTask.Visible = false;
                     addTasBtn.Visible = false;
                     btnAssignTask.Visible = false;
+                    employeesBtn.Visible = false;
                     break;
                 case "Dietitian":
                     adminBT.Visible = false;
                     btnAssignTask.Visible = false;
                     addTasBtn.Visible = false;
                     btnAssignTask.Visible = false;
+                    employeesBtn.Visible = false;
                     break;
                 case "Veterinarian":
                     adminBT.Visible = false;
                     btnAssignTask.Visible = false;
                     addTasBtn.Visible = false;
                     btnAssignTask.Visible = false;
+                    employeesBtn.Visible = false;
                     break;
                 case "Secondary caregiver":
                     adminBT.Visible = false;
@@ -69,14 +72,11 @@ namespace ZooBazaar.Forms__Presentation_layer_
                     btnAssignTask.Visible = false;
                     addTasBtn.Visible = false;
                     btnAssignTask.Visible = false;
+                    employeesBtn.Visible = false;
                     break;
                 case "Administration":
                     break;
             }
-
-            //  MyTasksUC uc = this.Controls.Find("myTasksuc1", true).FirstOrDefault() as MyTasksUC;
-
-            //      uc.LogOut(this);
 
             btnHome.FlatStyle = FlatStyle.Flat;
             btnHome.FlatAppearance.BorderSize = 0;
@@ -98,6 +98,10 @@ namespace ZooBazaar.Forms__Presentation_layer_
             usercontrolPanel.Controls.Add(employeesuc1);
             usercontrolPanel.Controls.Add(myTasksuc1);
             usercontrolPanel.Controls.Add(adminSettings1);
+
+            /*  MyTasksUC uc = this.Controls.Find("myTasksuc1", true).FirstOrDefault() as MyTasksUC;
+              uc.GetMain(this);*/
+            myTasksuc1.GetMain(this);
 
             animaluc2.Hide();
             assignTask2.Hide();

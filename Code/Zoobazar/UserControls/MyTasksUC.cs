@@ -26,7 +26,7 @@ namespace ZooBazaar.UserControls
             MyTasksUC_Load(null, null);
         }
 
-        public void LogOut(MainForm mainform)
+        public void GetMain(MainForm mainform)
         {
             main = mainform;
         }
@@ -57,43 +57,6 @@ namespace ZooBazaar.UserControls
                 if (job.Assignee.Id == employee.Id && job.Status != "Completed")
                 {
                     myTasksList.Items.Add(jobManager.GetInfo(job));
-                }
-            }
-        }
-
-        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            myTasksList.Items.Clear();
-            foreach (Job job in jobManager.GetJobs())
-            {
-                if (job.Assignee.Id == employee.Id && job.Status != "Completed")
-                {
-                    if (tabControl1.SelectedTab == todayTasksTab)
-                    {
-                        if (job.EndDate.Date == DateTime.Today)
-                        {
-                            myTasksList.Items.Add(jobManager.GetInfo(job));
-                        }
-                    }
-                    if (tabControl1.SelectedTab == tomorrowTasksTab)
-                    {
-                        DateTime tomorrow = DateTime.Today.AddDays(1);
-                        if (job.EndDate.Date == tomorrow)
-                        {
-                            myTasksList.Items.Add(jobManager.GetInfo(job));
-                        }
-                    }
-                    if (tabControl1.SelectedTab == thisWeeksTasksTab)
-                    {
-                        if (job.EndDate.Date >= DateTime.Today && job.EndDate.Date <= DateTime.Today.AddDays(7))
-                        {
-                            myTasksList.Items.Add(jobManager.GetInfo(job));
-                        }
-                    }
-                    if (tabControl1.SelectedTab == allTasksTab)
-                    {
-                        myTasksList.Items.Add(jobManager.GetInfo(job));
-                    }
                 }
             }
         }
@@ -156,19 +119,41 @@ namespace ZooBazaar.UserControls
             }
         }
 
-        private void todayTasksTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tomorrowTasksTab_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void tabControl1_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-
+            myTasksList.Items.Clear();
+            foreach (Job job in jobManager.GetJobs())
+            {
+                if (job.Assignee.Id == employee.Id && job.Status != "Completed")
+                {
+                    if (tabControl1.SelectedTab == todayTasksTab)
+                    {
+                        if (job.EndDate.Date == DateTime.Today)
+                        {
+                            myTasksList.Items.Add(jobManager.GetInfo(job));
+                        }
+                    }
+                    if (tabControl1.SelectedTab == tomorrowTasksTab)
+                    {
+                        DateTime tomorrow = DateTime.Today.AddDays(1);
+                        if (job.EndDate.Date == tomorrow)
+                        {
+                            myTasksList.Items.Add(jobManager.GetInfo(job));
+                        }
+                    }
+                    if (tabControl1.SelectedTab == thisWeeksTasksTab)
+                    {
+                        if (job.EndDate.Date >= DateTime.Today && job.EndDate.Date <= DateTime.Today.AddDays(7))
+                        {
+                            myTasksList.Items.Add(jobManager.GetInfo(job));
+                        }
+                    }
+                    if (tabControl1.SelectedTab == allTasksTab)
+                    {
+                        myTasksList.Items.Add(jobManager.GetInfo(job));
+                    }
+                }
+            }
         }
     }
 }
