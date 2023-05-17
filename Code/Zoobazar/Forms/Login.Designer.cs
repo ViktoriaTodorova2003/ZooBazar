@@ -28,97 +28,96 @@
         /// </summary>
         private void InitializeComponent()
         {
-			this.emailTB = new System.Windows.Forms.TextBox();
-			this.passwordTB = new System.Windows.Forms.TextBox();
-			this.loginBT = new System.Windows.Forms.Button();
-			this.emailLB = new System.Windows.Forms.Label();
-			this.passwordLB = new System.Windows.Forms.Label();
-			this.pictureBox1 = new System.Windows.Forms.PictureBox();
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-			this.SuspendLayout();
-			// 
-			// emailTB
-			// 
-			this.emailTB.Location = new System.Drawing.Point(171, 69);
-			this.emailTB.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-			this.emailTB.Name = "emailTB";
-			this.emailTB.Size = new System.Drawing.Size(263, 27);
-			this.emailTB.TabIndex = 0;
-			// 
-			// passwordTB
-			// 
-			this.passwordTB.Location = new System.Drawing.Point(171, 153);
-			this.passwordTB.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-			this.passwordTB.Name = "passwordTB";
-			this.passwordTB.PasswordChar = '*';
-			this.passwordTB.Size = new System.Drawing.Size(263, 27);
-			this.passwordTB.TabIndex = 1;
-			this.passwordTB.UseSystemPasswordChar = true;
-			// 
-			// loginBT
-			// 
-			this.loginBT.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-			this.loginBT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-			this.loginBT.Location = new System.Drawing.Point(234, 221);
-			this.loginBT.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-			this.loginBT.Name = "loginBT";
-			this.loginBT.Size = new System.Drawing.Size(119, 29);
-			this.loginBT.TabIndex = 2;
-			this.loginBT.Text = "Login";
-			this.loginBT.UseVisualStyleBackColor = true;
-			this.loginBT.Click += new System.EventHandler(this.loginBT_Click_1);
-			// 
-			// emailLB
-			// 
-			this.emailLB.AutoSize = true;
-			this.emailLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-			this.emailLB.ForeColor = System.Drawing.Color.White;
-			this.emailLB.Location = new System.Drawing.Point(117, 73);
-			this.emailLB.Name = "emailLB";
-			this.emailLB.Size = new System.Drawing.Size(51, 20);
-			this.emailLB.TabIndex = 3;
-			this.emailLB.Text = "Email:";
-			// 
-			// passwordLB
-			// 
-			this.passwordLB.AutoSize = true;
-			this.passwordLB.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-			this.passwordLB.ForeColor = System.Drawing.Color.White;
-			this.passwordLB.Location = new System.Drawing.Point(93, 156);
-			this.passwordLB.Name = "passwordLB";
-			this.passwordLB.Size = new System.Drawing.Size(80, 20);
-			this.passwordLB.TabIndex = 4;
-			this.passwordLB.Text = "Password:";
-			// 
-			// pictureBox1
-			// 
-			this.pictureBox1.Image = global::ZooBazaar.Properties.Resources.annie_spratt_hX_hf2lPpUU_unsplash_removebg_preview1;
-			this.pictureBox1.Location = new System.Drawing.Point(-6, 69);
-			this.pictureBox1.Name = "pictureBox1";
-			this.pictureBox1.Size = new System.Drawing.Size(581, 187);
-			this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-			this.pictureBox1.TabIndex = 5;
-			this.pictureBox1.TabStop = false;
-			// 
-			// Login
-			// 
-			this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(205)))), ((int)(((byte)(86)))));
-			this.ClientSize = new System.Drawing.Size(602, 321);
-			this.Controls.Add(this.passwordLB);
-			this.Controls.Add(this.emailLB);
-			this.Controls.Add(this.loginBT);
-			this.Controls.Add(this.passwordTB);
-			this.Controls.Add(this.emailTB);
-			this.Controls.Add(this.pictureBox1);
-			this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-			this.Name = "Login";
-			this.Text = "Login";
-			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-			this.ResumeLayout(false);
-			this.PerformLayout();
-
+            emailTB = new TextBox();
+            passwordTB = new TextBox();
+            loginBT = new Button();
+            emailLB = new Label();
+            passwordLB = new Label();
+            pictureBox1 = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            SuspendLayout();
+            // 
+            // emailTB
+            // 
+            emailTB.Location = new Point(171, 69);
+            emailTB.Margin = new Padding(3, 4, 3, 4);
+            emailTB.Name = "emailTB";
+            emailTB.Size = new Size(263, 27);
+            emailTB.TabIndex = 0;
+            // 
+            // passwordTB
+            // 
+            passwordTB.Location = new Point(171, 153);
+            passwordTB.Margin = new Padding(3, 4, 3, 4);
+            passwordTB.Name = "passwordTB";
+            passwordTB.PasswordChar = '*';
+            passwordTB.Size = new Size(263, 27);
+            passwordTB.TabIndex = 1;
+            passwordTB.UseSystemPasswordChar = true;
+            // 
+            // loginBT
+            // 
+            loginBT.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            loginBT.ForeColor = Color.FromArgb(113, 205, 86);
+            loginBT.Location = new Point(234, 221);
+            loginBT.Margin = new Padding(3, 4, 3, 4);
+            loginBT.Name = "loginBT";
+            loginBT.Size = new Size(119, 29);
+            loginBT.TabIndex = 2;
+            loginBT.Text = "Login";
+            loginBT.UseVisualStyleBackColor = true;
+            loginBT.Click += loginBT_Click;
+            // 
+            // emailLB
+            // 
+            emailLB.AutoSize = true;
+            emailLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            emailLB.ForeColor = Color.White;
+            emailLB.Location = new Point(117, 73);
+            emailLB.Name = "emailLB";
+            emailLB.Size = new Size(51, 20);
+            emailLB.TabIndex = 3;
+            emailLB.Text = "Email:";
+            // 
+            // passwordLB
+            // 
+            passwordLB.AutoSize = true;
+            passwordLB.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            passwordLB.ForeColor = Color.White;
+            passwordLB.Location = new Point(93, 156);
+            passwordLB.Name = "passwordLB";
+            passwordLB.Size = new Size(80, 20);
+            passwordLB.TabIndex = 4;
+            passwordLB.Text = "Password:";
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.annie_spratt_hX_hf2lPpUU_unsplash_removebg_preview1;
+            pictureBox1.Location = new Point(-6, 69);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(581, 187);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 5;
+            pictureBox1.TabStop = false;
+            // 
+            // Login
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(113, 205, 86);
+            ClientSize = new Size(602, 321);
+            Controls.Add(passwordLB);
+            Controls.Add(emailLB);
+            Controls.Add(loginBT);
+            Controls.Add(passwordTB);
+            Controls.Add(emailTB);
+            Controls.Add(pictureBox1);
+            Margin = new Padding(3, 4, 3, 4);
+            Name = "Login";
+            Text = "Login";
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion

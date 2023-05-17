@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Reflection;
+using System.Security.Claims;
 using System.Text.Json.Serialization;
 using ZooBazaar.ModelBusinesslayer.Jobs;
 
@@ -101,8 +102,8 @@ namespace ZooBazaarWeb.Pages
 
         public void SetLists()
         {
-            // Remove when login works:
-            CurrentUserID = 36;
+            var userIdentity = HttpContext.User.Identity as ClaimsIdentity;
+            CurrentUserID = Convert.ToInt32(userIdentity.FindFirst("id")?.Value);
 
             var endOfWeek = DateTime.Today.AddDays(7);
 

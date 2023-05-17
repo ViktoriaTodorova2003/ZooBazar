@@ -132,7 +132,7 @@ namespace ZooBazaar.UserControls
                 {
                     if (tabControl1.SelectedTab == todayTasksTab)
                     {
-                        if (job.EndDate.Date == DateTime.Today)
+                        if (job.StartDate.Date == DateTime.Today)
                         {
                             myTasksList.Items.Add(jobManager.GetInfo(job));
                         }
@@ -140,14 +140,14 @@ namespace ZooBazaar.UserControls
                     if (tabControl1.SelectedTab == tomorrowTasksTab)
                     {
                         DateTime tomorrow = DateTime.Today.AddDays(1);
-                        if (job.EndDate.Date == tomorrow)
+                        if (job.StartDate.Date == tomorrow)
                         {
                             myTasksList.Items.Add(jobManager.GetInfo(job));
                         }
                     }
                     if (tabControl1.SelectedTab == thisWeeksTasksTab)
                     {
-                        if (job.EndDate.Date >= DateTime.Today && job.EndDate.Date <= DateTime.Today.AddDays(7))
+                        if (job.StartDate.Date >= DateTime.Today && job.StartDate.Date <= DateTime.Today.AddDays(7))
                         {
                             myTasksList.Items.Add(jobManager.GetInfo(job));
                         }

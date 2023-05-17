@@ -40,9 +40,9 @@ namespace ZooBazaar
                     loading.Refresh();
                     emp = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
                     employeeManager.SetLoggedInEmployee(emp);
-                    
 
-				}
+
+                }
             }
             catch (SqlException)
             {
@@ -70,14 +70,5 @@ namespace ZooBazaar
                 this.Hide();
             }
         }
-
-        private void Login_Load(object sender, EventArgs e)
-        {
-        }
-
-		private void loginBT_Click_1(object sender, EventArgs e)
-		{
-
-		}
-	}
+    }
 }
