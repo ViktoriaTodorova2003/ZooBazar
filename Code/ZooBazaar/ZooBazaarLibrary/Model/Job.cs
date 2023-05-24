@@ -11,9 +11,8 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
     public class Job
     {
         public int Id { get; set; }
-        public Animal Animal { get; set; } // TODO: Add to database
+        public Animal Animal { get; set; } 
         public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
         public Employee Assignee { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
@@ -27,7 +26,7 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
 
         public override string ToString()
         {
-            return $"{Name}, Assigned animal: {Animal.name}, Deadline: {DateOnly.FromDateTime(EndDate)}, Priority: {Priority}";
+            return $"{Name}, Assigned animal: {Animal.name}, Priority: {Priority}";
         }
     }
 }
