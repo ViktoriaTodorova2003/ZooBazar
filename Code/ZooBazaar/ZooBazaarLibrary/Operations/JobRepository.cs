@@ -31,7 +31,6 @@ namespace ZooBazaar.OperationsPersistancelayer
                     Job job= new Job();
                     job.Id = dr.GetInt32("Id");
                     job.StartDate = dr.GetDateTime("StartDate");
-                    job.EndDate = dr.GetDateTime("EndDate");
                     job.Name = dr.GetString("Name");
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
@@ -76,7 +75,6 @@ namespace ZooBazaar.OperationsPersistancelayer
                     Job job = new Job();
                     job.Id = dr.GetInt32("Id");
                     job.StartDate = dr.GetDateTime("StartDate");
-                    job.EndDate = dr.GetDateTime("EndDate");
                     job.Name = dr.GetString("Name");
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
@@ -96,16 +94,15 @@ namespace ZooBazaar.OperationsPersistancelayer
             return jobs;
         }
 
-        public bool AddJob(DateTime startDate, DateTime endDate, string name, string description, string status, string priority)
+        public bool AddJob(DateTime startDate, string name, string description, string status, string priority)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
 
-                string sql = "INSERT INTO Tasks(StartDate, EndDate, Name, Description, Status, Priority) VALUES(@StartDate, @EndDate, @Name, @Description, @Status, @Priority)";
+                string sql = "INSERT INTO Tasks(StartDate, Name, Description, Status, Priority) VALUES(@StartDate, @Name, @Description, @Status, @Priority)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("StartDate", startDate);
-                cmd.Parameters.AddWithValue("EndDate", endDate);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
@@ -122,16 +119,15 @@ namespace ZooBazaar.OperationsPersistancelayer
                 return true;
             }
         }
-        public void EditJob(DateTime startDate, DateTime endDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval, string priority)
+        public void EditJob(DateTime startDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval, string priority)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, TimeIntervalDays=@Interval, Priority=@Priority WHERE Name=@jobName";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, TimeIntervalDays=@Interval, Priority=@Priority WHERE Name=@jobName";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("jobName", jobName);
                 cmd.Parameters.AddWithValue("StartDate", startDate);
-                cmd.Parameters.AddWithValue("EndDate", endDate);
                 cmd.Parameters.AddWithValue("Assignee", assignedTo.Id);
                 cmd.Parameters.AddWithValue("Animal", animal.tag);
                 cmd.Parameters.AddWithValue("Name", name);
