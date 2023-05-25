@@ -42,7 +42,8 @@ namespace ZooBazaar.OperationsPersistancelayer
                             dr.GetString("Name"),
                             dr.GetString("Password"),
                             dr.GetString("Position"),
-                            dr.GetString("PhoneNumber"));
+                            dr.GetString("PhoneNumber"),
+                            dr.GetBoolean("FirstLogin"));
                         
                         if (!dr.IsDBNull("UnavailableDay"))
                         {
@@ -77,7 +78,8 @@ namespace ZooBazaar.OperationsPersistancelayer
                         dr.GetString("Name"),
                         dr.GetString("Password"),
                         dr.GetString("Position"),
-                        dr.GetString("PhoneNumber"));
+                        dr.GetString("PhoneNumber"),
+                        dr.GetBoolean("FirstLogin"));
                         employee.AddUnavailableDay(DateOnly.FromDateTime(dr.GetDateTime("UnavailableDay")));
                     }
                     else

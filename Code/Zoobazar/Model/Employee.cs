@@ -15,8 +15,9 @@ namespace ZooBazaar.ModelBusinesslayer.Users
         public string Position { get; private set; }
         public string PhoneNumber { get; private set; }
         public List<DateOnly> DaysUnavailable { get; private set; } = new List<DateOnly>();
+        public bool FirstLogin { get; set; }
 
-        public Employee(int id, string email,string name, string password, string position, string phoneNumber) 
+        public Employee(int id, string email,string name, string password, string position, string phoneNumber, bool firstLogin) 
         { 
             this.Id = id;
             this.Email = email;
@@ -24,6 +25,7 @@ namespace ZooBazaar.ModelBusinesslayer.Users
             this.password = password;
             this.Position = position;
             this.PhoneNumber = phoneNumber;
+            this.FirstLogin = firstLogin;
         }
 
         public void ChangeEmail(string newEmail) 

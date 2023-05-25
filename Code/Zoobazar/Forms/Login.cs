@@ -29,7 +29,12 @@ namespace ZooBazaar
                     emp = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
                     employeeManager.SetLoggedInEmployee(emp);
 
-
+                    #region First login prompt
+                    if (employeeManager.loggedInEmployee.FirstLogin)
+                    {
+                        // ToDo: Add change password prompt for #38
+                    }
+                    #endregion
                 }
             }
             catch (SqlException)

@@ -14,7 +14,9 @@ namespace ZooBazaar.ModelBusinesslayer.Users
         public string Password { get;  set; }
         public string Position { get;  set; }
         public string PhoneNumber { get;  set; }
-        public Employee(int id, string email,string name, string password, string position, string phoneNumber) 
+        public bool FirstLogin { get; set; }
+
+        public Employee(int id, string email,string name, string password, string position, string phoneNumber, bool firstLogin) 
         { 
             this.Id = id;
             this.Email = email;
@@ -22,6 +24,7 @@ namespace ZooBazaar.ModelBusinesslayer.Users
             this.Password = password;
             this.Position = position;
             this.PhoneNumber = phoneNumber;
+            this.FirstLogin = firstLogin;
         }
 
         public Employee()

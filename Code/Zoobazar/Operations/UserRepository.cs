@@ -26,7 +26,7 @@ namespace ZooBazaar.OperationsPersistancelayer
                     SqlDataReader reader = cmd.ExecuteReader();
                     if (reader.Read())
                     {
-                        emp = new Employee((int)reader["Id"], (string)reader["Email"], (string)reader["Name"], (string)reader["Password"], (string)reader["Position"], (string)reader["PhoneNumber"]);
+                        emp = new Employee((int)reader["Id"], (string)reader["Email"], (string)reader["Name"], (string)reader["Password"], (string)reader["Position"], (string)reader["PhoneNumber"], (bool)reader["FirstLogin"]);
                     }
                     return emp;
                 }
