@@ -101,13 +101,14 @@ namespace ZooBazaar.OperationsPersistancelayer
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "INSERT INTO Employee(Email, Password, Position, Name, PhoneNumber) VALUES(@Email, @Password, @Position, @Name, @Phone)";
+                string sql = "INSERT INTO Employee(Email, Password, Position, Name, PhoneNumber, FirstLogin) VALUES(@Email, @Password, @Position, @Name, @Phone, @FirstLogin)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("Email", email);
                 cmd.Parameters.AddWithValue("Password", password);
                 cmd.Parameters.AddWithValue("Position", position);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Phone", phoneNumber);
+                cmd.Parameters.AddWithValue("FirstLogin", true);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
