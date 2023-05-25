@@ -1,18 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Data.SqlClient;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using System.Data.SqlClient;
 using ZooBazaar.Forms;
 using ZooBazaar.Forms__Presentation_layer_;
-using ZooBazaar.ModelBusinesslayer.Users;
-using ZooBazaar.UserControls;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace ZooBazaar
