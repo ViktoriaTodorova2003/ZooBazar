@@ -31,7 +31,7 @@ namespace ZooBazaarWeb.Pages
 		public IActionResult OnPost()
 		{
 			Console.WriteLine("---------" + this.Employee.Email);
-			Employee loggedinEmployee = this.loginManager.CheckLogin(this.Employee.Email, this.Employee.password);
+			Employee loggedinEmployee = this.loginManager.CheckLogin(this.Employee.Email, this.Employee.Password);
 			if (loggedinEmployee != null)
 			{
 				Console.WriteLine($"You have logged in as {Employee.Email}");

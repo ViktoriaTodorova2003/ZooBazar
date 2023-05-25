@@ -11,7 +11,7 @@ namespace ZooBazaar.ModelBusinesslayer.Users
         public int Id { get;  set; }
         public string Email { get;  set; }
         public string Name { get;  set; }
-        public string password { get;  set; }
+        public string Password { get;  set; }
         public string Position { get;  set; }
         public string PhoneNumber { get;  set; }
         public Employee(int id, string email,string name, string password, string position, string phoneNumber) 
@@ -19,7 +19,7 @@ namespace ZooBazaar.ModelBusinesslayer.Users
             this.Id = id;
             this.Email = email;
             this.Name = name;
-            this.password = password;
+            this.Password = password;
             this.Position = position;
             this.PhoneNumber = phoneNumber;
         }
@@ -36,7 +36,7 @@ namespace ZooBazaar.ModelBusinesslayer.Users
 
         public void ChangePassword(string newPassword)
         {
-            this.password = newPassword;
+            this.Password = newPassword;
         }
 
         public void ChangePosition(string newPosition)
