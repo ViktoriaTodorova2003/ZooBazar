@@ -104,7 +104,7 @@ namespace ZooBazaar
             }
             else
             {
-                jobManager.EditJob(DateTime.Today, DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "Assigned", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
+                jobManager.EditJob(DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "Assigned", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
                 MessageBox.Show("Successfully assigned task!");
                 tbxNotes.Text = "";
             }
