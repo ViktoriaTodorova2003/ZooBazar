@@ -89,33 +89,14 @@ namespace ZooBazaar.UserControls
                             if (job.Priority != "HIGH")
                             {
                                 job.StartDate = job.StartDate.AddDays(Convert.ToDouble(nudDays.Value));
+                                job.Priority = "HIGH";
                                 jobManager.UpdateDate(job);
                                 MyTasksUC_Load(sender, e);
                                 MessageBox.Show($"Task has been moved to {job.StartDate}");
                             }
                             else
                             {
-                                string message = "This is a High Priority task, Are you sure you want to move it to a different date?";
-                                string title = "Move Task";
-                                MessageBoxButtons buttons = MessageBoxButtons.YesNo;
-                                MessageBoxIcon icon = MessageBoxIcon.Warning;
-                                DialogResult result = MessageBox.Show(message, title, buttons, icon);
-
-                                if (result == DialogResult.Yes)
-                                {
-                                    job.StartDate = job.StartDate.AddDays(Convert.ToDouble(nudDays.Value));
-
-                                    if (job.StartDate >= job.EndDate)
-                                    {
-                                        MessageBox.Show("You can't move a task past its deadline", "Move error");
-                                    }
-                                    else
-                                    {
-                                        jobManager.UpdateDate(job);
-                                        MyTasksUC_Load(sender, e);
-                                        MessageBox.Show($"Task has been moved to {job.StartDate.ToShortDateString()}");
-                                    }
-                                }
+                                MessageBox.Show("You can't move high priority Tasks");
                             }
                         }
                     }
