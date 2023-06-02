@@ -33,11 +33,11 @@ namespace ZooBazaar.UserControls
 
         private void markCompleteBT_Click_1(object sender, EventArgs e)
         {
-            if (myTasksList.SelectedItem != null)
+            if (listBox1.SelectedItem != null)
             {
                 foreach (Job job in jobManager.GetJobs())
                 {
-                    if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
+                    if (listBox1.SelectedItem.ToString() == jobManager.GetInfo(job))
                     {
                         job.Status = "Done";
                         jobManager.UpdateStatus(job);
@@ -52,12 +52,12 @@ namespace ZooBazaar.UserControls
         private void MyTasksUC_Load(object sender, EventArgs e)
         {
             tabControl1.SelectedTab = allTasksTab;
-            myTasksList.Items.Clear();
+            listBox1.Items.Clear();
             foreach (Job job in jobManager.GetJobs())
             {
                 if (job.Assignee.Id == employee.Id && job.Status != "Done")
                 {
-                    myTasksList.Items.Add(jobManager.GetInfo(job));
+                    listBox1.Items.Add(jobManager.GetInfo(job));
                 }
             }
         }
@@ -78,13 +78,13 @@ namespace ZooBazaar.UserControls
 
         private void btnMoveTask_Click(object sender, EventArgs e)
         {
-            if (myTasksList.SelectedItem != null)
+            if (listBox1.SelectedItem != null)
             {
                 foreach (Job job in jobManager.GetJobs())
                 {
-                    if (myTasksList.SelectedItem != null)
+                    if (listBox1.SelectedItem != null)
                     {
-                        if (myTasksList.SelectedItem.ToString() == jobManager.GetInfo(job))
+                        if (listBox1.SelectedItem.ToString() == jobManager.GetInfo(job))
                         {
                             if (job.Priority != "HIGH")
                             {
@@ -106,7 +106,7 @@ namespace ZooBazaar.UserControls
 
         private void tabControl1_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-            myTasksList.Items.Clear();
+            listBox1.Items.Clear();
             foreach (Job job in jobManager.GetJobs())
             {
                 if (job.Assignee.Id == employee.Id && job.Status != "Done")
@@ -115,7 +115,7 @@ namespace ZooBazaar.UserControls
                     {
                         if (job.StartDate.Date == DateTime.Today)
                         {
-                            myTasksList.Items.Add(jobManager.GetInfo(job));
+                            listBox1.Items.Add(jobManager.GetInfo(job));
                         }
                     }
                     if (tabControl1.SelectedTab == tomorrowTasksTab)
@@ -123,19 +123,19 @@ namespace ZooBazaar.UserControls
                         DateTime tomorrow = DateTime.Today.AddDays(1);
                         if (job.StartDate.Date == tomorrow)
                         {
-                            myTasksList.Items.Add(jobManager.GetInfo(job));
+                            listBox1.Items.Add(jobManager.GetInfo(job));
                         }
                     }
                     if (tabControl1.SelectedTab == thisWeeksTasksTab)
                     {
                         if (job.StartDate.Date >= DateTime.Today && job.StartDate.Date <= DateTime.Today.AddDays(7))
                         {
-                            myTasksList.Items.Add(jobManager.GetInfo(job));
+                            listBox1.Items.Add(jobManager.GetInfo(job));
                         }
                     }
                     if (tabControl1.SelectedTab == allTasksTab)
                     {
-                        myTasksList.Items.Add(jobManager.GetInfo(job));
+                        listBox1.Items.Add(jobManager.GetInfo(job));
                     }
                 }
             }
