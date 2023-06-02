@@ -130,15 +130,15 @@ namespace ZooBazaarWeb.Pages
                         TaskSettings = "MyTasks";
                         if (job.Assignee.Id == CurrentUserID && job.Status != "Done")
                         {
-                            if (job.EndDate == DateTime.Today)
+                            if (job.StartDate == DateTime.Today)
                             {
                                 TodaysJobs.Add(job);
                             }
-                            if (job.EndDate == DateTime.Today.AddDays(1))
+                            if (job.StartDate == DateTime.Today.AddDays(1))
                             {
                                 TomorrowsJobs.Add(job);
                             }
-                            if (job.EndDate >= DateTime.Today && job.EndDate <= endOfWeek)
+                            if (job.StartDate >= DateTime.Today && job.StartDate <= endOfWeek)
                             {
                                 ThisWeeksJobs.Add(job);
                             }
