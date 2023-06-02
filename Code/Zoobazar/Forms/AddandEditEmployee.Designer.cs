@@ -1,6 +1,6 @@
 ﻿namespace ZooBazaar.Forms
 {
-    partial class AddEmployee
+    partial class AddandEditEmployee
     {
         /// <summary>
         /// Required designer variable.
@@ -222,7 +222,6 @@
             editEmployeePN.Name = "editEmployeePN";
             editEmployeePN.Size = new Size(352, 420);
             editEmployeePN.TabIndex = 33;
-            editEmployeePN.Paint += editEmployeePN_Paint;
             // 
             // label13
             // 
@@ -266,7 +265,6 @@
             PhoneNumber1TB.Name = "PhoneNumber1TB";
             PhoneNumber1TB.Size = new Size(235, 27);
             PhoneNumber1TB.TabIndex = 19;
-            PhoneNumber1TB.TextChanged += PhoneNumber1TB_TextChanged;
             // 
             // phoneLabel
             // 
@@ -301,7 +299,6 @@
             positions1CB.Name = "positions1CB";
             positions1CB.Size = new Size(235, 28);
             positions1CB.TabIndex = 5;
-            positions1CB.SelectedIndexChanged += positions1CB_SelectedIndexChanged;
             // 
             // email1TB
             // 
@@ -389,7 +386,6 @@
             label7.Size = new Size(70, 20);
             label7.TabIndex = 2;
             label7.Text = "Position:";
-            label7.Click += label7_Click;
             // 
             // label9
             // 
@@ -409,7 +405,7 @@
             phoneLB.Size = new Size(0, 20);
             phoneLB.TabIndex = 20;
             // 
-            // AddEmployee
+            // AddandEditEmployee
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -417,7 +413,7 @@
             ClientSize = new Size(401, 449);
             Controls.Add(editEmployeePN);
             Controls.Add(addEmployeePN);
-            Name = "AddEmployee";
+            Name = "AddandEditEmployee";
             Text = "AddEmployee";
             addEmployeePN.ResumeLayout(false);
             addEmployeePN.PerformLayout();

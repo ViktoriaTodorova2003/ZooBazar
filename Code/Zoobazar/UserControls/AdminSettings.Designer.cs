@@ -33,11 +33,10 @@
             panel1 = new Panel();
             dataGridView1 = new DataGridView();
             button1 = new Button();
-            pictureBox2 = new PictureBox();
+            button2 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
             // pictureBox1
@@ -53,7 +52,6 @@
             // editBT
             // 
             editBT.BackColor = SystemColors.ActiveCaption;
-            editBT.FlatAppearance.BorderSize = 0;
             editBT.FlatStyle = FlatStyle.Flat;
             editBT.Location = new Point(71, 327);
             editBT.Name = "editBT";
@@ -88,8 +86,7 @@
             // 
             // button1
             // 
-            button1.BackColor = Color.RosyBrown;
-            button1.FlatAppearance.BorderSize = 0;
+            button1.BackColor = Color.IndianRed;
             button1.FlatStyle = FlatStyle.Flat;
             button1.Location = new Point(248, 327);
             button1.Name = "button1";
@@ -97,24 +94,26 @@
             button1.TabIndex = 35;
             button1.Text = "Delete";
             button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
-            // pictureBox2
+            // button2
             // 
-            pictureBox2.BackColor = Color.Transparent;
-            pictureBox2.BackgroundImage = Properties.Resources.wood;
-            pictureBox2.Location = new Point(645, 317);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(68, 62);
-            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox2.TabIndex = 36;
-            pictureBox2.TabStop = false;
-            pictureBox2.Click += pictureBox2_Click;
+            button2.BackColor = Color.LightGreen;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            button2.Location = new Point(655, 327);
+            button2.Name = "button2";
+            button2.Size = new Size(58, 51);
+            button2.TabIndex = 36;
+            button2.Text = "+";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
             // 
             // AdminSettings
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(pictureBox2);
+            Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(panel1);
             Controls.Add(editBT);
@@ -124,7 +123,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
         }
 
@@ -135,6 +133,6 @@
         private Panel panel1;
         private DataGridView dataGridView1;
         private Button button1;
-        private PictureBox pictureBox2;
+        private Button button2;
     }
 }
