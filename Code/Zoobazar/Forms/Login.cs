@@ -58,7 +58,7 @@ namespace ZooBazaar
             else
             {
                 this.employee = emp;
-                MainForm mainForm = new MainForm(emp);
+                MainForm mainForm = new MainForm(emp, employeeManager);
                 mainForm.Show();
                 this.Hide();
             }

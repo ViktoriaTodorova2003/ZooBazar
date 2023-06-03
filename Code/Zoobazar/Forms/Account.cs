@@ -13,18 +13,24 @@ namespace ZooBazaar.Forms
 {
     public partial class Account : Form
     {
-        EmployeeManager mng = new EmployeeManager();
+        //EmployeeManager mng = new EmployeeManager();
         LoginManager loginManager = new LoginManager();
-        public Account(Employee employee)
+        EmployeeManager employeeManager;
+        OldPasswordVerification oldPasswordVerification;
+		public Account(Employee employee, EmployeeManager employeeManager)
         {
             InitializeComponent();
-
+			
+			this.employeeManager = employeeManager;
             idLB.Text = employee.Id.ToString();
             nameLB.Text = employee.Name;
             emailLB.Text = employee.Email;
             positionLB.Text = employee.Position;
             phoneLB.Text = employee.PhoneNumber;
-        }
+            this.oldPasswordVerification = new OldPasswordVerification(employeeManager);
+
+			this.oldPasswordVerification.OldPasswordVerified += new EventHandler(ShowNewPasswordFields);
+		}
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
@@ -39,10 +45,9 @@ namespace ZooBazaar.Forms
 
         private void editBT_Click(object sender, EventArgs e)
         {
-            /*passwordTB.Show();
-            submitBT.Show();*/
-            
-
+			/*passwordTB.Show();
+            submitBT.Show();*/			
+			oldPasswordVerification.Show();
 
 		}
 
@@ -55,7 +60,7 @@ namespace ZooBazaar.Forms
             }
             else
             {
-                bool result = mng.EditEmployee(Convert.ToInt32(idLB.Text), emailLB.Text, passwordTB.Text, positionLB.Text, nameLB.Text, phoneLB.Text);
+                bool result = employeeManager.EditEmployee(Convert.ToInt32(idLB.Text), emailLB.Text, passwordTB.Text, positionLB.Text, nameLB.Text, phoneLB.Text);
                 if (result)
                 {
                     MessageBox.Show("Successfully updated password.");
@@ -69,5 +74,11 @@ namespace ZooBazaar.Forms
         {
 
         }
+
+        public void ShowNewPasswordFields(object senser, EventArgs e)
+        {
+			passwordTB.Show();
+			submitBT.Show();
+		}
     }
 }

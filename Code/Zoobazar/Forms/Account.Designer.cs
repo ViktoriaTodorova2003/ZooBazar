@@ -117,7 +117,7 @@
 			// 
 			// passwordTB
 			// 
-			this.passwordTB.Location = new System.Drawing.Point(154, 157);
+			this.passwordTB.Location = new System.Drawing.Point(154, 153);
 			this.passwordTB.Name = "passwordTB";
 			this.passwordTB.Size = new System.Drawing.Size(241, 27);
 			this.passwordTB.TabIndex = 12;
