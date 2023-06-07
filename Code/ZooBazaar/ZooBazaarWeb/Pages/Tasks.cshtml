@@ -138,7 +138,7 @@
                                         <div class="card-body" style="height: 120px;">
                                             <h5 class="card-title">@task.Name</h5>
                                             <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                            <p class="card-text">@task.StartDate.ToShortDateString()</p>
                                         </div>
                                         <form method="post">
                                             <input type="hidden" name="InfoTaskID" value="@task.Id" />
@@ -165,7 +165,7 @@
                                                 <div>
                                                     <h5 class="card-title">@task.Name</h5>
                                                     <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                                    <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                    <p class="card-text">@task.StartDate.ToShortDateString()</p>
                                                     <form method="post">
                                                         <input type="hidden" name="InfoTaskID" value="@task.Id" />
                                                     </form>
@@ -196,7 +196,7 @@
                                         <div class="card-body" style="height: 120px;">
                                             <h5 class="card-title">@task.Name</h5>
                                             <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                            <p class="card-text">@task.StartDate.ToShortDateString()</p>
                                         </div>
                                         <form method="post">
                                             <input type="hidden" name="InfoTaskID" value="@task.Id" />
@@ -223,7 +223,7 @@
                                                 <div>
                                                     <h5 class="card-title">@task.Name</h5>
                                                     <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                                    <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                    <p class="card-text">@task.StartDate.ToShortDateString()</p>
                                                     <form method="post">
                                                         <input type="hidden" name="InfoTaskID" value="@task.Id" />
                                                     </form>
@@ -253,7 +253,7 @@
                                         <div class="card-body" style="height: 120px;">
                                             <h5 class="card-title">@task.Name</h5>
                                             <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                            <p class="card-text">@task.StartDate.ToShortDateString()</p>
                                         </div>
                                         <form method="post">
                                             <input type="hidden" name="InfoTaskID" value="@task.Id" />
@@ -280,7 +280,7 @@
                                                 <div>
                                                     <h5 class="card-title">@task.Name</h5>
                                                     <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                                    <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                    <p class="card-text">@task.StartDate.ToShortDateString()</p>
                                                     <form method="post">
                                                         <input type="hidden" name="InfoTaskID" value="@task.Id" />
                                                     </form>
@@ -311,7 +311,7 @@
                                         <div class="card-body" style="height: 120px;">
                                             <h5 class="card-title">@task.Name</h5>
                                             <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                            <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                            <p class="card-text">@task.StartDate.ToShortDateString()</p>
                                         </div>
                                         <form method="post">
                                             <input type="hidden" name="InfoTaskID" value="@task.Id" />
@@ -338,7 +338,7 @@
                                                     <div>
                                                         <h5 class="card-title">@task.Name</h5>
                                                         <h6 class="card-subtitle mb-2 text-muted">Animal: @task.Animal.name</h6>
-                                                        <p class="card-text">@task.EndDate.ToShortDateString()</p>
+                                                        <p class="card-text">@task.StartDate.ToShortDateString()</p>
                                                         <form method="post">
                                                             <input type="hidden" name="InfoTaskID" value="@task.Id" />
                                                         </form>
@@ -367,7 +367,6 @@
                         <div class="card-body">
                             <h5 class="card-title">@Model.SelectedJob.Name</h5>
                             <p class="card-text"><strong>Start Date:</strong> @Model.SelectedJob.StartDate.ToShortDateString()</p>
-                            <p class="card-text"><strong>End Date:</strong> @Model.SelectedJob.EndDate.ToShortDateString()</p>
                             <p class="card-text"><strong>Description:</strong> @Model.SelectedJob.Description</p>
                             <p class="card-text"><strong>Status:</strong> @Model.SelectedJob.Status</p>
                             <p class="card-text"><strong>Animal Name:</strong> @Model.SelectedJob.Animal.name</p>

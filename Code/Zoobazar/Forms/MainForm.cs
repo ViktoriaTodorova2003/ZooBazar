@@ -18,6 +18,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
     public partial class MainForm : Form
     {
         protected Employee employee;
+        public EmployeeManager employeeManager;
         AnimalUC animaluc2;
         AssignTask assignTask2;
         CheckTasks checkTasks2;
@@ -25,10 +26,11 @@ namespace ZooBazaar.Forms__Presentation_layer_
         EmployeesUC employeesuc1;
         AdminSettings adminSettings1;
         MyTasksUC myTasksuc1;
-        public MainForm(Employee employee)
+        public MainForm(Employee employee, EmployeeManager employeeManager)
         {
             this.employee = employee;
-            myTasksuc1 = new MyTasksUC(employee);
+            this.employeeManager = employeeManager;
+            myTasksuc1 = new MyTasksUC(employee, employeeManager);
             animaluc2 = new AnimalUC();
             assignTask2 = new AssignTask();
             checkTasks2 = new CheckTasks();

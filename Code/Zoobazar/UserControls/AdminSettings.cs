@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using ZooBazaar.Forms;
 using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace ZooBazaar.UserControls
@@ -14,205 +6,86 @@ namespace ZooBazaar.UserControls
     public partial class AdminSettings : UserControl
     {
         private List<Employee> employeesList = new List<Employee>();
-        private Employee selectedEmp;
-        private string selectedEmployeeName;
+        private EmployeeManager manager = new EmployeeManager();
+        public Employee SelectedEmployee { get; private set; }
 
         public AdminSettings()
         {
             InitializeComponent();
-            addBT.FlatStyle = FlatStyle.Flat;
-            editBT.FlatStyle = FlatStyle.Flat;
-            submit1BT.FlatStyle = FlatStyle.Flat;
-            deleteBT.FlatStyle = FlatStyle.Flat;
-            button1.FlatStyle = FlatStyle.Flat;
+            // Call method to get list of employees:
+            SetEmployeeList();
 
-            addEmployeePN.Hide();
-            editEmployeePN.Hide();
-            employeeLB.Hide();
-            name1TB.Hide();
-            email1TB.Hide();
-            password1TB.Hide();
-            positions1CB.Hide();
-            submit1BT.Hide();
-            p2.Hide();
-            p3.Hide();
+            // Set datasource (employeeList) for the datagrid view:
+            dataGridView1.DataSource = employeesList;
 
+            // Set visibility of some columns to false:
+            dataGridView1.Columns["Password"].Visible = false;
+            dataGridView1.Columns["FirstLogin"].Visible = false;
 
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void addBT_Click(object sender, EventArgs e)
-        {
-            editEmployeePN.Hide();
-            addEmployeePN.Show();
-            p2.Show();
-        }
-
-        private void submitBT_Click(object sender, EventArgs e)
-        {
-            EmployeeManager mng = new EmployeeManager();
-            if (emailTB.Text == "" || passwordTB.Text == "" || positionCB.SelectedItem == null || nameTB.Text == "")
-            {
-                MessageBox.Show("Not all mandatory fields are filled in.");
-            }
-            else
-            {
-                mng.AddEmployee(emailTB.Text, passwordTB.Text, (string)positionCB.SelectedItem, nameTB.Text, PhoneNumberTB.Text);
-                MessageBox.Show("Successfully added new employee!");
-                emailTB.Clear();
-                passwordTB.Clear();
-                nameTB.Clear();
-                PhoneNumberTB.Clear();
-                positionCB.SelectedIndex = -1;
-            }          
+            // Set shorter width for the id column:
+            dataGridView1.Columns["Id"].Width = 67;
         }
 
         private void editBT_Click(object sender, EventArgs e)
         {
-            EmployeeManager mng = new EmployeeManager();
-            employeesList = mng.GetEmployees();
-            foreach (Employee emp in employeesList)
-            {
-                if (!employeeLB.Items.Contains(emp.Name))
-                {
-                    employeeLB.Items.Add(emp.Name);
-                }             
-            }
-            PhoneNumber1TB.Hide();
-            addEmployeePN.Hide();
-            editEmployeePN.Show();
-            p3.Show();
-            employeeLB.Show();
+            // Get the selected row of the datagrid view:
+            DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
 
-        }
+            // Set the value of the id of the selected employee:
+            int id = (int)selectedRow.Cells["Id"].Value;
 
-        private void employeeLB_DoubleClick(object sender, EventArgs e)
-        {
-            PhoneNumber1TB.Hide();
-            p2.Show();
-            editEmployeePN.Show();
-            selectedEmployeeName = (string)employeeLB.SelectedItem;
-            foreach(Employee emp in employeesList)
+            // Find the selected employee object:
+            foreach (Employee employee in employeesList)
             {
-                if(emp.Name == selectedEmployeeName)
+                if (employee.Id == id)
                 {
-                    selectedEmp = emp;
-                    idLB.Text = Convert.ToString(emp.Id);
-                    name1LB.Text = emp.Name;
-                    name1TB.Text = emp.Name;
-                    email1LB.Text = emp.Email;
-                    email1TB.Text = emp.Email;
-                    password1LB.Text = "************";
-                    position1LB.Text = emp.Position;
-                    positions1CB.Text = emp.Position;
-                    phoneLabel.Text = emp.PhoneNumber;
-                    PhoneNumber1TB.Text = emp.PhoneNumber;
+                    SelectedEmployee = employee;
                 }
             }
+
+            // Open the Add and edit employee form with the parameted Edit and the selected employee:
+            AddandEditEmployee emp = new AddandEditEmployee("Edit", SelectedEmployee);
+            emp.Show();
         }
 
-        private void panel1_Paint_1(object sender, PaintEventArgs e)
+        private void button2_Click(object sender, EventArgs e)
         {
-
+            // Open the Add and edit employee form with the parameter Add, no selected employee data is needed for this:
+            AddandEditEmployee emp = new AddandEditEmployee("Add", null);
+            emp.Show();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            name1TB.Show();
-            email1TB.Show();
-            password1TB.Show();
-            positions1CB.Show();
-            button1.Hide();
-            deleteBT.Hide();
-            submit1BT.Show();
-            PhoneNumber1TB.Show();
-        }
+            // Set the value of the id of the selected employee:
+            DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
 
-        private void submit1BT_Click(object sender, EventArgs e)
-        {
-            EmployeeManager mng = new EmployeeManager();
-            if (email1TB.Text == "" || password1TB.Text == "" || positions1CB.SelectedItem == null || name1TB.Text == "" || PhoneNumber1TB.Text == "")
+            // Find the selected employee object:
+            int id = (int)selectedRow.Cells["Id"].Value;
+
+            // Find the selected employee object:
+            foreach (Employee employee in employeesList)
             {
-                MessageBox.Show("Not all mandatory fields are filled in.");
-            }
-            else
-            {
-                bool result = mng.EditEmployee(selectedEmp.Id, email1TB.Text, password1TB.Text, (string)positions1CB.SelectedItem, name1TB.Text, PhoneNumber1TB.Text);
-                if (result)
+                if (employee.Id == id)
                 {
-                    MessageBox.Show("Successfully updated employee data.");
+                    SelectedEmployee = employee;
                 }
-                employeeLB.Items.Clear();
-                employeesList = mng.GetEmployees();
-                foreach (Employee emp in employeesList)
-                {
-                    if (!employeeLB.Items.Contains(emp.Name))
-                    {
-                        employeeLB.Items.Add(emp.Name);
-                    }
-                }
-
-                selectedEmployeeName = (string)employeeLB.SelectedItem;
-                foreach (Employee emp in employeesList)
-                {
-                    if (emp.Name == selectedEmployeeName)
-                    {
-                        idLB.Text = Convert.ToString(emp.Id);
-                        name1LB.Text = emp.Name;
-                        name1TB.Text = emp.Name;
-                        email1LB.Text = emp.Email;
-                        email1TB.Text = emp.Email;
-                        password1LB.Text = "************";
-                        PhoneNumber1TB.Text = emp.PhoneNumber;
-                        position1LB.Text = emp.Position;
-                        positions1CB.Text = emp.Position;
-                    }
-                }
-
-                submit1BT.Hide();
-                deleteBT.Show();
-                button1.Show();
-                name1TB.Hide();
-                email1TB.Hide();
-                password1TB.Hide();
-                positions1CB.Hide();
-                PhoneNumber1TB.Hide();
-                password1TB.Clear();
             }
+            
+            // Delete the selected employee:
+            manager.DeleteEmployee(SelectedEmployee);
+
+            // Call method to reload list of employees:
+            SetEmployeeList();
         }
 
-        private void deleteBT_Click_1(object sender, EventArgs e)
+        public void SetEmployeeList()
         {
-            EmployeeManager mng = new EmployeeManager();
-            DialogResult dialogResult = MessageBox.Show("Are you sure?", "Delete employee", MessageBoxButtons.YesNo);
-            if (dialogResult == DialogResult.Yes)
-            {
-                mng.DeleteEmployee(selectedEmp);
-            }
-        }
+            // Clear the list of employees:
+            employeesList.Clear();
 
-        private void employeeLB_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void position1LB_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void password1TB_TextChanged(object sender, EventArgs e)
-        {
-
+            // Get a list of all employees:
+            employeesList = manager.GetEmployees();
         }
     }
 }
