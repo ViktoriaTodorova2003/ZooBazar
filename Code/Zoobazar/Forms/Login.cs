@@ -28,13 +28,6 @@ namespace ZooBazaar
                     loading.Refresh();
                     emp = loginManager.CheckLogin(emailTB.Text, passwordTB.Text);
                     employeeManager.SetLoggedInEmployee(emp);
-
-                    #region First login prompt
-                    if (employeeManager.loggedInEmployee.FirstLogin)
-                    {
-                        // ToDo: Add change password prompt for #38
-                    }
-                    #endregion
                 }
             }
             catch (SqlException)
@@ -58,9 +51,21 @@ namespace ZooBazaar
             else
             {
                 this.employee = emp;
-                MainForm mainForm = new MainForm(emp, employeeManager);
-                mainForm.Show();
-                this.Hide();
+
+                #region First login prompt
+                if (employeeManager.loggedInEmployee.FirstLogin)
+                {
+                    FirstLogin login = new FirstLogin(emp, employeeManager);
+                    login.Show();
+                    this.Hide();
+                }
+                else
+                {
+                    MainForm mainForm = new MainForm(emp, employeeManager);
+                    mainForm.Show();
+                    this.Hide();
+                }
+                #endregion
             }
         }
     }

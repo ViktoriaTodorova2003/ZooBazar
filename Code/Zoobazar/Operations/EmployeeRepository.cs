@@ -134,6 +134,21 @@ namespace ZooBazaar.OperationsPersistancelayer
             }
         }
 
+        public int FirstLoginComplete(int id)
+        {
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "UPDATE Employee SET FirstLogin=@FirstLogin WHERE Id=@Id";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+
+                cmd.Parameters.AddWithValue("Id", id);
+                cmd.Parameters.AddWithValue("FirstLogin", true);
+                conn.Open();
+                int result = cmd.ExecuteNonQuery();
+                return result;
+            }
+        }
+
         public void DeleteEmployee(Employee employee)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
