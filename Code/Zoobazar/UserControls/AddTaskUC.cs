@@ -16,7 +16,7 @@ namespace ZooBazaar.UserControls
         {
             if (titleTB.Text != null && descriptionTB.Text != null && cbxPriority.Text != null)
             {
-                bool successfull = jobMng.AddJob(startDate.Value, Convert.ToInt32(nudHours.Value) ,titleTB.Text, descriptionTB.Text, "Unassigned", cbxPriority.Text);
+                bool successfull = jobMng.AddJob(Convert.ToInt32(nudHours.Value), titleTB.Text, descriptionTB.Text, "Unassigned", cbxPriority.Text);
 
                 if (successfull)
                 {

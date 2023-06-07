@@ -21,7 +21,7 @@ namespace ZooBazaar
         Animal selectedAnimal;
         List<Employee> employees = new List<Employee>();
         List<Animal> animals = new List<Animal>();
-        List<Job> jobs = new List<Job>();   
+        List<Job> jobs = new List<Job>();
 
         public AssignTask()
         {
@@ -104,7 +104,7 @@ namespace ZooBazaar
             }
             else
             {
-                jobManager.EditJob(DateTime.Today, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "Assigned", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
+                jobManager.EditJob(deadline.Value, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "Assigned", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
                 MessageBox.Show("Successfully assigned task!");
                 tbxNotes.Text = "";
             }
