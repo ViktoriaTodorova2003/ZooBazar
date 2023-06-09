@@ -2,9 +2,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using ZooBazaar.ModelBusinesslayer.Animals;
 using ZooBazaarWeb.Model;
 using ZooBazaarWeb.Helpers;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ZooBazaarWeb.Pages
 {
+    [Authorize]
     public class AnimalsModel : PageModel
     {
         private readonly AnimalManager animalManager = new AnimalManager();

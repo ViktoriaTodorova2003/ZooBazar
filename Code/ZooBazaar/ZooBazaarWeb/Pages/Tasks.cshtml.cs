@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Reflection;
@@ -7,7 +8,8 @@ using ZooBazaar.ModelBusinesslayer.Jobs;
 
 namespace ZooBazaarWeb.Pages
 {
-    public class LandingPageModel : PageModel
+	[Authorize]
+	public class LandingPageModel : PageModel
     {
         public JobManager jobManager = new JobManager();
         public int CurrentUserID { get; set; } // ToDo: implement when login works
