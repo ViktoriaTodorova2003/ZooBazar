@@ -51,7 +51,7 @@ namespace ZooBazaar
             }
             foreach (Animal a in animals)
             {
-                cbxAnimal.Items.Add(a.name);
+                cbxAnimal.Items.Add(a.Name);
             }
         }
 
@@ -92,7 +92,7 @@ namespace ZooBazaar
         {
             foreach (Animal animal in animals)
             {
-                if (animal.name == (string)cbxAnimal.SelectedItem)
+                if (animal.Name == (string)cbxAnimal.SelectedItem)
                 {
                     selectedAnimal = animal;
                 }

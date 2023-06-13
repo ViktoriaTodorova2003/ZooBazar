@@ -27,7 +27,7 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
 
         public override string ToString()
         {
-            return $"{Name}, Assigned animal: {Animal.name}, Deadline: {DateOnly.FromDateTime(EndDate)}";
+            return $"{Name}, Assigned animal: {Animal.Name}, Deadline: {DateOnly.FromDateTime(EndDate)}";
         }
     }
 }

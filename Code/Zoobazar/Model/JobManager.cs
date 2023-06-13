@@ -53,7 +53,7 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
 
         public string GetInfo(Job job)
         {
-            return $"ID {job.Id}: {job.Name} - Animal: {job.Animal.name}. Start date: {job.StartDate.ToShortDateString()}";
+            return $"ID {job.Id}: {job.Name} - Animal: {job.Animal.Name}. Start date: {job.StartDate.ToShortDateString()}";
         }
     }
 }
