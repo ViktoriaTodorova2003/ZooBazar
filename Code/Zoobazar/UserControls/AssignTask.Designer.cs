@@ -44,6 +44,8 @@
             cbTasks = new ComboBox();
             pictureBox1 = new PictureBox();
             panel1 = new Panel();
+            deadline = new DateTimePicker();
+            label8 = new Label();
             cbxPriority = new ComboBox();
             label7 = new Label();
             cbxAnimal = new ComboBox();
@@ -107,7 +109,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(85, 148);
+            label3.Location = new Point(85, 188);
             label3.Name = "label3";
             label3.Size = new Size(78, 20);
             label3.TabIndex = 22;
@@ -116,7 +118,7 @@
             // cbEmployee
             // 
             cbEmployee.FormattingEnabled = true;
-            cbEmployee.Location = new Point(168, 145);
+            cbEmployee.Location = new Point(168, 185);
             cbEmployee.Name = "cbEmployee";
             cbEmployee.Size = new Size(151, 28);
             cbEmployee.TabIndex = 21;
@@ -125,7 +127,7 @@
             // radioButton3
             // 
             radioButton3.AutoSize = true;
-            radioButton3.Location = new Point(304, 112);
+            radioButton3.Location = new Point(304, 152);
             radioButton3.Name = "radioButton3";
             radioButton3.Size = new Size(61, 24);
             radioButton3.TabIndex = 20;
@@ -137,7 +139,7 @@
             // radioButton2
             // 
             radioButton2.AutoSize = true;
-            radioButton2.Location = new Point(201, 112);
+            radioButton2.Location = new Point(201, 152);
             radioButton2.Name = "radioButton2";
             radioButton2.Size = new Size(97, 24);
             radioButton2.TabIndex = 19;
@@ -149,7 +151,7 @@
             // radioButton1
             // 
             radioButton1.AutoSize = true;
-            radioButton1.Location = new Point(85, 112);
+            radioButton1.Location = new Point(85, 152);
             radioButton1.Name = "radioButton1";
             radioButton1.Size = new Size(111, 24);
             radioButton1.TabIndex = 18;
@@ -161,7 +163,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(85, 84);
+            label2.Location = new Point(85, 124);
             label2.Name = "label2";
             label2.Size = new Size(126, 20);
             label2.TabIndex = 17;
@@ -181,7 +183,7 @@
             cbTasks.FormattingEnabled = true;
             cbTasks.Location = new Point(168, 28);
             cbTasks.Name = "cbTasks";
-            cbTasks.Size = new Size(151, 28);
+            cbTasks.Size = new Size(179, 28);
             cbTasks.TabIndex = 15;
             cbTasks.Text = "Pick a Task";
             cbTasks.SelectedIndexChanged += cbTasks_SelectedIndexChanged;
@@ -198,6 +200,8 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(deadline);
+            panel1.Controls.Add(label8);
             panel1.Controls.Add(cbxPriority);
             panel1.Controls.Add(label7);
             panel1.Controls.Add(tbInterval);
@@ -215,6 +219,23 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(741, 347);
             panel1.TabIndex = 31;
+            // 
+            // startDate
+            // 
+            deadline.Location = new Point(168, 68);
+            deadline.Name = "startDate";
+            deadline.Size = new Size(179, 27);
+            deadline.TabIndex = 37;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            label8.Location = new Point(85, 73);
+            label8.Name = "label8";
+            label8.Size = new Size(72, 20);
+            label8.TabIndex = 36;
+            label8.Text = "Deadline:";
             // 
             // cbxPriority
             // 
@@ -294,5 +315,7 @@
         private ComboBox cbxAnimal;
         private ComboBox cbxPriority;
         private Label label7;
+        private DateTimePicker deadline;
+        private Label label8;
     }
 }

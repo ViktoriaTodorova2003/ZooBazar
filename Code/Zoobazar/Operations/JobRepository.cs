@@ -76,7 +76,6 @@ namespace ZooBazaar.OperationsPersistancelayer
                 {
                     Job job = new Job();
                     job.Id = dr.GetInt32("Id");
-                    job.StartDate = dr.GetDateTime("StartDate");
                    job.Name = dr.GetString("Name");
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
@@ -96,15 +95,14 @@ namespace ZooBazaar.OperationsPersistancelayer
             return jobs;
         }
 
-        public bool AddJob(DateTime startDate, int hours, string name, string description, string status, string priority)
+        public bool AddJob(int hours, string name, string description, string status, string priority)
         {
             using(SqlConnection conn =DatabaseConnection.CreateConnection())
             {
 
-                string sql = "INSERT INTO Tasks(StartDate, Name, Description, Status, Priority, WorkLoad) VALUES(@StartDate, @Name, @Description, @Status, @Priority, @WorkLoad)";
+                string sql = "INSERT INTO Tasks(Name, Description, Status, Priority, WorkLoad) VALUES(@Name, @Description, @Status, @Priority, @WorkLoad)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
-                cmd.Parameters.AddWithValue("StartDate", startDate);
                 cmd.Parameters.AddWithValue("Name", name);
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);	

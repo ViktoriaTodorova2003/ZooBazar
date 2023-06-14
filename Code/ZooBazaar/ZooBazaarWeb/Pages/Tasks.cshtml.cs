@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Reflection;
@@ -7,7 +8,8 @@ using ZooBazaar.ModelBusinesslayer.Jobs;
 
 namespace ZooBazaarWeb.Pages
 {
-    public class LandingPageModel : PageModel
+	[Authorize]
+	public class LandingPageModel : PageModel
     {
         public JobManager jobManager = new JobManager();
         public int CurrentUserID { get; set; } // ToDo: implement when login works
@@ -130,15 +132,15 @@ namespace ZooBazaarWeb.Pages
                         TaskSettings = "MyTasks";
                         if (job.Assignee.Id == CurrentUserID && job.Status != "Done")
                         {
-                            if (job.EndDate == DateTime.Today)
+                            if (job.StartDate == DateTime.Today)
                             {
                                 TodaysJobs.Add(job);
                             }
-                            if (job.EndDate == DateTime.Today.AddDays(1))
+                            if (job.StartDate == DateTime.Today.AddDays(1))
                             {
                                 TomorrowsJobs.Add(job);
                             }
-                            if (job.EndDate >= DateTime.Today && job.EndDate <= endOfWeek)
+                            if (job.StartDate >= DateTime.Today && job.StartDate <= endOfWeek)
                             {
                                 ThisWeeksJobs.Add(job);
                             }

@@ -13,6 +13,7 @@ namespace ZooBazaar.UserControls
         Employee employee;
         JobManager jobManager = new JobManager();
         List<Job> myJobs = new List<Job>();
+        EmployeeManager employeeManager;
 
         int columnIndex;
         int rowIndex;
@@ -21,6 +22,7 @@ namespace ZooBazaar.UserControls
         {
             InitializeComponent();
             this.employee = employee;
+            this.employeeManager = employeeManager;
 
             markCompleteBT.FlatStyle = FlatStyle.Flat;
             markCompleteBT.FlatAppearance.BorderColor = Color.FromArgb(113, 205, 86);
@@ -74,7 +76,7 @@ namespace ZooBazaar.UserControls
 
         private void accountSettingsBT_Click(object sender, EventArgs e)
         {
-            Account account = new Account(employee);
+            Account account = new Account(employee, employeeManager);
             account.Show();
         }
 

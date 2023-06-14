@@ -53,5 +53,10 @@ namespace ZooBazaar.ModelBusinesslayer.Users
         {
             employeeRepository.DeleteEmployee(employee);
         }
+
+        public void FirstLoginFinished(Employee employee)
+        {
+            employeeRepository.FirstLoginComplete(employee.Id);
+        }
     }
 }
