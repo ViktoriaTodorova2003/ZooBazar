@@ -41,14 +41,14 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
             return jobRepository.GetUnclaimedJobs();
         }
         
-        public void UpdateStatus(Job job)
+        public void UpdateStatus(int id, string status)
         {
-            jobRepository.EditStatus(job);
+            jobRepository.EditStatus(id, status);
         }
 
-        public void UpdateDate(Job job)
+        public void UpdateDate(int id, DateTime date, string priority)
         {
-            jobRepository.EditDate(job);
+            jobRepository.EditDate(id, date, priority);
         }
 
         public string GetInfo(Job job)

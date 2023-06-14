@@ -156,27 +156,28 @@ namespace ZooBazaar.OperationsPersistancelayer
             }
         }
 
-        public void EditStatus(Job job)
+        public void EditStatus(int id, string status)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
                 string sql = "UPDATE Tasks SET Status=@Status WHERE Id=@ID";
                 SqlCommand cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("ID", job.Id);
-                cmd.Parameters.AddWithValue("Status", job.Status);
+                cmd.Parameters.AddWithValue("ID", id);
+                cmd.Parameters.AddWithValue("Status", status);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
         }   
         
-        public void EditDate(Job job)
+        public void EditDate(int id, DateTime date, string priority)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, EndDate=@EndDate WHERE Id=@ID";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, Priority=@Priority WHERE Id=@ID";
                 SqlCommand cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("ID", job.Id);
-                cmd.Parameters.AddWithValue("StartDate", job.StartDate);
+                cmd.Parameters.AddWithValue("ID", id);
+                cmd.Parameters.AddWithValue("StartDate", date);
+                cmd.Parameters.AddWithValue("Priority", priority);
                
                 conn.Open();
                 cmd.ExecuteNonQuery();
