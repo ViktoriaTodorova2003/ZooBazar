@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using System.Net.Mail;
+using System.Security.Cryptography;
 using System.Text;
 using ZooBazaar.OperationsPersistancelayer;
 
@@ -6,7 +7,7 @@ namespace ZooBazaar.ModelBusinesslayer.Users
 {
     internal class LoginManager
     {
-        UserRepository userRepository;
+        UserRepository userRepository = new UserRepository();
         private MD5CryptoServiceProvider MD5;
         static public Employee loggedInEmployee { get; private set; }
 
@@ -32,6 +33,17 @@ namespace ZooBazaar.ModelBusinesslayer.Users
                 byte[] passwordBytes = utf8Encoding.GetBytes(password);
                 byte[] passwordBytesArray = MD5.ComputeHash(passwordBytes);
                 return Convert.ToBase64String(passwordBytesArray);
+            }
+        }
+        public void SendEmail(string employeeEmail, string password)
+        {
+            try
+            {
+                userRepository.SendEmail(employeeEmail, password);
+            }
+            catch (SmtpException ex)
+            {
+                throw ex;
             }
         }
     }

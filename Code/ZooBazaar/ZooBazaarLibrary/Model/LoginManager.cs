@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using System.Net.Mail;
+using System.Security.Cryptography;
 using System.Text;
 using ZooBazaar.OperationsPersistancelayer;
 
@@ -33,6 +34,17 @@ namespace ZooBazaar.ModelBusinesslayer.Users
                 byte[] passwordBytes = utf8Encoding.GetBytes(password);
                 byte[] passwordBytesArray = MD5.ComputeHash(passwordBytes);
                 return Convert.ToBase64String(passwordBytesArray);
+            }
+        }
+        public void SendEmail(string adminEmail, string employeeEmail, string password)
+        {
+            try
+            {
+                userRepository.SendEmail(adminEmail, employeeEmail, password);
+            }
+            catch (SmtpException ex)
+            {
+                throw ex;
             }
         }
     }

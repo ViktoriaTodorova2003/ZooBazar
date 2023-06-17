@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net.Mail;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using ZooBazaar.ModelBusinesslayer.Users;
@@ -34,6 +36,31 @@ namespace ZooBazaar.OperationsPersistancelayer
             catch (System.Data.SqlClient.SqlException ex)
             {
                 throw(ex);
+            }
+        }
+        public bool SendEmail(string employeeEmail, string password)
+        {
+            try
+            {
+                MailMessage message = new MailMessage();
+                message.To.Add(employeeEmail);
+                message.To.Add(employeeEmail);
+                message.From = new MailAddress("503004@student.fontys.nl");
+                message.Subject = "New employee account created.";
+                message.Body = $"Your admin has created an account for you. If this is incorrect, please reach out to admin@employee.com. \n" +
+                    "When logging in for the first time, please recreate your password immediately. \n \n";
+                message.Body += "\n\nYour accounts email is: " + employeeEmail + "\n" +
+                    "Your password is: " + password;
+
+                SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587);
+                smtpClient.Credentials = new NetworkCredential("voyagerconformation@gmail.com", "zmjywlqlahqryhap");
+                smtpClient.EnableSsl = true;
+                smtpClient.Send(message);
+                return true;
+            }
+            catch (SmtpException ex)
+            {
+                throw ex;
             }
         }
     }
