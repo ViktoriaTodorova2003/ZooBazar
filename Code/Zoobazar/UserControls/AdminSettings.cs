@@ -1,4 +1,5 @@
-﻿using ZooBazaar.Forms;
+﻿using System.Windows.Forms;
+using ZooBazaar.Forms;
 using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace ZooBazaar.UserControls
@@ -71,7 +72,7 @@ namespace ZooBazaar.UserControls
                     SelectedEmployee = employee;
                 }
             }
-            
+
             // Delete the selected employee:
             manager.DeleteEmployee(SelectedEmployee);
 
@@ -86,6 +87,28 @@ namespace ZooBazaar.UserControls
 
             // Get a list of all employees:
             employeesList = manager.GetEmployees();
+        }
+
+        private void textBox1_Click(object sender, EventArgs e)
+        {
+            textBox1.Text = string.Empty;
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            string searchText = textBox1.Text.Trim();
+
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                foreach (DataGridViewCell cell in row.Cells)
+                {
+                    if (cell.Value != null && cell.Value.ToString().Contains(searchText))
+                    {
+                        row.Selected = true;
+                        dataGridView1.FirstDisplayedScrollingRowIndex = row.Index;
+                    }
+                }
+            }
         }
     }
 }
