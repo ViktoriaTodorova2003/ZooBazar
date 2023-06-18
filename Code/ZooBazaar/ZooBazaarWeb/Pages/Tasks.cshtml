@@ -370,18 +370,28 @@
                             <p class="card-text"><strong>Description:</strong> @Model.SelectedJob.Description</p>
                             <p class="card-text"><strong>Status:</strong> @Model.SelectedJob.Status</p>
                             <p class="card-text"><strong>Animal Name:</strong> @Model.SelectedJob.Animal.name</p>
+                            <br/>
+                            <br/>
+                        <div class="text-center">
+                        <h6><u>Move this task</u></h6>
+                            <form method="post">
+                                <input type="hidden" name="MoveTask" value="@Model.SelectedJob.Id" />
+                                <div class="form-group">
+                                    <label for="days">Amount of days:</label>
+                                    <input type="number" name="Days" class="form-control ml-2" id="days" required />
+                                </div>
+                                <button type="submit" class="btn btn-secondary btn-sm">Move this task</button>
+                            </form>
+
+                        </div>
                         </div>
                     </div>
                     <br />
                 }
             </div>
-
-
     </div>
     <br />
- 
 <br />
 <br />
-
 </body>
 </html>

@@ -165,5 +165,19 @@ namespace ZooBazaar.OperationsPersistancelayer
                 cmd.ExecuteNonQuery();
             }
         }
+        public void EditDate(int id, DateTime date, string priority)
+        {
+            using (SqlConnection conn = DatabaseConnection.CreateConnection())
+            {
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, Priority=@Priority WHERE Id=@ID";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("ID", id);
+                cmd.Parameters.AddWithValue("StartDate", date);
+                cmd.Parameters.AddWithValue("Priority", priority);
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
     }
 }
