@@ -15,7 +15,10 @@ namespace ZooBazaar.UserControls
         List<Job> myJobs = new List<Job>();
         EmployeeManager employeeManager;
 
-        public MyTasksUC(Employee employee, EmployeeManager employeeManager)
+        int columnIndex;
+        int rowIndex;
+
+        public MyTasksUC(Employee employee)
         {
             InitializeComponent();
             this.employee = employee;
@@ -25,7 +28,10 @@ namespace ZooBazaar.UserControls
             markCompleteBT.FlatAppearance.BorderColor = Color.FromArgb(113, 205, 86);
             accountSettingsBT.FlatStyle = FlatStyle.Flat;
             button1.FlatStyle = FlatStyle.Flat;
-            MyTasksUC_Load(null, null);
+            dgvMyTasks.DataSource = jobManager.GetJobs();
+            dgvMyTasks.Columns["EndDate"].Visible = false;
+            dgvMyTasks.Columns["Id"].Visible = false;
+            //MyTasksUC_Load(null, null);
         }
 
         public void GetMain(MainForm mainform)
@@ -35,34 +41,38 @@ namespace ZooBazaar.UserControls
 
         private void markCompleteBT_Click_1(object sender, EventArgs e)
         {
-            if (listBox1.SelectedItem != null)
+             columnIndex = dgvMyTasks.CurrentCellAddress.X;
+             rowIndex = dgvMyTasks.CurrentCellAddress.Y;
+            if (columnIndex != 0 || columnIndex !=1)
             {
-                foreach (Job job in jobManager.GetJobs())
+                MessageBox.Show("Please select a task name or Id");
+            }
+            else
+            {
+                string status = (string)dgvMyTasks.Rows[rowIndex].Cells[7].Value;
+                int id = (int)dgvMyTasks.Rows[rowIndex].Cells[0].Value;
+                if (status != "Done")
                 {
-                    if (listBox1.SelectedItem.ToString() == jobManager.GetInfo(job))
-                    {
-                        job.Status = "Done";
-                        jobManager.UpdateStatus(job);
-                        MyTasksUC_Load(sender, e);
-                        MessageBox.Show("Successfully completed task!");
-                        break;
-                    }
+                    jobManager.UpdateStatus(id, status);
+                    dgvMyTasks.DataSource = jobManager.GetJobs();
+                    dgvMyTasks.Update();
+                    dgvMyTasks.Refresh();
                 }
             }
         }
 
-        private void MyTasksUC_Load(object sender, EventArgs e)
-        {
-            tabControl1.SelectedTab = allTasksTab;
-            listBox1.Items.Clear();
-            foreach (Job job in jobManager.GetJobs())
-            {
-                if (job.Assignee.Id == employee.Id && job.Status != "Done")
-                {
-                    listBox1.Items.Add(jobManager.GetInfo(job));
-                }
-            }
-        }
+        //private void MyTasksUC_Load(object sender, EventArgs e)
+        //{
+        //    tabControl1.SelectedTab = allTasksTab;
+        //    myTasksList.Items.Clear();
+        //    foreach (Job job in jobManager.GetJobs())
+        //    {
+        //        if (job.Assignee.Id == employee.Id && job.Status != "Done")
+        //        {
+        //            myTasksList.Items.Add(jobManager.GetInfo(job));
+        //        }
+        //    }
+        //}
 
         private void accountSettingsBT_Click(object sender, EventArgs e)
         {
@@ -80,74 +90,90 @@ namespace ZooBazaar.UserControls
 
         private void btnMoveTask_Click(object sender, EventArgs e)
         {
-            if (listBox1.SelectedItem != null)
+            //columnIndex = dgvMyTasks.CurrentCellAddress.X;
+            //rowIndex = dgvMyTasks.CurrentCellAddress.Y;
+            if (columnIndex != 2)
             {
-                foreach (Job job in jobManager.GetJobs())
+                MessageBox.Show("Please select a Date");
+            }
+            else
+            {
+                try
                 {
-                    if (listBox1.SelectedItem != null)
+                    DateTime date = (DateTime)dgvMyTasks.Rows[rowIndex].Cells[2].Value;
+                    string priority = (string)dgvMyTasks.Rows[rowIndex].Cells[8].Value;
+                    int id = (int)dgvMyTasks.Rows[rowIndex].Cells[0].Value;
+                    if (priority != "HIGH")
                     {
-                        if (listBox1.SelectedItem.ToString() == jobManager.GetInfo(job))
-                        {
-                            if (job.Priority != "HIGH")
-                            {
-                                job.StartDate = job.StartDate.AddDays(Convert.ToDouble(nudDays.Value));
-                                job.Priority = "HIGH";
-                                jobManager.UpdateDate(job);
-                                MyTasksUC_Load(sender, e);
-                                MessageBox.Show($"Task has been moved to {job.StartDate}");
-                            }
-                            else
-                            {
-                                MessageBox.Show("You can't move high priority Tasks");
-                            }
-                        }
+                        date = date.AddDays(Convert.ToDouble(nudDays.Value));
+                        priority = "HIGH";
+                        jobManager.UpdateDate(id, date, priority);
+                        dgvMyTasks.DataSource = jobManager.GetJobs();
+                        dgvMyTasks.Update();
+                        dgvMyTasks.Refresh();
+                    }
+                    else
+                    {
+                        MessageBox.Show("You cannot move High priority tasks to a different date");
                     }
                 }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+
+               
             }
         }
 
-        private void tabControl1_SelectedIndexChanged_1(object sender, EventArgs e)
+        private void dgvMyTasks_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            listBox1.Items.Clear();
-            foreach (Job job in jobManager.GetJobs())
+            if (rowIndex >= 0)
             {
-                if (job.Assignee.Id == employee.Id && job.Status != "Done")
-                {
-                    if (tabControl1.SelectedTab == todayTasksTab)
-                    {
-                        if (job.StartDate.Date == DateTime.Today)
-                        {
-                            listBox1.Items.Add(jobManager.GetInfo(job));
-                        }
-                    }
-                    if (tabControl1.SelectedTab == tomorrowTasksTab)
-                    {
-                        DateTime tomorrow = DateTime.Today.AddDays(1);
-                        if (job.StartDate.Date == tomorrow)
-                        {
-                            listBox1.Items.Add(jobManager.GetInfo(job));
-                        }
-                    }
-                    if (tabControl1.SelectedTab == thisWeeksTasksTab)
-                    {
-                        if (job.StartDate.Date >= DateTime.Today && job.StartDate.Date <= DateTime.Today.AddDays(7))
-                        {
-                            listBox1.Items.Add(jobManager.GetInfo(job));
-                        }
-                    }
-                    if (tabControl1.SelectedTab == allTasksTab)
-                    {
-                        listBox1.Items.Add(jobManager.GetInfo(job));
-                    }
-                }
+                columnIndex = dgvMyTasks.CurrentCellAddress.X;
+                rowIndex = dgvMyTasks.CurrentCellAddress.Y;
             }
-        }
 
-		private void accountSettingsBT_Click_1(object sender, EventArgs e)
-		{
-			Account account = new Account(employee, employeeManager);
-			account.Show();
-		}
-	}
+        }
+    }
 }
+
+        //    private void tabControl1_SelectedIndexChanged_1(object sender, EventArgs e)
+        //    {
+        //        myTasksList.Items.Clear();
+        //        foreach (Job job in jobManager.GetJobs())
+        //        {
+        //            if (job.Assignee.Id == employee.Id && job.Status != "Done")
+        //            {
+        //                if (tabControl1.SelectedTab == todayTasksTab)
+        //                {
+        //                    if (job.StartDate.Date == DateTime.Today)
+        //                    {
+        //                        myTasksList.Items.Add(jobManager.GetInfo(job));
+        //                    }
+        //                }
+        //                if (tabControl1.SelectedTab == tomorrowTasksTab)
+        //                {
+        //                    DateTime tomorrow = DateTime.Today.AddDays(1);
+        //                    if (job.StartDate.Date == tomorrow)
+        //                    {
+        //                        myTasksList.Items.Add(jobManager.GetInfo(job));
+        //                    }
+        //                }
+        //                if (tabControl1.SelectedTab == thisWeeksTasksTab)
+        //                {
+        //                    if (job.StartDate.Date >= DateTime.Today && job.StartDate.Date <= DateTime.Today.AddDays(7))
+        //                    {
+        //                        myTasksList.Items.Add(jobManager.GetInfo(job));
+        //                    }
+        //                }
+        //                if (tabControl1.SelectedTab == allTasksTab)
+        //                {
+        //                    myTasksList.Items.Add(jobManager.GetInfo(job));
+        //                }
+        //            }
+        //        }
+        //    }
+        //}
+    
 

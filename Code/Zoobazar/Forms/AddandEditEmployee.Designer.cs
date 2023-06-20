@@ -63,6 +63,7 @@
             label7 = new Label();
             label9 = new Label();
             phoneLB = new Label();
+            button2 = new Button();
             addEmployeePN.SuspendLayout();
             editEmployeePN.SuspendLayout();
             SuspendLayout();
@@ -197,6 +198,7 @@
             // editEmployeePN
             // 
             editEmployeePN.BackColor = SystemColors.Control;
+            editEmployeePN.Controls.Add(button2);
             editEmployeePN.Controls.Add(label13);
             editEmployeePN.Controls.Add(password1TB);
             editEmployeePN.Controls.Add(label8);
@@ -251,9 +253,9 @@
             // 
             // button1
             // 
-            button1.Location = new Point(20, 359);
+            button1.Location = new Point(194, 359);
             button1.Name = "button1";
-            button1.Size = new Size(314, 44);
+            button1.Size = new Size(140, 44);
             button1.TabIndex = 22;
             button1.Text = "Submit";
             button1.UseVisualStyleBackColor = true;
@@ -405,6 +407,17 @@
             phoneLB.Size = new Size(0, 20);
             phoneLB.TabIndex = 20;
             // 
+            // button2
+            // 
+            button2.BackColor = Color.RosyBrown;
+            button2.Location = new Point(19, 359);
+            button2.Name = "button2";
+            button2.Size = new Size(140, 44);
+            button2.TabIndex = 26;
+            button2.Text = "Cancel";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
+            // 
             // AddandEditEmployee
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -459,5 +472,6 @@
         private TextBox password1TB;
         private Label label8;
         private Label label13;
+        private Button button2;
     }
 }

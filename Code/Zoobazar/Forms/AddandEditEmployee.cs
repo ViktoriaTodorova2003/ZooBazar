@@ -5,13 +5,13 @@ namespace ZooBazaar.Forms
     public partial class AddandEditEmployee : Form
     {
         private EmployeeManager mng = new EmployeeManager();
+        private LoginManager loginManager = new LoginManager();
         public string EditOrAdd { get; private set; }
         private Employee selectedEmp;
 
         public AddandEditEmployee(string editOrAdd, Employee emp)
         {
             InitializeComponent();
-
             // Set the selected employee:
             this.selectedEmp = emp;
 
@@ -48,7 +48,10 @@ namespace ZooBazaar.Forms
             {
                 // Add a new employee
                 mng.AddEmployee(emailTB.Text, passwordTB.Text, (string)positionCB.SelectedItem, nameTB.Text, PhoneNumberTB.Text);
-                MessageBox.Show("Successfully added new employee!");
+
+                // Send email to employee
+                loginManager.SendEmail(emailTB.Text, passwordTB.Text);
+                MessageBox.Show($"Successfully added new employee! \nAn email with details about the account is send to {emailTB.Text}.");
                 emailTB.Clear();
                 passwordTB.Clear();
                 nameTB.Clear();
@@ -73,6 +76,11 @@ namespace ZooBazaar.Forms
                     MessageBox.Show("Successfully updated employee data.");
                 }
             }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

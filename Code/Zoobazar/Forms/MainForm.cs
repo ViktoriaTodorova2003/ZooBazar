@@ -30,7 +30,7 @@ namespace ZooBazaar.Forms__Presentation_layer_
         {
             this.employee = employee;
             this.employeeManager = employeeManager;
-            myTasksuc1 = new MyTasksUC(employee, employeeManager);
+            myTasksuc1 = new MyTasksUC(employee);
             animaluc2 = new AnimalUC();
             assignTask2 = new AssignTask();
             checkTasks2 = new CheckTasks();

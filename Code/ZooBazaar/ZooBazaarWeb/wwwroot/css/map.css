@@ -1,0 +1,22 @@
+﻿
+
+#map-and-pin {
+
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    width: 80%;
+    padding: 0px;
+}
+
+#pin {
+    width: 50px;
+}
+
+#zoo-map {
+    grid-area: 1 / 1 / 8 / 21;
+    width: 100%;
+
+}
+
+

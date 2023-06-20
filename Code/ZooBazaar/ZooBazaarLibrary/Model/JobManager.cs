@@ -49,5 +49,9 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
         {
             return $"ID {job.Id}: {job.Name} - Animal: {job.Animal.name}. Start date: {job.StartDate}";
         }
+        public void UpdateDate(int id, DateTime date, string priority)
+        {
+            jobRepository.EditDate(id, date, priority);
+        }
     }
 }

@@ -8,11 +8,14 @@ using ZooBazaar.ModelBusinesslayer.Jobs;
 
 namespace ZooBazaarWeb.Pages
 {
-	[Authorize]
-	public class LandingPageModel : PageModel
+    [Authorize]
+    public class LandingPageModel : PageModel
     {
         public JobManager jobManager = new JobManager();
-        public int CurrentUserID { get; set; } // ToDo: implement when login works
+        [BindProperty]
+        public int Days { get; set; }   
+        public bool ErrorMoveTask { get; private set; }
+        public int CurrentUserID { get; set; } 
         [BindProperty]
         public int? DoneTaskID { get; set; }
         [BindProperty]
@@ -71,6 +74,29 @@ namespace ZooBazaarWeb.Pages
             }
             TaskSettings = (string)Request.Form["TaskSettings"];
 
+            if ((string)Request.Form["MoveTask"] != null)
+            {
+                foreach (Job job in jobManager.GetJobs())
+                {
+                    if(job.Id == HttpContext.Session.GetInt32("InfoTaskID"))
+                    {
+                        SelectedJob = job;
+                        break;
+                    }
+                }
+                if (SelectedJob.Priority != "HIGH")
+                {
+                    SelectedJob.StartDate = SelectedJob.StartDate.AddDays(Days);
+                    SelectedJob.Priority = "HIGH";
+                    jobManager.UpdateDate(SelectedJob.Id, SelectedJob.StartDate, SelectedJob.Priority);
+                }
+                else
+                {
+                    ErrorMoveTask = true;
+                }
+            }
+
+   
             SetLists();
 
             if (HttpContext.Session.GetInt32("DoneTaskID") != null)
