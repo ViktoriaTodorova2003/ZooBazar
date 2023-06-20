@@ -80,6 +80,7 @@
             // 
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.AllowUserToResizeColumns = false;
             dataGridView1.AllowUserToResizeRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.None;
@@ -92,13 +93,15 @@
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.RowTemplate.Height = 29;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.ShowCellErrors = false;
             dataGridView1.ShowCellToolTips = false;
             dataGridView1.ShowEditingIcon = false;
             dataGridView1.ShowRowErrors = false;
             dataGridView1.Size = new Size(598, 185);
             dataGridView1.TabIndex = 2;
-            dataGridView1.RowHeaderMouseClick += dataGridView1_RowHeaderMouseClick;
+            dataGridView1.CellFormatting += dataGridView1_CellFormatting;
+            dataGridView1.Click += dataGridView1_Click;
             // 
             // label2
             // 
@@ -123,6 +126,7 @@
             tabControl1.Size = new Size(605, 31);
             tabControl1.SizeMode = TabSizeMode.Fixed;
             tabControl1.TabIndex = 1;
+            tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             // 
             // todayTasksTab
             // 
