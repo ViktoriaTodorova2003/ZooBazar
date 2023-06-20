@@ -32,11 +32,13 @@
             deleteAnimalBT = new Button();
             tbSearchBar = new TextBox();
             addAnimalBT = new Button();
-            lbAnimals = new ListBox();
             pictureBox1 = new PictureBox();
             panel2 = new Panel();
+            dataGridView1 = new DataGridView();
             checkBox1 = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // btnRefresh
@@ -82,19 +84,6 @@
             addAnimalBT.UseVisualStyleBackColor = false;
             addAnimalBT.Click += addAnimalBT_Click_1;
             // 
-            // lbAnimals
-            // 
-            lbAnimals.BackColor = Color.White;
-            lbAnimals.FormattingEnabled = true;
-            lbAnimals.ItemHeight = 20;
-            lbAnimals.Location = new Point(87, 91);
-            lbAnimals.Name = "lbAnimals";
-            lbAnimals.Size = new Size(647, 224);
-            lbAnimals.TabIndex = 37;
-            lbAnimals.SelectedIndexChanged += lbAnimals_SelectedIndexChanged;
-            lbAnimals.DoubleClick += lbAnimals_DoubleClick;
-            lbAnimals.MouseDoubleClick += lbAnimals_MouseDoubleClick_1;
-            // 
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.wood;
@@ -109,10 +98,36 @@
             // panel2
             // 
             panel2.BackColor = Color.FromArgb(113, 205, 86);
+            panel2.Controls.Add(dataGridView1);
             panel2.Location = new Point(82, 83);
             panel2.Name = "panel2";
             panel2.Size = new Size(658, 237);
             panel2.TabIndex = 44;
+            // 
+            // dataGridView1
+            // 
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.AllowUserToDeleteRows = false;
+            dataGridView1.AllowUserToResizeColumns = false;
+            dataGridView1.AllowUserToResizeRows = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Location = new Point(3, 3);
+            dataGridView1.MultiSelect = false;
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.ReadOnly = true;
+            dataGridView1.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            dataGridView1.RowTemplate.Height = 29;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.ShowCellErrors = false;
+            dataGridView1.ShowCellToolTips = false;
+            dataGridView1.ShowEditingIcon = false;
+            dataGridView1.ShowRowErrors = false;
+            dataGridView1.Size = new Size(652, 231);
+            dataGridView1.TabIndex = 46;
             // 
             // checkBox1
             // 
@@ -137,13 +152,14 @@
             Controls.Add(deleteAnimalBT);
             Controls.Add(tbSearchBar);
             Controls.Add(addAnimalBT);
-            Controls.Add(lbAnimals);
             Controls.Add(panel2);
             Controls.Add(pictureBox1);
             Name = "AnimalUC";
             Size = new Size(822, 401);
             Load += AnimalUC_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -154,9 +170,9 @@
         public Button deleteAnimalBT;
         private TextBox tbSearchBar;
         public Button addAnimalBT;
-        private ListBox lbAnimals;
         private PictureBox pictureBox1;
         private Panel panel2;
         private CheckBox checkBox1;
+        private DataGridView dataGridView1;
     }
 }

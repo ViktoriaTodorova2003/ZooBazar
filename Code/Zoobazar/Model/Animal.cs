@@ -6,9 +6,9 @@ namespace ZooBazaar.ModelBusinesslayer.Animals
 	public class Animal
     {
         public string Name { get; set; }
-        public int age;
-        public string tag;
-        public string species;
+        public int age { get; set; }
+        public string tag { get; set; }
+        public string species { get; set; }
         public string domain;
         public string diet;
 		public string dietType;
