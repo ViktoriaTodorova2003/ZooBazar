@@ -44,6 +44,8 @@
             cbTasks = new ComboBox();
             pictureBox1 = new PictureBox();
             panel1 = new Panel();
+            numericUpDown1 = new NumericUpDown();
+            label9 = new Label();
             deadline = new DateTimePicker();
             label8 = new Label();
             cbxPriority = new ComboBox();
@@ -52,11 +54,12 @@
             panel2 = new Panel();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
             SuspendLayout();
             // 
             // btnSubmit
             // 
-            btnSubmit.Location = new Point(465, 276);
+            btnSubmit.Location = new Point(465, 310);
             btnSubmit.Name = "btnSubmit";
             btnSubmit.Size = new Size(253, 49);
             btnSubmit.TabIndex = 29;
@@ -66,7 +69,7 @@
             // 
             // tbxNotes
             // 
-            tbxNotes.Location = new Point(464, 147);
+            tbxNotes.Location = new Point(464, 207);
             tbxNotes.Multiline = true;
             tbxNotes.Name = "tbxNotes";
             tbxNotes.Size = new Size(254, 97);
@@ -75,7 +78,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(464, 119);
+            label6.Location = new Point(464, 179);
             label6.Name = "label6";
             label6.Size = new Size(192, 20);
             label6.TabIndex = 27;
@@ -200,6 +203,8 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(numericUpDown1);
+            panel1.Controls.Add(label9);
             panel1.Controls.Add(deadline);
             panel1.Controls.Add(label8);
             panel1.Controls.Add(cbxPriority);
@@ -220,10 +225,27 @@
             panel1.Size = new Size(741, 347);
             panel1.TabIndex = 31;
             // 
-            // startDate
+            // numericUpDown1
+            // 
+            numericUpDown1.Location = new Point(527, 84);
+            numericUpDown1.Maximum = new decimal(new int[] { 8, 0, 0, 0 });
+            numericUpDown1.Name = "numericUpDown1";
+            numericUpDown1.Size = new Size(150, 27);
+            numericUpDown1.TabIndex = 39;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(374, 86);
+            label9.Name = "label9";
+            label9.Size = new Size(120, 20);
+            label9.TabIndex = 38;
+            label9.Text = "Duration (hours):";
+            // 
+            // deadline
             // 
             deadline.Location = new Point(168, 68);
-            deadline.Name = "startDate";
+            deadline.Name = "deadline";
             deadline.Size = new Size(179, 27);
             deadline.TabIndex = 37;
             // 
@@ -289,6 +311,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -317,5 +340,7 @@
         private Label label7;
         private DateTimePicker deadline;
         private Label label8;
+        private Label label9;
+        private NumericUpDown numericUpDown1;
     }
 }

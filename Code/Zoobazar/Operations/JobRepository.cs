@@ -120,11 +120,11 @@ namespace ZooBazaar.OperationsPersistancelayer
                 return true;
             }
         }
-        public void EditJob(DateTime startDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval/* string priority*/)
+        public void EditJob(DateTime startDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval, int duration)
         {
             using (SqlConnection conn = DatabaseConnection.CreateConnection())
             {
-                string sql = "UPDATE Tasks SET StartDate=@StartDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, TimeIntervalDays=@Interval WHERE Name=@jobName";
+                string sql = "UPDATE Tasks SET StartDate=@StartDate, Assignee=@Assignee, Name=@Name, Description=@Description, Status=@Status, Animal=@Animal, TimeIntervalDays=@Interval, Duration=@Duration WHERE Name=@jobName";
                 SqlCommand cmd = new SqlCommand(sql, conn);
 
                 cmd.Parameters.AddWithValue("jobName", jobName);
@@ -135,7 +135,7 @@ namespace ZooBazaar.OperationsPersistancelayer
                 cmd.Parameters.AddWithValue("Description", description);
                 cmd.Parameters.AddWithValue("Status", status);
                 cmd.Parameters.AddWithValue("Interval", interval);
-                //cmd.Parameters.AddWithValue("Priority", priority);
+                cmd.Parameters.AddWithValue("Duration", duration);
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }

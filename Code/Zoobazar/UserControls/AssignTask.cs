@@ -41,6 +41,7 @@ namespace ZooBazaar
             cbTasks.Items.Clear();
             cbEmployee.Items.Clear();
             cbxAnimal.Items.Clear();
+            numericUpDown1.Value = 0;
             foreach (Job j in jobs)
             {
                 cbTasks.Items.Add(j.Name);
@@ -98,13 +99,13 @@ namespace ZooBazaar
                 }
             }
 
-            if (cbEmployee.SelectedIndex == -1 || selectedAnimal == null || cbTasks.SelectedIndex == -1 || tbxNotes.Text == "" || cbTasks.SelectedIndex == -1 /*|| cbxPriority.Text == null*/)
+            if (cbEmployee.SelectedIndex == -1 || selectedAnimal == null || cbTasks.SelectedIndex == -1 || cbTasks.SelectedIndex == -1 || cbxPriority.Text == null || numericUpDown1.Value == 0)
             {
                 MessageBox.Show("Not all mandatory fields are filled!");
             }
             else
             {
-                jobManager.EditJob(deadline.Value, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "Assigned", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
+                jobManager.EditJob(deadline.Value, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "Assigned", cbTasks.SelectedItem.ToString(), Convert.ToInt32(tbInterval.Text), (int)numericUpDown1.Value);
                 MessageBox.Show("Successfully assigned task!");
                 tbxNotes.Text = "";
             }
