@@ -1,4 +1,6 @@
-﻿using ZooBazaar.Forms;
+﻿using System.Data;
+using System.Windows.Forms;
+using ZooBazaar.Forms;
 using ZooBazaar.ModelBusinesslayer.Jobs;
 
 namespace ZooBazaar
@@ -6,79 +8,82 @@ namespace ZooBazaar
     public partial class CheckTasks : UserControl
     {
         JobManager jobManager = new JobManager();
-        List<Job> jobs;
+        BindingSource jobs = new();
 
         public CheckTasks()
         {
             InitializeComponent();
-            jobs = jobManager.GetJobs();
-            foreach (Job job in jobs)
+            jobs.DataSource = jobManager.GetJobs();
+            dataGridView1.ColumnCount = 4;
+            dataGridView1.AutoGenerateColumns = false;
+            dataGridView1.Columns[0].DataPropertyName = "Name";
+            dataGridView1.Columns[0].HeaderText = "Job";
+            dataGridView1.Columns[1].DataPropertyName = "Animal.Name";
+            dataGridView1.Columns[1].HeaderText = "Animal";
+            dataGridView1.Columns[2].DataPropertyName = "Priority";
+            dataGridView1.Columns[2].HeaderText = "Priority";
+            dataGridView1.Columns[3].DataPropertyName = "Status";
+            dataGridView1.Columns[3].HeaderText = "Status";
+            dataGridView1.DataSource = jobs;
+        }
+
+        private void dataGridView1_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            DataGridViewColumn column = dataGridView1.Columns[e.ColumnIndex];
+            if (column.DataPropertyName.Contains("."))
             {
-                lbTasks.Items.Add($"{job.Name} | Status: {job.Status} | Assigned To: {job.Assignee.Name}");
+                object data = dataGridView1.Rows[e.RowIndex].DataBoundItem;
+                string[] properties = column.DataPropertyName.Split('.');
+                for (int i = 0; i < properties.Length && data != null; i++)
+                    data = data.GetType().GetProperty(properties[i]).GetValue(data);
+                dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex].Value = data;
             }
         }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
-
-            // Filter tasks results
-            if (comboBox1.SelectedIndex > -1)
+            jobs.Clear();
+            foreach (Job job in jobManager.GetJobs())
             {
-                foreach (Job job in jobManager.GetJobs())
+                if (tabControl1.SelectedTab == todayTasksTab)
                 {
-                    if (job.Status == comboBox1.SelectedItem.ToString())
+                    if (job.StartDate.Date == DateTime.Today)
                     {
-                        lbTasks.Items.Clear();
-                        lbTasks.Items.Add($"{job.Name} | Status: {job.Status} | Assigned To: {job.Assignee.Name}");
+                        jobs.Add(job);
                     }
+                }
+                else if (tabControl1.SelectedTab == tomorrowTasksTab)
+                {
+                    DateTime tomorrow = DateTime.Today.AddDays(1);
+                    if (job.StartDate.Date == tomorrow)
+                    {
+                        jobs.Add(job);
+                    }
+                }
+                else if (tabControl1.SelectedTab == thisWeeksTasksTab)
+                {
+                    if (job.StartDate.Date >= DateTime.Today && job.StartDate.Date <= DateTime.Today.AddDays(7))
+                    {
+                        jobs.Add(job);
+                    }
+                }
+                else if (tabControl1.SelectedTab == allTasksTab)
+                {
+                    jobs.Add(job);
                 }
             }
+            dataGridView1.Refresh();
+            dataGridView1.Update();
         }
 
-        private void comboBox1_Click(object sender, EventArgs e)
+        private void dataGridView1_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void panel1_Paint_1(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void lbTasks_DoubleClick_1(object sender, EventArgs e)
-        {
-            if (lbTasks.SelectedItem != null)
+            Job? selectedJob = (Job)dataGridView1.CurrentRow.DataBoundItem;
+            if (selectedJob != null)
             {
-                string jobString = "";
-                Job selectedJob = new Job();
-
-                foreach (char c in lbTasks.SelectedItem.ToString())
-                {
-                    if (c == 124 && jobString.Count() > 0)
-                    {
-                        jobString = jobString.Remove(jobString.Count() - 1);
-                        break;
-                    }
-                    else
-                    {
-                        jobString += c;
-                    }
-                }
-
-                foreach (Job job in jobManager.GetJobs())
-                {
-                    if (jobString == job.Name)
-                    {
-                        selectedJob = job;
-                    }
-                }
-
-                if (selectedJob != null)
-                {
-                    MyTasks taskInfo = new MyTasks(selectedJob);
-                    taskInfo.Show();
-                    taskInfo.Update();
-                }
+                MyTasks taskInfo = new MyTasks(selectedJob);
+                taskInfo.Show();
+                taskInfo.Update();
             }
         }
     }

@@ -5,7 +5,7 @@ namespace ZooBazaar.ModelBusinesslayer.Animals
 
 	public class Animal
     {
-        public string name;
+        public string Name { get; set; }
         public int age;
         public string tag;
         public string species;
@@ -17,7 +17,7 @@ namespace ZooBazaar.ModelBusinesslayer.Animals
 
 		public Animal (string name, int age, string tag, string species, string domain, string diet, string dietType, string status)
 		{ 
-			this.name = name;
+			this.Name = name;
 			this.age = age;
 			this.tag = tag;
 			this.species = species;
@@ -47,7 +47,7 @@ namespace ZooBazaar.ModelBusinesslayer.Animals
 
 		public string GetName()
 		{
-			return name;
+			return Name;
 		}
 
 		public int GetAge()
@@ -87,7 +87,7 @@ namespace ZooBazaar.ModelBusinesslayer.Animals
 
 		public override string ToString()
 		{
-			return $"{name}: {age} years old, {species} ({tag})";
+			return $"{Name}: {age} years old, {species} ({tag})";
 		}
 	}
 }
