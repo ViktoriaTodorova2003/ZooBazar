@@ -1,0 +1,27 @@
+﻿body {
+}
+
+#map-and-pin-game {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    width: 70%;
+    padding: 0px;
+}
+
+#pin-game {
+    width: 100%;
+}
+
+#game-zoo {
+    grid-area: 1 / 1 / 8 / 20;
+    width: 100%;
+}
+
+#pick-domain-game {
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    grid-gap: 5%;
+    width: 30%;
+}

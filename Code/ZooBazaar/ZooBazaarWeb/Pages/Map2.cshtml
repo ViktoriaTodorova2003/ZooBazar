@@ -1,0 +1,25 @@
+﻿@page
+@model ZooBazaarWeb.Pages.Map2Model
+@{
+}
+
+<form id="pick-domain-game" method="post">
+	<select asp-for="SelectedOption">
+
+		@*<option value=""> @Model.currentDomain </option>*@
+		<option value="marine_mammals"> Marine Mammals </option>
+		<option value="marine_other"> Marine other </option>
+		<option value="primates"> Primates </option>
+		<option value="cats"> Cats </option>
+		<option value="reptiles"> Reptiles </option>
+		<option value="birds"> Birds </option>
+		<option value="large_land_mammals"> Large Land Mammals </option>
+		<option value="small_land_mammals"> Small Land Mammals </option>
+	</select>
+	<input id="button-go-game" type="submit" value="Go">
+</form>
+
+<div id="map-and-pin-game">
+	<img id="game-zoo" src="~/images/zoo map.jpg" />
+	<img id="pin-game" src="~/photos/pin.png" style="@Model.Zone" />
+</div>

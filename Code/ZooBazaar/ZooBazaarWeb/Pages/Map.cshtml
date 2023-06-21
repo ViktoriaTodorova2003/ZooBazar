@@ -3,9 +3,10 @@
 @{
 }
 
-
 <form id="pick-domain" method="post">
 	<select asp-for="SelectedOption">
+		
+		<option value=""> @Model.currentDomain </option>
 		<option value="marine_mammals"> Marine Mammals </option>
 		<option value="marine_other"> Marine other </option>
 		<option value="primates"> Primates </option>
