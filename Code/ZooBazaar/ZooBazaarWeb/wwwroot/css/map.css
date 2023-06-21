@@ -4,8 +4,8 @@
 
     display: grid;
     grid-template-columns: repeat(20, 1fr);
-    grid-template-rows: repeat(7, 1fr);
-    width: 80%;
+    grid-template-rows: repeat(6, 1fr);
+    width: 70%;
     padding: 0px;
 }
 
@@ -14,9 +14,15 @@
 }
 
 #zoo-map {
-    grid-area: 1 / 1 / 8 / 21;
+    grid-area: 1 / 1 / 7 / 21;
     width: 100%;
-
+    
 }
 
-
+#pick-domain {
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    grid-gap: 5%;
+    width: 30%;
+}
