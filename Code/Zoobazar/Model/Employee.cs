@@ -14,6 +14,7 @@ namespace ZooBazaar.ModelBusinesslayer.Users
         public string password { get; private set; }
         public string Position { get; private set; }
         public string PhoneNumber { get; private set; }
+        public int WorkLoad { get; private set; }
         public List<DateOnly> DaysUnavailable { get; private set; } = new List<DateOnly>();
         public bool FirstLogin { get; set; }
 

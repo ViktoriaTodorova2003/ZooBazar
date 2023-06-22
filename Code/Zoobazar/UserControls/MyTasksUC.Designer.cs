@@ -205,21 +205,21 @@
             // 
             // nudDays
             // 
-            this.nudDays.Location = new System.Drawing.Point(64, 3);
+            this.nudDays.Location = new System.Drawing.Point(47, 4);
             this.nudDays.Maximum = new decimal(new int[] {
             7,
             0,
             0,
             0});
-			this.nudDays.Minimum = new decimal(new int[] {
+            this.nudDays.Minimum = new decimal(new int[] {
             1,
             0,
             0,
             0});
-			this.nudDays.Name = "nudDays";
-			this.nudDays.Size = new System.Drawing.Size(137, 27);
-			this.nudDays.TabIndex = 37;
-			this.nudDays.Value = new decimal(new int[] {
+            this.nudDays.Name = "nudDays";
+            this.nudDays.Size = new System.Drawing.Size(137, 23);
+            this.nudDays.TabIndex = 37;
+            this.nudDays.Value = new decimal(new int[] {
             1,
             0,
             0,

@@ -103,7 +103,7 @@ namespace ZooBazaar
                 MessageBox.Show("Not all mandatory fields are filled!");
             }
             else
-            {
+            { 
                 jobManager.EditJob(deadline.Value, (Employee)cbEmployee.SelectedItem, selectedAnimal, cbTasks.Text, tbxNotes.Text, "Assigned", (string)cbTasks.SelectedItem, Convert.ToInt32(tbInterval.Text));
                 MessageBox.Show("Successfully assigned task!");
                 tbxNotes.Text = "";

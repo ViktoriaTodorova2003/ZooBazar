@@ -18,6 +18,7 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
         public string Description { get; set; }
         public string Status { get; set; }
         public string Priority { get; set; }
+        public int WorkLoad { get; set; }
 
         public Job() 
         {

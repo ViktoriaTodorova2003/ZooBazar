@@ -43,7 +43,7 @@ namespace ZooBazaar.UserControls
         {
              columnIndex = dgvMyTasks.CurrentCellAddress.X;
              rowIndex = dgvMyTasks.CurrentCellAddress.Y;
-            if (columnIndex != 0 || columnIndex !=1)
+            if (columnIndex == 0)
             {
                 MessageBox.Show("Please select a task name or Id");
             }
@@ -53,10 +53,16 @@ namespace ZooBazaar.UserControls
                 int id = (int)dgvMyTasks.Rows[rowIndex].Cells[0].Value;
                 if (status != "Done")
                 {
-                    jobManager.UpdateStatus(id, status);
-                    dgvMyTasks.DataSource = jobManager.GetJobs();
-                    dgvMyTasks.Update();
-                    dgvMyTasks.Refresh();
+                    var result = MessageBox.Show("Do you want to mark this task as Done?", "Are You Sure?", MessageBoxButtons.YesNo);
+                    if (result == DialogResult.Yes)
+                    {
+                        status = "Done";
+                        jobManager.UpdateStatus(id, status);
+                        dgvMyTasks.DataSource = jobManager.GetJobs();
+                        dgvMyTasks.Update();
+                        dgvMyTasks.Refresh();
+                    }
+                    
                 }
             }
         }

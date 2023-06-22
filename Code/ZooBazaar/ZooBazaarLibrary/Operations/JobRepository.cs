@@ -35,6 +35,7 @@ namespace ZooBazaar.OperationsPersistancelayer
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
                     job.Priority = dr.GetString("Priority");
+                    job.WorkLoad = dr.GetInt32("WorkLoad");
 
                     foreach (Employee employee in employees)
                     {
@@ -79,7 +80,7 @@ namespace ZooBazaar.OperationsPersistancelayer
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
                     job.Status = dr.GetString("Priority");
-
+                    job.WorkLoad = dr.GetInt32("WorkLoad");
                     //foreach (Animal animal in animals)
                     //{
                     //    if (animal.tag == dr.GetString("Animal"))
