@@ -35,7 +35,7 @@ namespace ZooBazaar.OperationsPersistancelayer
                     job.Description = dr.GetString("Description");
                     job.Status = dr.GetString("Status");
                     job.Priority = dr.GetString("Priority");
-                    job.WorkLoad = dr.GetInt32("WorkLoad");
+                   /* job.WorkLoad = dr.GetInt32("WorkLoad");*/
 
                     foreach (Employee employee in employees)
                     {
