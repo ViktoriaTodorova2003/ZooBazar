@@ -226,6 +226,23 @@
             this.panel1.Size = new System.Drawing.Size(648, 260);
             this.panel1.TabIndex = 31;
             // 
+            // numericUpDown1
+            // 
+            numericUpDown1.Location = new Point(527, 84);
+            numericUpDown1.Maximum = new decimal(new int[] { 8, 0, 0, 0 });
+            numericUpDown1.Name = "numericUpDown1";
+            numericUpDown1.Size = new Size(150, 27);
+            numericUpDown1.TabIndex = 39;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(374, 86);
+            label9.Name = "label9";
+            label9.Size = new Size(120, 20);
+            label9.TabIndex = 38;
+            label9.Text = "Duration (hours):";
+            // 
             // deadline
             // 
             this.deadline.Location = new System.Drawing.Point(147, 51);
@@ -305,6 +322,24 @@
             this.ResumeLayout(false);
             this.PerformLayout();
 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(btnSubmit);
+            Controls.Add(tbxNotes);
+            Controls.Add(label6);
+            Controls.Add(label5);
+            Controls.Add(panel1);
+            Controls.Add(panel2);
+            Controls.Add(pictureBox1);
+            Name = "AssignTask";
+            Size = new Size(801, 397);
+            Load += AssignTask_Load;
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -331,5 +366,7 @@
         private Label label7;
         private DateTimePicker deadline;
         private Label label8;
+        private Label label9;
+        private NumericUpDown numericUpDown1;
     }
 }

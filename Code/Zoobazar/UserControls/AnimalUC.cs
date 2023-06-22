@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ZooBazaar.Forms;
 using ZooBazaar.ModelBusinesslayer.Animals;
+using ZooBazaar.ModelBusinesslayer.Jobs;
 using ZooBazaar.ModelBusinesslayer.Users;
 
 namespace ZooBazaar.UserControls
@@ -17,6 +18,7 @@ namespace ZooBazaar.UserControls
     {
         AnimalManager animalManager;
         EmployeeManager employeeManager;
+        BindingSource animals = new BindingSource();
         List<Employee> employees = new List<Employee>();
         bool hasAccess = true;
 
@@ -29,6 +31,19 @@ namespace ZooBazaar.UserControls
             deleteAnimalBT.FlatAppearance.BorderColor = Color.FromArgb(240, 92, 108);
             addAnimalBT.FlatStyle = FlatStyle.Flat;
             btnRefresh.FlatStyle = FlatStyle.Flat;
+
+            dataGridView1.ColumnCount = 4;
+            dataGridView1.AutoGenerateColumns = false;
+            dataGridView1.Columns[0].DataPropertyName = "Tag";
+            dataGridView1.Columns[0].HeaderText = "Tag";
+            dataGridView1.Columns[1].DataPropertyName = "Name";
+            dataGridView1.Columns[1].HeaderText = "Name";
+            dataGridView1.Columns[2].DataPropertyName = "Age";
+            dataGridView1.Columns[2].HeaderText = "Age";
+            dataGridView1.Columns[3].DataPropertyName = "Species";
+            dataGridView1.Columns[3].HeaderText = "Species";
+
+            btnRefresh_Click_1(new object(), new EventArgs());
 
             if (hasAccess == false)
             {
@@ -56,38 +71,35 @@ namespace ZooBazaar.UserControls
 
         private void deleteAnimalBT_Click_1(object sender, EventArgs e)
         {
-            animalManager.RemoveAnimal(lbAnimals.Text);
+            Animal selectedAnimal = (Animal)dataGridView1.SelectedRows[0].DataBoundItem;
+            animalManager.RemoveAnimal(selectedAnimal.Name);
             btnRefresh_Click_1(sender, e);
         }
 
         private void btnRefresh_Click_1(object sender, EventArgs e)
         {
-            tbSearchBar.Text = "";
-            if (animalManager.GetAnimals() != null)
+            if (!checkBox1.Checked)
             {
-                lbAnimals.Items.Clear();
-                foreach (Animal a in animalManager.GetAnimals())
-                {
-                    lbAnimals.Items.Add(a.ToString());
-                }
+                animals.DataSource = animalManager.GetAnimals();
             }
+            else
+            {
+                animals.DataSource = animalManager.GetAnimals(LoginManager.loggedInEmployee);
+            }
+            dataGridView1.DataSource = animals;
         }
 
-        private void lbAnimals_SelectedIndexChanged(object sender, EventArgs e)
+        private void btnRefresh_Click_1(string searchTerm)
         {
-
-        }
-
-        private void lbAnimals_DoubleClick(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lbAnimals_MouseDoubleClick_1(object sender, MouseEventArgs e)
-        {
-            animalManager.SetSelectedAnimal(lbAnimals.Text);
-            AnimalInfo animalInfo = new AnimalInfo(hasAccess, this.animalManager);
-            animalInfo.Show();
+            if (!checkBox1.Checked)
+            {
+                animals.DataSource = animalManager.GetAnimals(searchTerm);
+            }
+            else
+            {
+                animals.DataSource = animalManager.GetAnimals(searchTerm, LoginManager.loggedInEmployee);
+            }
+            dataGridView1.DataSource = animals;
         }
 
         private void AnimalUC_Load(object sender, EventArgs e)
@@ -97,21 +109,7 @@ namespace ZooBazaar.UserControls
 
         private void tbSearchBar_TextChanged(object sender, EventArgs e)
         {
-            lbAnimals.Items.Clear();
-            if (!checkBox1.Checked)
-            {
-                foreach (Animal animal in animalManager.GetAnimals(tbSearchBar.Text))
-                {
-                    lbAnimals.Items.Add(animal.ToString());
-                }
-            }
-            else
-            {
-                foreach (Animal animal in animalManager.GetAnimals(tbSearchBar.Text, LoginManager.loggedInEmployee))
-                {
-                    lbAnimals.Items.Add(animal.ToString());
-                }
-            }
+            btnRefresh_Click_1(tbSearchBar.Text);
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
@@ -130,14 +128,7 @@ namespace ZooBazaar.UserControls
                 checkBox1.Text = "View all";
                 checkBox1.BackColor = Color.White;
 
-                lbAnimals.Items.Clear();
-                if (animalManager.GetAnimals() != null)
-                {
-                    foreach (Animal a in animalManager.GetAnimals(LoginManager.loggedInEmployee))
-                    {
-                        lbAnimals.Items.Add(a.ToString());
-                    }
-                }
+                btnRefresh_Click_1(sender, e);
             }
         }
     }

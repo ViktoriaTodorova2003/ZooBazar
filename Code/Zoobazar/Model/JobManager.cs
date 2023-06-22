@@ -21,9 +21,9 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
             }
         }
 
-        public void EditJob(DateTime startDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval /*string priority*/)
+        public void EditJob(DateTime startDate, Employee assignedTo, Animal animal, string name, string description, string status, string jobName, int interval, int duration)
         {
-            jobRepository.EditJob(startDate, assignedTo, animal, name, description, status, jobName, interval /*priority*/);
+            jobRepository.EditJob(startDate, assignedTo, animal, name, description, status, jobName, interval, duration);
         }
 
         public void DeleteJob(Job job)
@@ -53,7 +53,7 @@ namespace ZooBazaar.ModelBusinesslayer.Jobs
 
         public string GetInfo(Job job)
         {
-            return $"ID {job.Id}: {job.Name} - Animal: {job.Animal.name}. Start date: {job.StartDate.ToShortDateString()}";
+            return $"ID {job.Id}: {job.Name} - Animal: {job.Animal.Name}. Start date: {job.StartDate.ToShortDateString()}";
         }
     }
 }

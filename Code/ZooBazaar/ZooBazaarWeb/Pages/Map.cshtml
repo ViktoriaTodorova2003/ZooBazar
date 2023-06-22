@@ -3,16 +3,10 @@
 @{
 }
 
-
-<div id="map-and-pin">
-	<img id="zoo-map" src="~/photos/zoomap.png" />
-	<img id="pin" src="~/photos/pin.png" style="@Model.Zone" />
-</div>
-
-
-
-@*<div id="choice-and-pic">
-	<select >
+<form id="pick-domain" method="post">
+	<select asp-for="SelectedOption">
+		
+		<option value=""> @Model.currentDomain </option>
 		<option value="marine_mammals"> Marine Mammals </option>
 		<option value="marine_other"> Marine other </option>
 		<option value="primates"> Primates </option>
@@ -22,23 +16,11 @@
 		<option value="large_land_mammals"> Large Land Mammals </option>
 		<option value="small_land_mammals"> Small Land Mammals </option>
 	</select>
+	<input id="button-go" type="submit" value="Go">
+</form>
+
+<div id="map-and-pin">
 	<img id="zoo-map" src="~/photos/zoomap.png" />
-</div>*@
+	<img id="pin" src="~/photos/pin.png" style="@Model.Zone" />
+</div>
 
-
-@*<script>
-	const selectElement = document.getElementById('animal-select');
-	const pinImage = document.getElementById('pin');
-
-	selectElement.addEventListener('change', function() {
-
-	  const selectedOption = selectElement.value;
-  
-	  let newPosition = null;
-  
-	  if (selectedOption === 'marine_mammals') {
-		newPosition = { top: '100px', left: '200px' }; // Example position for Marine Mammals
-	  } else if (selectedOption === 'cats') {
-		newPosition = { top: '150px', left: '300px' }; // Example position for Cats
-	  }
-</script>*@
